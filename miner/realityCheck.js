@@ -162,6 +162,235 @@ export function resolveRealityCheckModels(realityConfig = {}) {
     : [primary, 'gemini-3.1-flash-lite'];
 }
 
+const STOPWORDS = new Set([
+  'the', 'and', 'for', 'with', 'across', 'from', 'into', 'that', 'this', 'your',
+  'team', 'teams', 'company', 'companies', 'manual', 'manually', 'automated',
+  'standalone', 'platform', 'tool', 'tools', 'system', 'workflow', 'workflows',
+  'portal', 'missing', 'bridge', 'guard', 'sync', 'based', 'multi', 'mid', 'market',
+]);
+
+export function extractMarketQueryTerms(item) {
+  const raw = `${item?.analysis?.topic || ''} ${item?.analysis?.productIdea || item?.title || ''}`;
+  const tokens = raw
+    .replace(/[^a-zA-Z0-9\s-]/g, ' ')
+    .split(/\s+/)
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 2 && !STOPWORDS.has(t.toLowerCase()));
+
+  const unique = [];
+  const seen = new Set();
+  for (const token of tokens) {
+    const lower = token.toLowerCase();
+    if (seen.has(lower)) continue;
+    seen.add(lower);
+    unique.push(token);
+    if (unique.length >= 4) break;
+  }
+  return unique.join(' ') || String(item?.analysis?.topic || item?.title || '').slice(0, 60);
+}
+
+export async function fetchFreeMarketEvidence(
+  item,
+  { fetchImpl = fetch, env = process.env, userAgent = 'BizflawBot/1.0' } = {},
+) {
+  const query = extractMarketQueryTerms(item);
+  if (!query) return { lines: [], sourceUrls: [] };
+
+  const lines = [];
+  const sourceUrls = [];
+  const seenUrls = new Set();
+
+  const hnPromise = (async () => {
+    try {
+      const res = await fetchImpl(
+        `https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(query)}&tags=story&hitsPerPage=4`,
+        {
+          headers: { 'User-Agent': userAgent, Accept: 'application/json' },
+          signal: AbortSignal.timeout(8000),
+        },
+      );
+      if (!res?.ok) return;
+      const payload = await res.json();
+      for (const hit of Array.isArray(payload?.hits) ? payload.hits : []) {
+        if (!hit?.objectID || !hit?.title) continue;
+        const hnUrl = `https://news.ycombinator.com/item?id=${hit.objectID}`;
+        const extUrl =
+          typeof hit.url === 'string' && /^https?:\/\//i.test(hit.url) ? hit.url : hnUrl;
+        if (!seenUrls.has(hnUrl) && sourceUrls.length < 4) {
+          seenUrls.add(hnUrl);
+          sourceUrls.push(hnUrl);
+        }
+        lines.push(
+          `[HN] ${hit.title} (${hit.points ?? 0} pts, ${hit.num_comments ?? 0} comments) -> ${extUrl}`,
+        );
+      }
+    } catch {
+      // Best-effort HN lookup
+    }
+  })();
+
+  const ghPromise = (async () => {
+    try {
+      const headers = {
+        'User-Agent': userAgent,
+        Accept: 'application/vnd.github+json',
+      };
+      if (env?.GITHUB_TOKEN) {
+        headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+      }
+      const res = await fetchImpl(
+        `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=4`,
+        {
+          headers,
+          signal: AbortSignal.timeout(8000),
+        },
+      );
+      if (!res?.ok) return;
+      const payload = await res.json();
+      for (const repo of Array.isArray(payload?.items) ? payload.items : []) {
+        if (!repo?.full_name || !repo?.html_url) continue;
+        if (!seenUrls.has(repo.html_url) && sourceUrls.length < 4) {
+          seenUrls.add(repo.html_url);
+          sourceUrls.push(repo.html_url);
+        }
+        const desc = String(repo.description || '').slice(0, 110);
+        lines.push(
+          `[GitHub] ${repo.full_name} (${repo.stargazers_count ?? 0}★): ${desc}`,
+        );
+      }
+    } catch {
+      // Best-effort GitHub lookup
+    }
+  })();
+
+  await Promise.all([hnPromise, ghPromise]);
+  return { lines, sourceUrls };
+}
+
+export function buildFreeMarketEvidencePrompt(item, evidenceLines = []) {
+  const base = buildRealityCheckPrompt(item).replace(
+    'Use Google Search to perform a fast competitor and pricing reality check',
+    'Perform a concise B2B competitor and pricing reality check using the live Hacker News & GitHub market results below plus your knowledge of commercial SaaS pricing',
+  );
+  const evidenceBlock =
+    evidenceLines.length > 0
+      ? `\nLive Hacker News & GitHub search results for this category:\n${evidenceLines.map((l) => `- ${l}`).join('\n')}`
+      : '\nNo live HN/GitHub hits returned for these exact keywords; assess known commercial/enterprise SaaS competitors and open-source gaps carefully.';
+  return `${base}\n${evidenceBlock}`;
+}
+
+export async function callFreeTextModelForRealityCheck({
+  promptText,
+  env = process.env,
+  userAgent = 'BizflawBot/1.0',
+  fetchImpl = fetch,
+  exhaustedFreeModels = new Set(),
+}) {
+  const candidates = [];
+  if (env.GROQ_API_KEY) {
+    candidates.push(
+      { provider: 'groq', model: 'openai/gpt-oss-120b' },
+      { provider: 'groq', model: 'openai/gpt-oss-20b' },
+    );
+  }
+  if (env.GEMINI_API_KEY) {
+    candidates.push(
+      { provider: 'gemini', model: 'gemini-3.1-flash-lite' },
+      { provider: 'gemini', model: 'gemini-4-hydrogen' },
+    );
+  }
+
+  for (const entry of candidates) {
+    const key = `${entry.provider}:${entry.model}`;
+    if (exhaustedFreeModels.has(key)) continue;
+
+    try {
+      if (entry.provider === 'groq') {
+        const res = await fetchImpl('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${env.GROQ_API_KEY}`,
+            'User-Agent': userAgent,
+          },
+          body: JSON.stringify({
+            model: entry.model,
+            messages: [
+              {
+                role: 'system',
+                content: 'You are a B2B software market analyst. Return valid JSON only.',
+              },
+              { role: 'user', content: promptText },
+            ],
+            response_format: { type: 'json_object' },
+            temperature: 0.2,
+          }),
+          signal: AbortSignal.timeout(25000),
+        });
+        if (!res.ok) {
+          const body = await res.text().catch(() => '');
+          if (res.status === 401 || res.status === 403 || res.status === 429) {
+            exhaustedFreeModels.add(key);
+          }
+          console.warn(
+            `[realityCheck] Free fallback ${key} HTTP ${res.status} body=${sanitizeErrorBody(body)}`,
+          );
+          continue;
+        }
+        const payload = await res.json();
+        const parsedObj = extractJsonObjectFromText(
+          payload?.choices?.[0]?.message?.content ?? '',
+        );
+        if (parsedObj) return { parsedObj, modelUsed: key };
+      }
+
+      if (entry.provider === 'gemini') {
+        const res = await fetchImpl(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(entry.model)}:generateContent`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': env.GEMINI_API_KEY,
+              'User-Agent': userAgent,
+            },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: promptText }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                ...(entry.model.startsWith('gemini-4')
+                  ? { thinkingConfig: { thinkingLevel: 'LOW' } }
+                  : {}),
+              },
+            }),
+            signal: AbortSignal.timeout(25000),
+          },
+        );
+        if (!res.ok) {
+          const body = await res.text().catch(() => '');
+          if (res.status === 401 || res.status === 403 || res.status === 429) {
+            exhaustedFreeModels.add(key);
+          }
+          console.warn(
+            `[realityCheck] Free fallback ${key} HTTP ${res.status} body=${sanitizeErrorBody(body)}`,
+          );
+          continue;
+        }
+        const payload = await res.json();
+        const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+        const parsedObj = extractJsonObjectFromText(rawText);
+        if (parsedObj) return { parsedObj, modelUsed: key };
+      }
+    } catch (err) {
+      console.warn(
+        `[realityCheck] Free fallback ${key} error: ${sanitizeErrorBody(err?.message || String(err))}`,
+      );
+    }
+  }
+
+  return null;
+}
+
 export async function runRealityChecks(items, options = {}) {
   const {
     config = {},
@@ -170,6 +399,7 @@ export async function runRealityChecks(items, options = {}) {
     env = process.env,
     aiClient = null,
     generateGroundedImpl = null,
+    fetchImpl = fetch,
     sleepImpl = sleep,
     runStartMs = Date.now(),
     now = new Date(),
@@ -229,11 +459,14 @@ export async function runRealityChecks(items, options = {}) {
   }
 
   const apiKey = env.GEMINI_API_KEY || '';
-  if (!apiKey && !aiClient && !generateGroundedImpl) {
+  const hasGroqKey = Boolean(env.GROQ_API_KEY);
+  if (!apiKey && !hasGroqKey && !aiClient && !generateGroundedImpl) {
     return { items, checkedCount: 0, skippedReason: 'missing_gemini_key' };
   }
 
   const models = resolveRealityCheckModels(realityConfig);
+  const freeFallbackEnabled = realityConfig.freeFallback !== false;
+  const userAgent = config?.userAgent || 'BizflawBot/1.0';
   const delayMs = realityConfig.delayBetweenCallsMs ?? 3000;
   const maxRetries = realityConfig.maxRetries ?? 1;
   const budgetMinutes = config?.totalTimeBudgetMinutes ?? 8;
@@ -242,7 +475,7 @@ export async function runRealityChecks(items, options = {}) {
 
   const client =
     aiClient ??
-    (generateGroundedImpl
+    (generateGroundedImpl || !apiKey
       ? null
       : new GoogleGenAI({
           apiKey,
@@ -255,20 +488,25 @@ export async function runRealityChecks(items, options = {}) {
 
   const callGrounded =
     generateGroundedImpl ??
-    (async (promptText, _target, modelName) =>
-      client.models.generateContent({
-        model: modelName,
-        contents: promptText,
-        config: {
-          tools: [{ googleSearch: {} }],
-          ...(modelName.startsWith('gemini-4')
-            ? { thinkingConfig: { thinkingLevel: 'LOW' } }
-            : {}),
-        },
-      }));
+    (client
+      ? async (promptText, _target, modelName) =>
+          client.models.generateContent({
+            model: modelName,
+            contents: promptText,
+            config: {
+              tools: [{ googleSearch: {} }],
+              ...(modelName.startsWith('gemini-4')
+                ? { thinkingConfig: { thinkingLevel: 'LOW' } }
+                : {}),
+            },
+          })
+      : null);
 
   const updatedMap = new Map();
   const exhaustedModels = new Set();
+  const exhaustedFreeModels = new Set();
+  let groundingUnavailable = !callGrounded || realityConfig.useSearchGrounding === false;
+  let loggedFallbackSwitch = false;
   let stoppedForQuota = false;
 
   for (let i = 0; i < targets.length; i++) {
@@ -282,82 +520,130 @@ export async function runRealityChecks(items, options = {}) {
     const promptText = buildRealityCheckPrompt(target);
     let completedTarget = false;
 
-    for (const modelName of models) {
-      if (exhaustedModels.has(modelName) || completedTarget) continue;
+    if (!groundingUnavailable && callGrounded) {
+      for (const modelName of models) {
+        if (exhaustedModels.has(modelName) || completedTarget) continue;
 
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        try {
-          const response = await callGrounded(promptText, target, modelName);
-          const rawText =
-            response?.text ??
-            response?.candidates?.[0]?.content?.parts
-              ?.map((p) => p?.text || '')
-              .join('\n') ??
-            '';
-          const parsedObj = extractJsonObjectFromText(rawText);
-          const sourceUrls = extractGroundingUrls(response, 4);
-          const normalized = normalizeRealityCheckResult(
-            parsedObj,
-            sourceUrls,
-            checkedAt,
-          );
-
-          if (normalized) {
-            updatedMap.set(target.id, {
-              ...target,
-              marketRealityCheck: normalized,
-            });
-          } else {
-            console.warn(
-              `[realityCheck] Grounded response for ${target.id} (${modelName}) was not valid JSON verdict; skipping.`,
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const response = await callGrounded(promptText, target, modelName);
+            const rawText =
+              response?.text ??
+              response?.candidates?.[0]?.content?.parts
+                ?.map((p) => p?.text || '')
+                .join('\n') ??
+              '';
+            const parsedObj = extractJsonObjectFromText(rawText);
+            const sourceUrls = extractGroundingUrls(response, 4);
+            const normalized = normalizeRealityCheckResult(
+              parsedObj,
+              sourceUrls,
+              checkedAt,
             );
-          }
-          completedTarget = true;
-          break;
-        } catch (err) {
-          const msg = sanitizeErrorBody(err?.message || String(err));
-          const { isQuota429, isZeroLimit, retryMs, isTransient } = parseGeminiQuotaError(
-            err?.message || String(err),
-          );
 
-          if (isQuota429 && (isZeroLimit || !retryMs || attempt >= maxRetries)) {
-            exhaustedModels.add(modelName);
+            if (normalized) {
+              updatedMap.set(target.id, {
+                ...target,
+                marketRealityCheck: normalized,
+              });
+            } else {
+              console.warn(
+                `[realityCheck] Grounded response for ${target.id} (${modelName}) was not valid JSON verdict; skipping.`,
+              );
+            }
+            completedTarget = true;
+            break;
+          } catch (err) {
+            const msg = sanitizeErrorBody(err?.message || String(err));
+            const { isQuota429, isZeroLimit, retryMs, isTransient } = parseGeminiQuotaError(
+              err?.message || String(err),
+            );
+
+            if (isQuota429 && (isZeroLimit || !retryMs || attempt >= maxRetries)) {
+              exhaustedModels.add(modelName);
+              console.warn(
+                `[realityCheck] Quota limit on ${modelName} for ${target.id}; trying fallback or skipping remaining checks.`,
+              );
+              break;
+            }
+
+            if (attempt < maxRetries && (isTransient || (isQuota429 && retryMs))) {
+              const waitMs = retryMs ?? 2000;
+              if (deadlineMs && Date.now() + waitMs >= deadlineMs) {
+                stoppedForQuota = true;
+                break;
+              }
+              console.warn(
+                `[realityCheck] Transient error on ${modelName} for ${target.id} (${msg}); retrying in ${waitMs}ms...`,
+              );
+              await sleepImpl(waitMs);
+              continue;
+            }
+
             console.warn(
-              `[realityCheck] Quota limit on ${modelName} for ${target.id}; trying fallback or skipping remaining checks.`,
+              `[realityCheck] Failed ${target.id} on ${modelName}: ${msg}`,
             );
             break;
           }
+        }
+      }
 
-          if (attempt < maxRetries && (isTransient || (isQuota429 && retryMs))) {
-            const waitMs = retryMs ?? 2000;
-            if (deadlineMs && Date.now() + waitMs >= deadlineMs) {
-              stoppedForQuota = true;
-              break;
-            }
-            console.warn(
-              `[realityCheck] Transient error on ${modelName} for ${target.id} (${msg}); retrying in ${waitMs}ms...`,
-            );
-            await sleepImpl(waitMs);
-            continue;
-          }
-
+      if (exhaustedModels.size >= models.length) {
+        groundingUnavailable = true;
+        if (!freeFallbackEnabled) {
           console.warn(
-            `[realityCheck] Failed ${target.id} on ${modelName}: ${msg}`,
+            '[realityCheck] All configured Gemini Search Grounding models hit quota limits; stopping remaining reality checks cleanly.',
           );
+          stoppedForQuota = true;
           break;
         }
       }
     }
 
-    if (exhaustedModels.size >= models.length) {
-      console.warn(
-        '[realityCheck] All configured Gemini Search Grounding models hit quota limits; stopping remaining reality checks cleanly.',
-      );
-      stoppedForQuota = true;
-      break;
+    // Free fallback: HN Algolia + GitHub Repositories search + standard free LLM (Groq or standard Gemini)
+    if (!completedTarget && groundingUnavailable && freeFallbackEnabled && !stoppedForQuota) {
+      if (!loggedFallbackSwitch) {
+        loggedFallbackSwitch = true;
+        console.log(
+          '[realityCheck] Switching to 100% free live HN/GitHub market search + standard free LLM.',
+        );
+      }
+
+      const evidence = await fetchFreeMarketEvidence(target, {
+        fetchImpl,
+        env,
+        userAgent,
+      });
+      const freePrompt = buildFreeMarketEvidencePrompt(target, evidence.lines);
+      const freeResult = await callFreeTextModelForRealityCheck({
+        promptText: freePrompt,
+        env,
+        userAgent,
+        fetchImpl,
+        exhaustedFreeModels,
+      });
+
+      if (freeResult?.parsedObj) {
+        const normalized = normalizeRealityCheckResult(
+          freeResult.parsedObj,
+          evidence.sourceUrls,
+          checkedAt,
+        );
+        if (normalized) {
+          updatedMap.set(target.id, {
+            ...target,
+            marketRealityCheck: normalized,
+          });
+        }
+      } else if (
+        (!env.GROQ_API_KEY || exhaustedFreeModels.size >= 2) &&
+        (!env.GEMINI_API_KEY || exhaustedFreeModels.size >= 2)
+      ) {
+        stoppedForQuota = true;
+      }
     }
 
-    if (i < targets.length - 1 && delayMs > 0) {
+    if (i < targets.length - 1 && delayMs > 0 && !stoppedForQuota) {
       if (deadlineMs && Date.now() + delayMs >= deadlineMs) break;
       await sleepImpl(delayMs);
     }

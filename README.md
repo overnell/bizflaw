@@ -47,7 +47,7 @@ These sources require **no API key and no registration**:
 - **Federal Register API** (`https://www.federalregister.gov/api/v1/documents.json`): New healthcare, privacy, security, and reporting rules/mandates creating compliance deadlines.
 - **CISA KEV Catalog JSON** (`https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`): Newly added exploited vulnerabilities with mandatory federal remediation due dates.
 - **Paid Software Ecosystems** (`discuss.frappe.io`, `community.n8n.io`, `discourse.getdbt.com`): Public Discourse JSON endpoints capturing VAT, multi-entity accounting, EDI, QuickBooks/Xero/Shopify/HubSpot sync, and warehouse billing gaps.
-- **Hacker News Algolia API** (`https://hn.algolia.com/api/v1`), **Lobste.rs JSON Feeds**, **Dev.to / Forem API**, and **Discourse Infrastructure Forums** (`discuss.hashicorp.com`, `community.cloudflare.com`, `discuss.kubernetes.io`).
+- **Hacker News Algolia API** (`https://hn.algolia.com/api/v1`), **Lobste.rs JSON Feeds**, **Dev.to / Forem API**, and **Discourse Infrastructure Forums** (`discuss.hashicorp.com`, `community.grafana.com`, `discuss.kubernetes.io`).
 
 #### B. SAM.gov Federal Procurement API (`SAM_GOV_API_KEY` — Optional, Free)
 Without a key, `procurement` still fetches UK Contracts Finder RFPs automatically and skips SAM.gov cleanly. To include US Federal IT/software RFPs:
@@ -77,7 +77,7 @@ Without a key, Stack Exchange allows ~300 requests/day shared across GitHub Acti
 ### 4. Productizability Gate & Automated Market Reality Check
 
 - **Strict B2B Filter**: Pre-filters drop server/CLI config troubleshooting and solo-creator/hobbyist posts. The LLM scorer only accepts opportunities that pass: *"Could 100+ companies pay $50–$500/mo for a standalone tool or integration that eliminates this exact workflow?"* and generates a `productIdea` and `targetPrice`.
-- **Competitor & Pricing Reality Check (Top 3–5 Items/Run)**: Uses your existing `GEMINI_API_KEY` with **Gemini Google Search Grounding** (`gemini-4-hydrogen` + `googleSearch`) on the top newly scored items (`score >= 75`) to check live competitors, real pricing, pricing cliffs/feature gaps, and classify each as `Whitespace`, `Underserved Gap`, or `Crowded Market`.
+- **Competitor & Pricing Reality Check (100% Free, Top 3 Items/Run)**: On the top newly scored items (`score >= 75`), tries Gemini Search Grounding first and automatically falls back on free-tier quota limits to live **Hacker News Algolia + GitHub Repositories** competitor lookups synthesized by your free **Groq** or standard **Gemini** key—classifying each opportunity as `Whitespace`, `Underserved Gap`, or `Crowded Market` with zero paid billing required.
 
 ---
 

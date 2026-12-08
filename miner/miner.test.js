@@ -1356,6 +1356,7 @@ test('runRealityChecks selects top 3-5 items >= 75, extracts grounded JSON & URL
         topN: 3,
         minScore: 75,
         models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+        freeFallback: false,
         delayBetweenCallsMs: 0,
         maxRetries: 1,
       },
@@ -1372,6 +1373,87 @@ test('runRealityChecks selects top 3-5 items >= 75, extracts grounded JSON & URL
   assert.deepEqual(allExhaustedCalls, [
     's-95:gemini-4-hydrogen',
     's-95:gemini-3.1-flash-lite',
+  ]);
+
+  // Free live HN + GitHub market evidence fallback when Search Grounding hits 429 on free tier
+  const freeFallbackRes = await runRealityChecks(items.slice(0, 2), {
+    config: {
+      realityCheck: {
+        enabled: true,
+        topN: 3,
+        minScore: 75,
+        models: ['gemini-4-hydrogen'],
+        freeFallback: true,
+        delayBetweenCallsMs: 0,
+        maxRetries: 0,
+      },
+    },
+    env: { GEMINI_API_KEY: 'g-free', GROQ_API_KEY: 'gsk_free' },
+    sleepImpl: async () => {},
+    generateGroundedImpl: async () => {
+      throw new Error('429 You exceeded your current quota');
+    },
+    fetchImpl: async (url) => {
+      if (url.includes('hn.algolia.com')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            hits: [
+              {
+                objectID: '44001',
+                title: 'Show HN: Automated VAT reconciliation bridge',
+                url: 'https://example.org/vat',
+                points: 42,
+                num_comments: 9,
+              },
+            ],
+          }),
+        };
+      }
+      if (url.includes('api.github.com/search/repositories')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            items: [
+              {
+                full_name: 'acme/vat-sync',
+                html_url: 'https://github.com/acme/vat-sync',
+                stargazers_count: 190,
+                description: 'Open source VAT sync helper',
+              },
+            ],
+          }),
+        };
+      }
+      if (url.includes('api.groq.com')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    existing_competitors: 'A2X ($79/mo) and OSS acme/vat-sync (190★)',
+                    pricing_cliff_gap: 'Mid-market ERPs lack multi-entity partial refund automation',
+                    whitespace_verdict: 'underserved',
+                  }),
+                },
+              },
+            ],
+          }),
+        };
+      }
+      return { ok: false, status: 404, text: async () => 'not found' };
+    },
+  });
+  assert.equal(freeFallbackRes.checkedCount, 2);
+  assert.equal(freeFallbackRes.items[0].marketRealityCheck.whitespaceVerdict, 'underserved');
+  assert.deepEqual(freeFallbackRes.items[0].marketRealityCheck.sourceUrls, [
+    'https://news.ycombinator.com/item?id=44001',
+    'https://github.com/acme/vat-sync',
   ]);
 });
 
