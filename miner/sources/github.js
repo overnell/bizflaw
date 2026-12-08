@@ -1,13 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { normalizeItem } from '../normalize.js';
+import { normalizeItem, sanitizeErrorBody } from '../normalize.js';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function summarizeErrorBody(bodyText) {
-  return String(bodyText ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
 }
 
 function repoSlugFromUrl(repositoryUrl) {
@@ -18,7 +14,7 @@ function repoSlugFromUrl(repositoryUrl) {
 
 export async function fetchCandidates(sourceConfig = {}, context = {}) {
   const {
-    userAgent = 'DailySyncBot/1.0',
+    userAgent = 'BizflawBot/1.0',
     dryRun = false,
     fixturesDir,
     collectedAt = new Date().toISOString(),
@@ -89,7 +85,7 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
     if (!res.ok) {
       const errorBody = await res.text().catch(() => '');
       console.warn(
-        `[github] query[${i}] HTTP ${res.status} body=${summarizeErrorBody(errorBody)}`,
+        `[github] query[${i}] HTTP ${res.status} body=${sanitizeErrorBody(errorBody)}`,
       );
       continue;
     }

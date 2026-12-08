@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { escapeXmlTagText } from './normalize.js';
+import { escapeXmlTagText, sanitizeErrorBody } from './normalize.js';
 
 export const ORG_SIZE_WEIGHTS = {
   individual: 0,
@@ -58,8 +58,8 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function summarizeErrorBody(bodyText) {
-  return String(bodyText ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
+export function getModelKey(entry) {
+  return `${entry.provider}/${entry.model}`;
 }
 
 export function clampNumber(value, min, max, fallback) {
@@ -107,10 +107,13 @@ export function computeScore({
   return Math.max(0, Math.min(100, Math.round(raw)));
 }
 
-export function buildUnscoredItem(candidate) {
+export function buildUnscoredItem(candidate, scoringAttempts = candidate?.scoringAttempts ?? 0) {
+  const cleanCandidate = { ...candidate };
+  delete cleanCandidate.scoringAttempts;
   return {
-    ...candidate,
+    ...cleanCandidate,
     status: 'unscored',
+    scoringAttempts,
     analysis: {
       problemSummary: candidate.excerpt || candidate.title,
       affectedRole: 'Unknown',
@@ -169,8 +172,11 @@ export function validateAndScoreModelRow(rawRow, candidateById, scoredBy) {
     confidence,
   });
 
+  const cleanCandidate = { ...candidate };
+  delete cleanCandidate.scoringAttempts;
+
   const item = {
-    ...candidate,
+    ...cleanCandidate,
     status: 'scored',
     ...(scoredBy ? { scoredBy } : {}),
     analysis: {
@@ -206,6 +212,42 @@ export function buildBatchPrompt(batch) {
         `</item>`,
     )
     .join('\n\n');
+}
+
+export function estimateBatchTokens({ systemPrompt, batchPrompt, batchSize = 1 }) {
+  const inputChars = String(systemPrompt ?? '').length + String(batchPrompt ?? '').length;
+  const inputTokens = Math.ceil(inputChars / 3.5);
+  const outputTokens = Math.max(250, Math.max(1, batchSize) * 180);
+  return inputTokens + outputTokens;
+}
+
+export function parseGroqResetDurationMs(headerValue) {
+  if (headerValue === null || headerValue === undefined) return null;
+  const raw = String(headerValue).trim();
+  if (!raw) return null;
+
+  const plainSeconds = Number(raw);
+  if (Number.isFinite(plainSeconds) && plainSeconds >= 0) {
+    return Math.min(Math.round(plainSeconds * 1000), 65000);
+  }
+
+  let totalMs = 0;
+  let matched = false;
+  const tokenRegex = /(\d+(?:\.\d+)?)(ms|h|m|s)/gi;
+  let match;
+  while ((match = tokenRegex.exec(raw)) !== null) {
+    matched = true;
+    const val = Number(match[1]);
+    const unit = match[2].toLowerCase();
+    if (!Number.isFinite(val)) continue;
+    if (unit === 'ms') totalMs += val;
+    else if (unit === 's') totalMs += val * 1000;
+    else if (unit === 'm') totalMs += val * 60 * 1000;
+    else if (unit === 'h') totalMs += val * 60 * 60 * 1000;
+  }
+
+  if (!matched) return null;
+  return Math.min(Math.max(0, Math.round(totalMs)), 65000);
 }
 
 export function parseRetryAfterMs(headerValue) {
@@ -293,6 +335,134 @@ function getProviderApiKey(provider, env) {
   if (provider === 'gemini') return env.GEMINI_API_KEY || '';
   if (provider === 'groq') return env.GROQ_API_KEY || '';
   return '';
+}
+
+export async function fetchAvailableModelsForProvider({
+  provider,
+  apiKey,
+  userAgent = 'BizflawBot/1.0',
+  timeoutMs = 15000,
+  fetchImpl = fetch,
+}) {
+  if (!apiKey) return null;
+
+  try {
+    if (provider === 'groq') {
+      const res = await fetchImpl('https://api.groq.com/openai/v1/models', {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'User-Agent': userAgent,
+        },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        console.warn(
+          `[score] Model list check failed for provider=groq HTTP ${res.status} body=${sanitizeErrorBody(errBody)}`,
+        );
+        return null;
+      }
+      const payload = await res.json();
+      const ids = new Set();
+      for (const m of payload?.data ?? []) {
+        if (typeof m?.id === 'string' && m.id.trim()) {
+          ids.add(m.id.trim());
+        }
+      }
+      return ids.size > 0 ? ids : null;
+    }
+
+    if (provider === 'gemini') {
+      const ids = new Set();
+      let pageToken = '';
+      for (let page = 0; page < 5; page++) {
+        const params = new URLSearchParams({ pageSize: '1000' });
+        if (pageToken) params.set('pageToken', pageToken);
+        const res = await fetchImpl(
+          `https://generativelanguage.googleapis.com/v1beta/models?${params.toString()}`,
+          {
+            method: 'GET',
+            headers: {
+              'x-goog-api-key': apiKey,
+              'User-Agent': userAgent,
+            },
+            signal: AbortSignal.timeout(timeoutMs),
+          },
+        );
+        if (!res.ok) {
+          const errBody = await res.text().catch(() => '');
+          console.warn(
+            `[score] Model list check failed for provider=gemini HTTP ${res.status} body=${sanitizeErrorBody(errBody)}`,
+          );
+          return ids.size > 0 ? ids : null;
+        }
+        const payload = await res.json();
+        for (const m of payload?.models ?? []) {
+          if (typeof m?.name === 'string' && m.name.trim()) {
+            ids.add(m.name.trim().replace(/^models\//, ''));
+          }
+          if (typeof m?.baseModelId === 'string' && m.baseModelId.trim()) {
+            ids.add(m.baseModelId.trim());
+          }
+        }
+        pageToken = payload?.nextPageToken || '';
+        if (!pageToken) break;
+      }
+      return ids.size > 0 ? ids : null;
+    }
+  } catch (err) {
+    console.warn(
+      `[score] Model list check error for provider=${provider}: ${sanitizeErrorBody(err.message)}`,
+    );
+  }
+
+  return null;
+}
+
+export async function filterAvailableModels({
+  entries,
+  env = process.env,
+  userAgent = 'BizflawBot/1.0',
+  timeoutMs = 15000,
+  fetchImpl = fetch,
+  skippedModels = new Set(),
+}) {
+  const providersToCheck = [];
+  for (const entry of entries) {
+    if (!providersToCheck.includes(entry.provider) && getProviderApiKey(entry.provider, env)) {
+      providersToCheck.push(entry.provider);
+    }
+  }
+
+  const availableByProvider = new Map();
+  for (const provider of providersToCheck) {
+    const apiKey = getProviderApiKey(provider, env);
+    const available = await fetchAvailableModelsForProvider({
+      provider,
+      apiKey,
+      userAgent,
+      timeoutMs,
+      fetchImpl,
+    });
+    if (available) {
+      availableByProvider.set(provider, available);
+    }
+  }
+
+  for (const entry of entries) {
+    const available = availableByProvider.get(entry.provider);
+    if (!available) continue;
+    if (!available.has(entry.model)) {
+      const modelKey = getModelKey(entry);
+      skippedModels.add(modelKey);
+      console.warn(
+        `[score] Skipping unavailable model ${modelKey} (not returned by ${entry.provider} models list).`,
+      );
+    }
+  }
+
+  return skippedModels;
 }
 
 export function buildGeminiRequest({
@@ -395,7 +565,6 @@ export function resolveProviderEntries(llmConfig = {}) {
       (p) => p && typeof p.provider === 'string' && typeof p.model === 'string',
     );
   }
-  // Backwards compatibility if older config structure is passed
   const models = [
     llmConfig.model,
     ...(Array.isArray(llmConfig.fallbackModels) ? llmConfig.fallbackModels : []),
@@ -407,9 +576,23 @@ export function resolveProviderEntries(llmConfig = {}) {
   }));
 }
 
+function updateGroqTokenBudget(modelKey, rateHeaders, groqTokenBudgets, nowMs = Date.now()) {
+  if (!rateHeaders || !groqTokenBudgets) return;
+  const remainingRaw = rateHeaders['x-ratelimit-remaining-tokens'];
+  if (remainingRaw === undefined) return;
+  const remainingTokens = Number(remainingRaw);
+  if (!Number.isFinite(remainingTokens)) return;
+  const resetMs = parseGroqResetDurationMs(rateHeaders['x-ratelimit-reset-tokens']) ?? 60000;
+  groqTokenBudgets.set(modelKey, {
+    remainingTokens,
+    resetAtMs: nowMs + resetMs,
+  });
+}
+
 async function callProviderEntryWithRetries({
   entry,
   batchPrompt,
+  batchSize,
   systemPrompt,
   llmConfig,
   apiKey,
@@ -417,15 +600,22 @@ async function callProviderEntryWithRetries({
   fetchImpl,
   sleepImpl,
   deadlineMs,
+  groqTokenBudgets,
 }) {
   const requestBuilder = PROVIDERS[entry.provider];
   if (!requestBuilder) {
     return { ok: false, reason: 'unknown_provider' };
   }
 
+  const modelKey = getModelKey(entry);
   const maxRetries = llmConfig.maxRetries ?? 3;
   const baseDelayMs = llmConfig.baseRetryDelayMs ?? 2000;
   const timeoutMs = llmConfig.requestTimeoutMs ?? 60000;
+  const estimatedTokens = estimateBatchTokens({
+    systemPrompt,
+    batchPrompt,
+    batchSize,
+  });
   const reqSpec = requestBuilder({
     entry,
     batchPrompt,
@@ -439,6 +629,26 @@ async function callProviderEntryWithRetries({
       return { ok: false, reason: 'time_budget_exceeded' };
     }
 
+    if (entry.provider === 'groq' && groqTokenBudgets) {
+      const budget = groqTokenBudgets.get(modelKey);
+      if (budget) {
+        const nowMs = Date.now();
+        if (nowMs < budget.resetAtMs && budget.remainingTokens < estimatedTokens) {
+          const waitMs = Math.min(65000, Math.max(250, budget.resetAtMs - nowMs + 250));
+          if (deadlineMs && nowMs + waitMs >= deadlineMs) {
+            return { ok: false, reason: 'time_budget_exceeded' };
+          }
+          console.log(
+            `[score] Waiting ${waitMs}ms for ${modelKey} token reset (remaining=${budget.remainingTokens}, estimated=${estimatedTokens}).`,
+          );
+          await sleepImpl(waitMs);
+          groqTokenBudgets.delete(modelKey);
+        } else if (nowMs >= budget.resetAtMs) {
+          groqTokenBudgets.delete(modelKey);
+        }
+      }
+    }
+
     try {
       const res = await fetchImpl(reqSpec.endpoint, {
         ...reqSpec.init,
@@ -449,8 +659,9 @@ async function callProviderEntryWithRetries({
         const rateHeaders = extractGroqRateLimitHeaders(res.headers);
         if (rateHeaders) {
           console.log(
-            `[score] groq rate-limit headers: ${JSON.stringify(rateHeaders)}`,
+            `[score] groq rate-limit headers (${modelKey}): ${JSON.stringify(rateHeaders)}`,
           );
+          updateGroqTokenBudget(modelKey, rateHeaders, groqTokenBudgets);
         }
         const remainingReq = Number(
           rateHeaders?.['x-ratelimit-remaining-requests'],
@@ -469,24 +680,24 @@ async function callProviderEntryWithRetries({
                   rows,
                   provider: entry.provider,
                   model: entry.model,
-                  skipProviderForRun: true,
+                  skipModelForRun: true,
                   skipReason: 'groq_remaining_requests_zero',
                 }
               : {
                   ok: false,
                   reason: 'invalid_json',
-                  skipProviderForRun: true,
+                  skipModelForRun: true,
                   skipReason: 'groq_remaining_requests_zero',
                 };
           }
           const errBody = await res.text().catch(() => '');
           console.warn(
-            `[score] provider=${entry.provider} model=${entry.model} HTTP ${res.status} body=${summarizeErrorBody(errBody)}`,
+            `[score] model=${modelKey} HTTP ${res.status} body=${sanitizeErrorBody(errBody)}`,
           );
           return {
             ok: false,
             reason: 'rate_limit_exhausted',
-            skipProviderForRun: true,
+            skipModelForRun: true,
             skipReason: 'groq_remaining_requests_zero',
           };
         }
@@ -497,7 +708,7 @@ async function callProviderEntryWithRetries({
         const rows = reqSpec.parseRows(payload);
         if (!rows) {
           console.warn(
-            `[score] provider=${entry.provider} model=${entry.model} returned invalid JSON shape`,
+            `[score] model=${modelKey} returned invalid JSON shape`,
           );
           return { ok: false, reason: 'invalid_json' };
         }
@@ -511,7 +722,7 @@ async function callProviderEntryWithRetries({
 
       const errorBody = await res.text().catch(() => '');
       console.warn(
-        `[score] provider=${entry.provider} model=${entry.model} HTTP ${res.status} body=${summarizeErrorBody(errorBody)}`,
+        `[score] model=${modelKey} HTTP ${res.status} body=${sanitizeErrorBody(errorBody)}`,
       );
 
       if (res.status === 401 || res.status === 403) {
@@ -527,7 +738,7 @@ async function callProviderEntryWithRetries({
         return {
           ok: false,
           reason: 'daily_limit_429',
-          skipProviderForRun: true,
+          skipModelForRun: true,
           skipReason: 'daily_limit_429',
         };
       }
@@ -535,15 +746,22 @@ async function callProviderEntryWithRetries({
       const isRetryable = res.status === 429 || res.status >= 500;
       if (isRetryable && attempt < maxRetries) {
         const retryAfter = parseRetryAfterMs(res.headers?.get?.('retry-after'));
+        const resetTokenMs =
+          entry.provider === 'groq' && res.status === 429
+            ? parseGroqResetDurationMs(res.headers?.get?.('x-ratelimit-reset-tokens'))
+            : null;
         const jitter = Math.floor(Math.random() * 500);
         const backoff = baseDelayMs * 2 ** attempt + jitter;
-        const waitMs =
-          retryAfter !== null ? Math.max(retryAfter, jitter) : backoff;
+        const headerWait =
+          retryAfter !== null || resetTokenMs !== null
+            ? Math.max(retryAfter ?? 0, resetTokenMs ?? 0) + jitter
+            : 0;
+        const waitMs = headerWait > 0 ? headerWait : backoff;
         if (deadlineMs && Date.now() + waitMs >= deadlineMs) {
           return { ok: false, reason: 'time_budget_exceeded' };
         }
         console.warn(
-          `[score] provider=${entry.provider} model=${entry.model} HTTP ${res.status}; retrying in ${waitMs}ms (attempt ${attempt + 1}/${maxRetries})`,
+          `[score] model=${modelKey} HTTP ${res.status}; retrying in ${waitMs}ms (attempt ${attempt + 1}/${maxRetries})`,
         );
         await sleepImpl(waitMs);
         continue;
@@ -558,7 +776,7 @@ async function callProviderEntryWithRetries({
           return { ok: false, reason: 'time_budget_exceeded' };
         }
         console.warn(
-          `[score] provider=${entry.provider} model=${entry.model} error (${err.name || 'network'}); retrying in ${waitMs}ms (attempt ${attempt + 1}/${maxRetries})`,
+          `[score] model=${modelKey} error (${err.name || 'network'}); retrying in ${waitMs}ms (attempt ${attempt + 1}/${maxRetries})`,
         );
         await sleepImpl(waitMs);
         continue;
@@ -575,9 +793,11 @@ export async function scoreBatchWithFallback({
   systemPrompt,
   llmConfig,
   env = process.env,
-  userAgent = 'DailySyncBot/1.0',
+  userAgent = 'BizflawBot/1.0',
   skippedProviders = new Set(),
+  skippedModels = new Set(),
   consecutiveFailures = new Map(),
+  groqTokenBudgets = new Map(),
   fetchImpl = fetch,
   sleepImpl = sleep,
   deadlineMs = null,
@@ -585,27 +805,25 @@ export async function scoreBatchWithFallback({
   const entries = resolveProviderEntries(llmConfig);
   const circuitThreshold = llmConfig.circuitBreakerThreshold ?? 3;
   const batchPrompt = buildBatchPrompt(batch);
-  const attemptedProviders = new Set();
 
   for (const entry of entries) {
     if (deadlineMs && Date.now() >= deadlineMs) {
       return { ok: false, reason: 'time_budget_exceeded' };
     }
-    if (skippedProviders.has(entry.provider)) {
+    const modelKey = getModelKey(entry);
+    if (skippedProviders.has(entry.provider) || skippedModels.has(modelKey)) {
       continue;
     }
 
     const apiKey = getProviderApiKey(entry.provider, env);
     if (!apiKey) {
-      // Missing key: skip this provider silently
       continue;
     }
-
-    attemptedProviders.add(entry.provider);
 
     const outcome = await callProviderEntryWithRetries({
       entry,
       batchPrompt,
+      batchSize: batch.length,
       systemPrompt,
       llmConfig,
       apiKey,
@@ -613,6 +831,7 @@ export async function scoreBatchWithFallback({
       fetchImpl,
       sleepImpl,
       deadlineMs,
+      groqTokenBudgets,
     });
 
     if (outcome.skipProviderForRun) {
@@ -622,30 +841,35 @@ export async function scoreBatchWithFallback({
       );
     }
 
+    if (outcome.skipModelForRun) {
+      skippedModels.add(modelKey);
+      console.warn(
+        `[score] Skipping model=${modelKey} for the rest of the run (${outcome.skipReason}).`,
+      );
+    }
+
     if (outcome.ok) {
-      consecutiveFailures.set(entry.provider, 0);
+      consecutiveFailures.set(modelKey, 0);
       return outcome;
     }
 
     if (outcome.reason === 'time_budget_exceeded') {
       return outcome;
     }
-  }
 
-  // Update consecutive failure counts for providers that failed all their entries on this batch
-  for (const provider of attemptedProviders) {
-    if (skippedProviders.has(provider)) continue;
-    const nextCount = (consecutiveFailures.get(provider) ?? 0) + 1;
-    consecutiveFailures.set(provider, nextCount);
-    if (nextCount >= circuitThreshold) {
-      skippedProviders.add(provider);
-      console.warn(
-        `[score] Circuit breaker tripped for provider=${provider} after ${nextCount} consecutive failed batches; skipping for the rest of the run.`,
-      );
+    if (!outcome.skipProviderForRun && !outcome.skipModelForRun) {
+      const nextCount = (consecutiveFailures.get(modelKey) ?? 0) + 1;
+      consecutiveFailures.set(modelKey, nextCount);
+      if (nextCount >= circuitThreshold) {
+        skippedModels.add(modelKey);
+        console.warn(
+          `[score] Circuit breaker tripped for model=${modelKey} after ${nextCount} consecutive failed batches; skipping for the rest of the run.`,
+        );
+      }
     }
   }
 
-  return { ok: false, reason: 'all_providers_failed' };
+  return { ok: false, reason: 'all_models_failed' };
 }
 
 export async function scoreCandidates(candidates, options = {}) {
@@ -658,13 +882,16 @@ export async function scoreCandidates(candidates, options = {}) {
     fetchImpl = fetch,
     sleepImpl = sleep,
     runStartMs = Date.now(),
+    skipModelAvailabilityCheck = false,
   } = options;
 
   if (candidates.length === 0) {
     return {
       accepted: [],
+      droppedIds: [],
       rejectedCount: 0,
       unscoredCount: 0,
+      droppedMaxAttemptsCount: 0,
       llmCallsUsed: 0,
       timeBudgetReached: false,
     };
@@ -674,7 +901,8 @@ export async function scoreCandidates(candidates, options = {}) {
   const itemsPerCall = Math.max(1, llmConfig.itemsPerCall ?? 8);
   const maxLlmCalls = Math.max(1, llmConfig.maxLlmCallsPerRun ?? 6);
   const delayBetweenCallsMs = llmConfig.delayBetweenCallsMs ?? 2500;
-  const userAgent = config?.userAgent ?? 'DailySyncBot/1.0';
+  const maxUnscoredAttempts = Math.max(1, config?.maxUnscoredAttempts ?? 3);
+  const userAgent = config?.userAgent ?? 'BizflawBot/1.0';
   const budgetMinutes = config?.totalTimeBudgetMinutes ?? 8;
   const deadlineMs =
     budgetMinutes > 0 ? runStartMs + budgetMinutes * 60 * 1000 : null;
@@ -696,24 +924,63 @@ export async function scoreCandidates(candidates, options = {}) {
     (entry) => Boolean(getProviderApiKey(entry.provider, env)),
   );
 
+  const skippedProviders = new Set();
+  const skippedModels = new Set();
+  const consecutiveFailures = new Map();
+  const groqTokenBudgets = new Map();
+
   if (!dryRun && !hasAnyKey) {
+    const accepted = [];
+    const droppedIds = [];
+    for (const candidate of candidates) {
+      const priorAttempts = candidate.scoringAttempts ?? 0;
+      if (priorAttempts >= maxUnscoredAttempts) {
+        droppedIds.push(candidate.id);
+      } else {
+        accepted.push(buildUnscoredItem(candidate, priorAttempts));
+      }
+    }
     return {
-      accepted: candidates.map(buildUnscoredItem),
+      accepted,
+      droppedIds,
       rejectedCount: 0,
-      unscoredCount: candidates.length,
+      unscoredCount: accepted.length,
+      droppedMaxAttemptsCount: droppedIds.length,
       llmCallsUsed: 0,
       timeBudgetReached: false,
     };
   }
 
-  const skippedProviders = new Set();
-  const consecutiveFailures = new Map();
+  if (!dryRun && !skipModelAvailabilityCheck) {
+    await filterAvailableModels({
+      entries,
+      env,
+      userAgent,
+      timeoutMs: Math.min(15000, llmConfig.requestTimeoutMs ?? 15000),
+      fetchImpl,
+      skippedModels,
+    });
+  }
 
   const accepted = [];
+  const droppedIds = new Set();
   let rejectedCount = 0;
   let unscoredCount = 0;
+  let droppedMaxAttemptsCount = 0;
   let llmCallsUsed = 0;
   let timeBudgetReached = false;
+
+  const handleFailedCandidate = (candidate, wasAttempted) => {
+    const priorAttempts = candidate.scoringAttempts ?? 0;
+    const nextAttempts = wasAttempted ? priorAttempts + 1 : priorAttempts;
+    if (nextAttempts >= maxUnscoredAttempts) {
+      droppedIds.add(candidate.id);
+      droppedMaxAttemptsCount++;
+      return;
+    }
+    accepted.push(buildUnscoredItem(candidate, nextAttempts));
+    unscoredCount++;
+  };
 
   for (let i = 0; i < candidates.length; i += itemsPerCall) {
     const batch = candidates.slice(i, i + itemsPerCall);
@@ -727,16 +994,18 @@ export async function scoreCandidates(candidates, options = {}) {
       break;
     }
 
-    const allSkipped = entries.every(
-      (entry) =>
+    const allSkipped = entries.every((entry) => {
+      const modelKey = getModelKey(entry);
+      return (
         skippedProviders.has(entry.provider) ||
-        !getProviderApiKey(entry.provider, env),
-    );
+        skippedModels.has(modelKey) ||
+        !getProviderApiKey(entry.provider, env)
+      );
+    });
 
     if ((!dryRun && allSkipped) || llmCallsUsed >= maxLlmCalls) {
       for (const candidate of batch) {
-        accepted.push(buildUnscoredItem(candidate));
-        unscoredCount++;
+        handleFailedCandidate(candidate, false);
       }
       continue;
     }
@@ -757,7 +1026,9 @@ export async function scoreCandidates(candidates, options = {}) {
         env,
         userAgent,
         skippedProviders,
+        skippedModels,
         consecutiveFailures,
+        groqTokenBudgets,
         fetchImpl,
         sleepImpl,
         deadlineMs,
@@ -773,8 +1044,7 @@ export async function scoreCandidates(candidates, options = {}) {
 
       if (!result.ok) {
         for (const candidate of batch) {
-          accepted.push(buildUnscoredItem(candidate));
-          unscoredCount++;
+          handleFailedCandidate(candidate, true);
         }
         continue;
       }
@@ -801,6 +1071,7 @@ export async function scoreCandidates(candidates, options = {}) {
       if (outcome.action === 'reject_not_business') {
         rejectedCount++;
         batchRejected++;
+        droppedIds.add(outcome.id);
       } else if (outcome.action === 'accept') {
         accepted.push(outcome.item);
         batchAccepted++;
@@ -809,8 +1080,7 @@ export async function scoreCandidates(candidates, options = {}) {
 
     for (const candidate of batch) {
       if (!handledIds.has(candidate.id)) {
-        accepted.push(buildUnscoredItem(candidate));
-        unscoredCount++;
+        handleFailedCandidate(candidate, true);
       }
     }
 
@@ -836,8 +1106,10 @@ export async function scoreCandidates(candidates, options = {}) {
 
   return {
     accepted,
+    droppedIds: Array.from(droppedIds),
     rejectedCount,
     unscoredCount,
+    droppedMaxAttemptsCount,
     llmCallsUsed,
     timeBudgetReached,
   };

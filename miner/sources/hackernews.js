@@ -1,18 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { normalizeItem } from '../normalize.js';
+import { normalizeItem, sanitizeErrorBody } from '../normalize.js';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function summarizeErrorBody(bodyText) {
-  return String(bodyText ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
-}
-
 export async function fetchCandidates(sourceConfig = {}, context = {}) {
   const {
-    userAgent = 'DailySyncBot/1.0',
+    userAgent = 'BizflawBot/1.0',
     dryRun = false,
     fixturesDir,
     collectedAt = new Date().toISOString(),
@@ -94,7 +90,7 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
   } else {
     const errorBody = await askRes.text().catch(() => '');
     console.warn(
-      `[hackernews] ask_hn HTTP ${askRes.status} body=${summarizeErrorBody(errorBody)}`,
+      `[hackernews] ask_hn HTTP ${askRes.status} body=${sanitizeErrorBody(errorBody)}`,
     );
   }
 
@@ -120,7 +116,7 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
     if (!res.ok) {
       const errorBody = await res.text().catch(() => '');
       console.warn(
-        `[hackernews] query="${phrase}" HTTP ${res.status} body=${summarizeErrorBody(errorBody)}`,
+        `[hackernews] query="${phrase}" HTTP ${res.status} body=${sanitizeErrorBody(errorBody)}`,
       );
       continue;
     }

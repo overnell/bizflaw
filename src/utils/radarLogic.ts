@@ -18,7 +18,7 @@ export const DEFAULT_FILTERS: FilterState = {
   orgSize: 'all',
   minScore: 0,
   dateRange: 'all',
-  scoredOnly: false,
+  scoredOnly: true,
   sort: 'score_desc',
 };
 
@@ -278,7 +278,7 @@ export function parseStateFromSearch(search: string): UrlState {
       orgSize,
       minScore,
       dateRange,
-      scoredOnly: params.get('scored') === '1',
+      scoredOnly: params.get('scored') !== '0',
       sort,
     },
     view,
@@ -296,7 +296,7 @@ export function serializeStateToSearch(state: UrlState): string {
   if (filters.orgSize !== 'all') params.set('org', filters.orgSize);
   if (filters.minScore > 0) params.set('min', String(filters.minScore));
   if (filters.dateRange !== 'all') params.set('range', filters.dateRange);
-  if (filters.scoredOnly) params.set('scored', '1');
+  if (!filters.scoredOnly) params.set('scored', '0');
   if (filters.sort !== 'score_desc') params.set('sort', filters.sort);
   if (view !== 'board') params.set('view', view);
   if (layout !== 'cards') params.set('layout', layout);

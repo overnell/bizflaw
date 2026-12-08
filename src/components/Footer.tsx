@@ -17,7 +17,7 @@ export function Footer({ generatedAt, sourcesNote }: FooterProps) {
       <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-slate-400">
         <div className="space-y-1">
           <p className="font-medium text-slate-700 dark:text-slate-300">
-            DailySync · Data sources: Stack Exchange, Hacker News, and public GitHub Issues.
+            Bizflaw · Data sources: Stack Exchange, Hacker News, and public GitHub Issues.
           </p>
           <p>
             Excerpts are shortened to 300 characters or fewer and link directly back to the original thread. All discussion content belongs to its respective authors.

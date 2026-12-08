@@ -1,9 +1,10 @@
 {
-  "userAgent": "DailySyncBot/1.0 (+https://github.com/dailysync; public-api-research)",
+  "userAgent": "BizflawBot/1.0 (+https://github.com/bizflaw; public-api-research)",
   "maxNewItemsPerRun": 150,
   "maxTotalItems": 500,
   "seenRetentionDays": 90,
   "recencyDecayHalfLifeDays": 45,
+  "maxUnscoredAttempts": 3,
   "totalTimeBudgetMinutes": 8,
   "preFilter": {
     "minTextLength": 90,
@@ -23,7 +24,7 @@
       },
       {
         "provider": "groq",
-        "model": "llama-3.3-70b-versatile"
+        "model": "openai/gpt-oss-120b"
       },
       {
         "provider": "groq",
@@ -49,11 +50,11 @@
         "softwareengineering",
         "workplace"
       ],
+      "maxSitesPerRun": 2,
       "lookbackDays": 7,
       "pageSize": 20,
       "maxItems": 60,
-      "delayBetweenRequestsMs": 2000,
-      "maxRetries": 2
+      "delayBetweenRequestsMs": 2000
     },
     "hackernews": {
       "enabled": true,

@@ -74,7 +74,7 @@ export function FilterSidebar({
     filters.orgSize !== 'all',
     filters.minScore > 0,
     filters.dateRange !== 'all',
-    filters.scoredOnly,
+    filters.scoredOnly !== DEFAULT_FILTERS.scoredOnly,
   ].filter(Boolean).length;
 
   const isDirty = hasActiveFilters(filters);

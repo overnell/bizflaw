@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { normalizeItem } from '../normalize.js';
+import { normalizeItem, sanitizeErrorBody } from '../normalize.js';
 
 const SITE_LABELS = {
   serverfault: 'Server Fault',
@@ -15,27 +15,47 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function summarizeErrorBody(bodyText) {
-  const clean = String(bodyText ?? '').replace(/\s+/g, ' ').trim();
-  return clean.slice(0, 400);
+export function selectSitesForRun(
+  sites,
+  maxSitesPerRun = 2,
+  now = new Date(),
+) {
+  if (!Array.isArray(sites) || sites.length === 0) return [];
+  const cap = Math.max(1, Math.min(sites.length, maxSitesPerRun));
+  const dayIndex = Math.floor(now.getTime() / (24 * 60 * 60 * 1000));
+  const startIdx = (dayIndex * cap) % sites.length;
+  const selected = [];
+  for (let i = 0; i < cap; i++) {
+    const site = sites[(startIdx + i) % sites.length];
+    if (!selected.includes(site)) {
+      selected.push(site);
+    }
+  }
+  return selected;
 }
 
 export async function fetchCandidates(sourceConfig = {}, context = {}) {
   const {
-    userAgent = 'DailySyncBot/1.0',
+    userAgent = 'BizflawBot/1.0',
     dryRun = false,
     fixturesDir,
     collectedAt = new Date().toISOString(),
+    env = process.env,
+    fetchImpl = fetch,
+    sleepImpl = sleep,
+    now = new Date(),
   } = context;
 
-  const sites = Array.isArray(sourceConfig.sites)
+  const allSites = Array.isArray(sourceConfig.sites)
     ? sourceConfig.sites
     : ['serverfault', 'security', 'pm', 'dba', 'softwareengineering', 'workplace'];
+  const maxSitesPerRun = Math.min(2, Math.max(1, sourceConfig.maxSitesPerRun ?? 2));
+  const sites = selectSitesForRun(allSites, maxSitesPerRun, now);
   const maxItems = sourceConfig.maxItems ?? 60;
   const pageSize = Math.min(100, sourceConfig.pageSize ?? 20);
   const lookbackDays = sourceConfig.lookbackDays ?? 7;
   const delayMs = sourceConfig.delayBetweenRequestsMs ?? 2000;
-  const maxRetries = sourceConfig.maxRetries ?? 2;
+  const seKey = typeof env.STACKEXCHANGE_KEY === 'string' ? env.STACKEXCHANGE_KEY.trim() : '';
 
   if (dryRun) {
     const raw = await fs.readFile(
@@ -58,13 +78,16 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
   }
 
   const fromDate = Math.floor(
-    (Date.now() - lookbackDays * 24 * 60 * 60 * 1000) / 1000,
+    (now.getTime() - lookbackDays * 24 * 60 * 60 * 1000) / 1000,
   );
   const results = [];
+  const throttledSites = new Set();
 
   for (let i = 0; i < sites.length; i++) {
     if (results.length >= maxItems) break;
     const site = sites[i];
+    if (throttledSites.has(site)) continue;
+
     const params = new URLSearchParams({
       order: 'desc',
       sort: 'activity',
@@ -73,12 +96,15 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
       fromdate: String(fromDate),
       filter: 'withbody',
     });
+    if (seKey) {
+      params.set('key', seKey);
+    }
 
     const url = `https://api.stackexchange.com/2.3/questions?${params.toString()}`;
-    let payload = null;
+    let backoffSec = 0;
 
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      const res = await fetch(url, {
+    try {
+      const res = await fetchImpl(url, {
         headers: {
           'User-Agent': userAgent,
           Accept: 'application/json',
@@ -87,58 +113,62 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
       });
 
       if (res.ok) {
-        payload = await res.json();
-        break;
-      }
-
-      const errorBody = await res.text().catch(() => '');
-      console.warn(
-        `[stackexchange] site=${site} HTTP ${res.status} body=${summarizeErrorBody(errorBody)}`,
-      );
-
-      const isThrottle =
-        res.status === 429 ||
-        (res.status === 400 && errorBody.includes('throttle_violation'));
-
-      if (isThrottle && attempt < maxRetries) {
-        const retryAfterSec = Number(res.headers?.get?.('retry-after'));
-        const waitMs =
-          Number.isFinite(retryAfterSec) && retryAfterSec > 0
-            ? Math.min(retryAfterSec * 1000, 15000)
-            : 2500 * 2 ** attempt;
-        await sleep(waitMs);
-        continue;
-      }
-
-      break;
-    }
-
-    if (payload) {
-      for (const q of payload.items ?? []) {
-        if (!q?.question_id || !q?.link || !q?.title) continue;
-        results.push(
-          normalizeItem({
-            id: `se-${site}-${q.question_id}`,
-            source: 'stackexchange',
-            sourceDetail: SITE_LABELS[site] ?? `${site} Stack Exchange`,
-            url: q.link,
-            title: q.title,
-            body: q.body ?? '',
-            postedAt: (q.creation_date ?? Math.floor(Date.now() / 1000)) * 1000,
-            collectedAt,
-          }),
+        const payload = await res.json();
+        if (typeof payload?.backoff === 'number' && payload.backoff > 0) {
+          backoffSec = payload.backoff;
+        }
+        for (const q of payload?.items ?? []) {
+          if (!q?.question_id || !q?.link || !q?.title) continue;
+          results.push(
+            normalizeItem({
+              id: `se-${site}-${q.question_id}`,
+              source: 'stackexchange',
+              sourceDetail: SITE_LABELS[site] ?? `${site} Stack Exchange`,
+              url: q.link,
+              title: q.title,
+              body: q.body ?? '',
+              postedAt: (q.creation_date ?? Math.floor(now.getTime() / 1000)) * 1000,
+              collectedAt,
+            }),
+          );
+          if (results.length >= maxItems) break;
+        }
+      } else {
+        const errorBody = await res.text().catch(() => '');
+        console.warn(
+          `[stackexchange] site=${site} HTTP ${res.status} body=${sanitizeErrorBody(errorBody)}`,
         );
-        if (results.length >= maxItems) break;
-      }
 
-      if (typeof payload.backoff === 'number' && payload.backoff > 0) {
-        await sleep(Math.min(payload.backoff * 1000, 15000));
-        continue;
+        try {
+          const parsedErr = JSON.parse(errorBody);
+          if (typeof parsedErr?.backoff === 'number' && parsedErr.backoff > 0) {
+            backoffSec = parsedErr.backoff;
+          }
+        } catch {
+          // ignore non-JSON error body
+        }
+
+        if (
+          res.status === 429 ||
+          errorBody.includes('throttle_violation')
+        ) {
+          throttledSites.add(site);
+          console.warn(
+            `[stackexchange] site=${site} throttled; stopping requests to this site for this run.`,
+          );
+        }
       }
+    } catch (err) {
+      console.warn(
+        `[stackexchange] site=${site} request error: ${sanitizeErrorBody(err.message)}`,
+      );
     }
 
-    if (i < sites.length - 1 && delayMs > 0) {
-      await sleep(delayMs);
+    if (i < sites.length - 1) {
+      const waitMs = Math.max(delayMs, backoffSec * 1000);
+      if (waitMs > 0) {
+        await sleepImpl(waitMs);
+      }
     }
   }
 

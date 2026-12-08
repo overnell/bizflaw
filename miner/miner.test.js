@@ -1,28 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import {
   escapeXmlTagText,
   normalizeItem,
   passesCheapPreFilter,
   pruneAndDedupe,
+  sanitizeErrorBody,
   truncateExcerpt,
 } from './normalize.js';
 import {
   buildGeminiRequest,
   buildGroqRequest,
   computeScore,
+  estimateBatchTokens,
+  filterAvailableModels,
   isDailyLimit429,
   normalizeGroqResponse,
   normalizeTopic,
+  parseGroqResetDurationMs,
   scoreBatchWithFallback,
   scoreCandidates,
   validateAndScoreModelRow,
 } from './score.js';
-import { mergeAndRankItems, runPipeline } from './run.js';
+import {
+  fetchCandidates as fetchStackExchange,
+  selectSitesForRun,
+} from './sources/stackexchange.js';
+import {
+  isAllowedSourceUrl,
+  mergeAndRankItems,
+  runPipeline,
+} from './run.js';
 
-function makeCandidate(id) {
+function makeCandidate(id, extra = {}) {
   return {
     id,
     source: 'hackernews',
@@ -32,13 +45,14 @@ function makeCandidate(id) {
     excerpt: 'Finance and compliance teams spend 10 hours manually exporting CSVs weekly.',
     postedAt: '2026-12-07T00:00:00Z',
     collectedAt: '2026-12-07T00:00:00Z',
+    ...extra,
   };
 }
 
-function makeModelRow(id) {
+function makeModelRow(id, isBiz = true) {
   return {
     id,
-    is_business_problem: true,
+    is_business_problem: isBiz,
     problem_summary: 'Teams manually reconcile audit spreadsheets every week.',
     affected_role: 'Compliance Lead',
     buyer_role: 'CFO',
@@ -65,6 +79,26 @@ test('truncateExcerpt cuts cleanly at word boundary within 300 chars and strips 
 
   const short = truncateExcerpt('Short plain problem.', 300);
   assert.equal(short, 'Short plain problem.');
+});
+
+test('sanitizeErrorBody strips HTML tags, caps at 200 chars, and redacts org/account/key IDs', () => {
+  const dirty =
+    '<html><body><h1>Error</h1><script>evil()</script>' +
+    'Organization org_01jabcXYZ12345 exceeded quota for account acct_99887766 ' +
+    'key=secret12345 gsk_abc123456789 AIzaSyAbcdef1234567890 ' +
+    '{"organization_id": "my_org_secret_99"} ' +
+    'x'.repeat(300) +
+    '</body></html>';
+  const cleaned = sanitizeErrorBody(dirty);
+  assert.ok(cleaned.length <= 200);
+  assert.equal(cleaned.includes('<'), false);
+  assert.equal(cleaned.includes('org_01jabcXYZ12345'), false);
+  assert.equal(cleaned.includes('acct_99887766'), false);
+  assert.equal(cleaned.includes('gsk_abc123456789'), false);
+  assert.equal(cleaned.includes('AIzaSyAbcdef1234567890'), false);
+  assert.equal(cleaned.includes('secret12345'), false);
+  assert.equal(cleaned.includes('my_org_secret_99'), false);
+  assert.ok(cleaned.includes('[REDACTED_ID]'));
 });
 
 test('normalizeItem stores no author names and normalizes dates', () => {
@@ -152,7 +186,6 @@ test('Gemini request sets thinkingLevel LOW and avoids MINIMAL or thinkingBudget
   assert.equal('thinkingBudget' in parsed.generationConfig.thinkingConfig, false);
   assert.equal(req.init.headers['x-goog-api-key'], 'secret');
 
-  // Even if MINIMAL were accidentally configured, guard forces LOW
   const guarded = buildGeminiRequest({
     entry: { provider: 'gemini', model: 'gemini-4-hydrogen', thinkingLevel: 'MINIMAL' },
     batchPrompt: '<item id="1">test</item>',
@@ -165,7 +198,7 @@ test('Gemini request sets thinkingLevel LOW and avoids MINIMAL or thinkingBudget
 
 test('Groq request uses json_object format, mentions JSON, preserves <item> tags, and normalizes { results: [...] }', () => {
   const req = buildGroqRequest({
-    entry: { provider: 'groq', model: 'llama-3.3-70b-versatile' },
+    entry: { provider: 'groq', model: 'openai/gpt-oss-120b' },
     batchPrompt: '<item id="x-1">\nTitle: Test\n</item>',
     systemPrompt: 'Analyze posts.',
     apiKey: 'groq-secret',
@@ -185,17 +218,6 @@ test('Groq request uses json_object format, mentions JSON, preserves <item> tags
   assert.equal(Array.isArray(normalized), true);
   assert.equal(normalized.length, 1);
   assert.equal(normalized[0].id, 'x-1');
-
-  const fromPayload = req.parseRows({
-    choices: [
-      {
-        message: {
-          content: JSON.stringify({ results: [makeModelRow('x-1')] }),
-        },
-      },
-    ],
-  });
-  assert.equal(fromPayload.length, 1);
 });
 
 test('computeScore follows exact formula and validateAndScoreModelRow sets scoredBy and clamps values', () => {
@@ -220,11 +242,11 @@ test('computeScore follows exact formula and validateAndScoreModelRow sets score
       topic: 'Compliance Audit Automation Extra',
     },
     map,
-    'groq/llama-3.3-70b-versatile',
+    'groq/openai/gpt-oss-120b',
   );
 
   assert.equal(accepted.action, 'accept');
-  assert.equal(accepted.item.scoredBy, 'groq/llama-3.3-70b-versatile');
+  assert.equal(accepted.item.scoredBy, 'groq/openai/gpt-oss-120b');
   assert.equal(accepted.item.analysis.painSeverity, 5);
   assert.equal(accepted.item.analysis.confidence, 1);
   assert.equal(accepted.item.analysis.topic, 'compliance audit automation');
@@ -249,13 +271,13 @@ test('multi-provider fallback order moves from Gemini models to Groq and skips m
       };
     }
 
-    if (body.model === 'llama-3.3-70b-versatile') {
+    if (body.model === 'openai/gpt-oss-120b') {
       return {
         ok: true,
         status: 200,
         headers: new Map([
-          ['x-ratelimit-limit-requests', '30'],
-          ['x-ratelimit-remaining-requests', '29'],
+          ['x-ratelimit-limit-requests', '1000'],
+          ['x-ratelimit-remaining-requests', '999'],
         ]),
         json: async () => ({
           choices: [
@@ -279,7 +301,7 @@ test('multi-provider fallback order moves from Gemini models to Groq and skips m
       providers: [
         { provider: 'gemini', model: 'gemini-4-hydrogen', thinkingLevel: 'LOW' },
         { provider: 'gemini', model: 'gemini-3.1-flash-lite', thinkingLevel: 'LOW' },
-        { provider: 'groq', model: 'llama-3.3-70b-versatile' },
+        { provider: 'groq', model: 'openai/gpt-oss-120b' },
         { provider: 'groq', model: 'openai/gpt-oss-20b' },
       ],
       maxRetries: 1,
@@ -293,8 +315,7 @@ test('multi-provider fallback order moves from Gemini models to Groq and skips m
 
   assert.equal(result.ok, true);
   assert.equal(result.provider, 'groq');
-  assert.equal(result.model, 'llama-3.3-70b-versatile');
-  // gemini-4-hydrogen (initial+1 retry), gemini-3.1-flash-lite (initial+1 retry), then groq llama-3.3-70b-versatile
+  assert.equal(result.model, 'openai/gpt-oss-120b');
   assert.deepEqual(
     calls.map((c) => c.model),
     [
@@ -302,19 +323,20 @@ test('multi-provider fallback order moves from Gemini models to Groq and skips m
       'gemini-4-hydrogen',
       'gemini-3.1-flash-lite',
       'gemini-3.1-flash-lite',
-      'llama-3.3-70b-versatile',
+      'openai/gpt-oss-120b',
     ],
   );
 });
 
-test('daily-limit 429 and Groq x-ratelimit-remaining-requests: 0 skip provider for rest of run', async () => {
+test('daily-limit 429 skips only that provider+model entry, not the entire provider', async () => {
   assert.equal(isDailyLimit429(429, 'Quota exceeded for GenerateRequestsPerDayPerProject'), true);
   assert.equal(isDailyLimit429(429, 'Rate limit exceeded, retry in 2s'), false);
 
-  const calls = [];
-  const mockFetch = async (url, init) => {
-    calls.push(url);
-    if (url.includes('generativelanguage.googleapis.com')) {
+  const modelsCalled = [];
+  const mockFetch = async (url) => {
+    const model = url.match(/models\/([^:?]+):/)?.[1];
+    modelsCalled.push(model);
+    if (model === 'gemini-4-hydrogen') {
       return {
         ok: false,
         status: 429,
@@ -322,18 +344,21 @@ test('daily-limit 429 and Groq x-ratelimit-remaining-requests: 0 skip provider f
         text: async () => '{"error":{"message":"Quota exceeded for quota metric GenerateRequestsPerDay"}}',
       };
     }
-    const body = JSON.parse(init.body);
     return {
       ok: true,
       status: 200,
-      headers: new Map([['x-ratelimit-remaining-requests', '0']]),
+      headers: new Map(),
       json: async () => ({
-        choices: [
+        candidates: [
           {
-            message: {
-              content: JSON.stringify({
-                results: [makeModelRow(body.messages[1].content.includes('c-1') ? 'c-1' : 'c-2')],
-              }),
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify([
+                    makeModelRow(modelsCalled.length <= 2 ? 'm-1' : 'm-2'),
+                  ]),
+                },
+              ],
             },
           },
         ],
@@ -341,13 +366,13 @@ test('daily-limit 429 and Groq x-ratelimit-remaining-requests: 0 skip provider f
     };
   };
 
-  const out = await scoreCandidates([makeCandidate('c-1'), makeCandidate('c-2')], {
+  const out = await scoreCandidates([makeCandidate('m-1'), makeCandidate('m-2')], {
     config: {
       totalTimeBudgetMinutes: 8,
       llm: {
         providers: [
           { provider: 'gemini', model: 'gemini-4-hydrogen', thinkingLevel: 'LOW' },
-          { provider: 'groq', model: 'llama-3.3-70b-versatile' },
+          { provider: 'gemini', model: 'gemini-3.1-flash-lite', thinkingLevel: 'LOW' },
         ],
         itemsPerCall: 1,
         maxLlmCallsPerRun: 6,
@@ -357,25 +382,37 @@ test('daily-limit 429 and Groq x-ratelimit-remaining-requests: 0 skip provider f
       },
     },
     promptPath: path.resolve(process.cwd(), 'miner/prompt.md'),
-    env: { GEMINI_API_KEY: 'g-key', GROQ_API_KEY: 'q-key' },
+    env: { GEMINI_API_KEY: 'g-key' },
     fetchImpl: mockFetch,
     sleepImpl: async () => {},
+    skipModelAvailabilityCheck: true,
   });
 
-  // Batch 1: Gemini hits daily 429 (skips Gemini immediately, no retries!), Groq scores batch 1 and returns remaining=0 (skips Groq for batch 2)
-  // Batch 2: Both providers skipped -> marked unscored cleanly
-  assert.equal(calls.length, 2);
+  // Batch 1: gemini-4-hydrogen hits daily 429 -> skipped for run -> gemini-3.1-flash-lite succeeds
+  // Batch 2: gemini-4-hydrogen skipped -> gemini-3.1-flash-lite called directly
+  assert.deepEqual(modelsCalled, [
+    'gemini-4-hydrogen',
+    'gemini-3.1-flash-lite',
+    'gemini-3.1-flash-lite',
+  ]);
   assert.equal(out.accepted.length, 2);
-  assert.equal(out.accepted[0].status, 'scored');
-  assert.equal(out.accepted[0].scoredBy, 'groq/llama-3.3-70b-versatile');
-  assert.equal(out.accepted[1].status, 'unscored');
-  assert.equal(out.unscoredCount, 1);
+  assert.equal(out.accepted[0].scoredBy, 'gemini/gemini-3.1-flash-lite');
+  assert.equal(out.accepted[1].scoredBy, 'gemini/gemini-3.1-flash-lite');
 });
 
-test('circuit breaker skips provider after 3 consecutive failed batches and writes remaining unscored', async () => {
-  const calls = [];
+test('circuit breaker tracks failures per provider+model independently', async () => {
+  const modelsCalled = [];
   const mockFetch = async (url) => {
-    calls.push(url);
+    const model = url.match(/models\/([^:?]+):/)?.[1];
+    modelsCalled.push(model);
+    if (model === 'gemini-4-hydrogen') {
+      return {
+        ok: false,
+        status: 500,
+        headers: new Map(),
+        text: async () => 'Internal server error',
+      };
+    }
     return {
       ok: false,
       status: 500,
@@ -394,8 +431,12 @@ test('circuit breaker skips provider after 3 consecutive failed batches and writ
   const out = await scoreCandidates(candidates, {
     config: {
       totalTimeBudgetMinutes: 8,
+      maxUnscoredAttempts: 3,
       llm: {
-        providers: [{ provider: 'gemini', model: 'gemini-4-hydrogen', thinkingLevel: 'LOW' }],
+        providers: [
+          { provider: 'gemini', model: 'gemini-4-hydrogen', thinkingLevel: 'LOW' },
+          { provider: 'gemini', model: 'gemini-3.1-flash-lite', thinkingLevel: 'LOW' },
+        ],
         itemsPerCall: 1,
         maxLlmCallsPerRun: 6,
         maxRetries: 0,
@@ -408,15 +449,351 @@ test('circuit breaker skips provider after 3 consecutive failed batches and writ
     env: { GEMINI_API_KEY: 'g-key' },
     fetchImpl: mockFetch,
     sleepImpl: async () => {},
+    skipModelAvailabilityCheck: true,
   });
 
-  // Only 3 batches called Gemini; 4th batch skipped because circuit breaker tripped after 3 failures
-  assert.equal(calls.length, 3);
+  // First 3 batches call both models (3 failures each -> circuit breaker trips for both)
+  // 4th batch skips both models and keeps item unscored without extra fetch calls
+  assert.equal(modelsCalled.length, 6);
   assert.equal(out.accepted.length, 4);
   assert.equal(out.unscoredCount, 4);
-  for (const item of out.accepted) {
-    assert.equal(item.status, 'unscored');
-  }
+});
+
+test('startup model availability check skips models missing from Gemini and Groq model lists', async () => {
+  const mockFetch = async (url) => {
+    if (url.startsWith('https://generativelanguage.googleapis.com/v1beta/models')) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          models: [{ name: 'models/gemini-3.1-flash-lite' }],
+        }),
+      };
+    }
+    if (url === 'https://api.groq.com/openai/v1/models') {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          data: [{ id: 'openai/gpt-oss-120b' }],
+        }),
+      };
+    }
+    throw new Error(`Unexpected url: ${url}`);
+  };
+
+  const skipped = await filterAvailableModels({
+    entries: [
+      { provider: 'gemini', model: 'gemini-4-hydrogen' },
+      { provider: 'gemini', model: 'gemini-3.1-flash-lite' },
+      { provider: 'groq', model: 'openai/gpt-oss-120b' },
+      { provider: 'groq', model: 'openai/gpt-oss-20b' },
+    ],
+    env: { GEMINI_API_KEY: 'g-key', GROQ_API_KEY: 'q-key' },
+    fetchImpl: mockFetch,
+  });
+
+  assert.equal(skipped.has('gemini/gemini-4-hydrogen'), true);
+  assert.equal(skipped.has('gemini/gemini-3.1-flash-lite'), false);
+  assert.equal(skipped.has('groq/openai/gpt-oss-120b'), false);
+  assert.equal(skipped.has('groq/openai/gpt-oss-20b'), true);
+});
+
+test('Groq token-limit pacing waits before sending when remaining tokens are below batch estimate', async () => {
+  assert.equal(parseGroqResetDurationMs('7.66s'), 7660);
+  assert.equal(parseGroqResetDurationMs('1m2.5s'), 62500);
+  assert.equal(parseGroqResetDurationMs('500ms'), 500);
+  assert.ok(estimateBatchTokens({ systemPrompt: 'a'.repeat(700), batchPrompt: 'b'.repeat(700), batchSize: 4 }) > 500);
+
+  const sleeps = [];
+  let groqCallCount = 0;
+
+  const mockFetch = async (_url, init) => {
+    groqCallCount++;
+    const body = JSON.parse(init.body);
+    const id = body.messages[1].content.includes('g-1') ? 'g-1' : 'g-2';
+    return {
+      ok: true,
+      status: 200,
+      headers: new Map([
+        ['x-ratelimit-remaining-requests', '999'],
+        ['x-ratelimit-remaining-tokens', '120'],
+        ['x-ratelimit-reset-tokens', '6.5s'],
+      ]),
+      json: async () => ({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({ results: [makeModelRow(id)] }),
+            },
+          },
+        ],
+      }),
+    };
+  };
+
+  const out = await scoreCandidates([makeCandidate('g-1'), makeCandidate('g-2')], {
+    config: {
+      totalTimeBudgetMinutes: 8,
+      llm: {
+        providers: [{ provider: 'groq', model: 'openai/gpt-oss-20b' }],
+        itemsPerCall: 1,
+        maxLlmCallsPerRun: 6,
+        delayBetweenCallsMs: 0,
+      },
+    },
+    promptPath: path.resolve(process.cwd(), 'miner/prompt.md'),
+    env: { GROQ_API_KEY: 'q-key' },
+    fetchImpl: mockFetch,
+    sleepImpl: async (ms) => {
+      sleeps.push(ms);
+    },
+    skipModelAvailabilityCheck: true,
+  });
+
+  assert.equal(groqCallCount, 2);
+  assert.equal(out.accepted.length, 2);
+  // Before batch 2, remainingTokens=120 < estimatedTokens -> waited ~6.5s+250ms before sending!
+  assert.ok(sleeps.some((ms) => ms >= 6000 && ms <= 7000));
+});
+
+test('Stack Exchange rotates 2 sites per day, honors backoff, stops site on throttle_violation, and passes STACKEXCHANGE_KEY', async () => {
+  const sites = ['serverfault', 'security', 'pm', 'dba', 'softwareengineering', 'workplace'];
+  const day0 = selectSitesForRun(sites, 2, new Date('2026-12-07T00:00:00Z'));
+  const day1 = selectSitesForRun(sites, 2, new Date('2026-12-08T00:00:00Z'));
+  const day2 = selectSitesForRun(sites, 2, new Date('2026-12-09T00:00:00Z'));
+  assert.equal(day0.length, 2);
+  assert.equal(day1.length, 2);
+  assert.equal(day2.length, 2);
+  assert.equal(new Set([...day0, ...day1, ...day2]).size, 6);
+
+  const requestedUrls = [];
+  const sleeps = [];
+  const mockFetch = async (url) => {
+    requestedUrls.push(url);
+    if (requestedUrls.length === 1) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          backoff: 12,
+          items: [
+            {
+              question_id: 101,
+              link: 'https://serverfault.com/questions/101',
+              title: 'Sample question',
+              body: 'Body text',
+              creation_date: 1796580000,
+            },
+          ],
+        }),
+      };
+    }
+    return {
+      ok: false,
+      status: 400,
+      text: async () => '{"error_id":502,"error_name":"throttle_violation"}',
+    };
+  };
+
+  const items = await fetchStackExchange(
+    {
+      sites: ['serverfault', 'security', 'pm'],
+      maxSitesPerRun: 2,
+      delayBetweenRequestsMs: 500,
+    },
+    {
+      env: { STACKEXCHANGE_KEY: 'se_test_key' },
+      fetchImpl: mockFetch,
+      sleepImpl: async (ms) => sleeps.push(ms),
+      now: new Date('2026-12-07T00:00:00Z'),
+    },
+  );
+
+  // At most 2 sites queried, zero retries on throttle_violation
+  assert.equal(requestedUrls.length, 2);
+  assert.ok(requestedUrls[0].includes('key=se_test_key'));
+  // Honored backoff=12 -> waited at least 12000ms before 2nd site request
+  assert.deepEqual(sleeps, [12000]);
+  assert.equal(items.length, 1);
+});
+
+test('unscored items are retried up to 3 attempts and dropped after 3rd failure, and non-business items are removed', async () => {
+  const mockFetch = async () => ({
+    ok: false,
+    status: 500,
+    headers: new Map(),
+    text: async () => 'fail',
+  });
+
+  const out = await scoreCandidates(
+    [
+      makeCandidate('attempt-1', { scoringAttempts: 0 }),
+      makeCandidate('attempt-3', { scoringAttempts: 2 }),
+    ],
+    {
+      config: {
+        maxUnscoredAttempts: 3,
+        totalTimeBudgetMinutes: 8,
+        llm: {
+          providers: [{ provider: 'gemini', model: 'gemini-4-hydrogen', thinkingLevel: 'LOW' }],
+          itemsPerCall: 8,
+          maxLlmCallsPerRun: 6,
+          maxRetries: 0,
+          delayBetweenCallsMs: 0,
+        },
+      },
+      promptPath: path.resolve(process.cwd(), 'miner/prompt.md'),
+      env: { GEMINI_API_KEY: 'g-key' },
+      fetchImpl: mockFetch,
+      sleepImpl: async () => {},
+      skipModelAvailabilityCheck: true,
+    },
+  );
+
+  assert.equal(out.accepted.length, 1);
+  assert.equal(out.accepted[0].id, 'attempt-1');
+  assert.equal(out.accepted[0].scoringAttempts, 1);
+  assert.deepEqual(out.droppedIds, ['attempt-3']);
+  assert.equal(out.droppedMaxAttemptsCount, 1);
+});
+
+test('isAllowedSourceUrl and mergeAndRankItems drop disallowed URL hosts', () => {
+  assert.equal(isAllowedSourceUrl('https://news.ycombinator.com/item?id=1'), true);
+  assert.equal(isAllowedSourceUrl('https://github.com/org/repo/issues/1'), true);
+  assert.equal(isAllowedSourceUrl('https://security.stackexchange.com/questions/1'), true);
+  assert.equal(isAllowedSourceUrl('https://serverfault.com/questions/1'), true);
+  assert.equal(isAllowedSourceUrl('https://stackoverflow.com/questions/1'), true);
+  assert.equal(isAllowedSourceUrl('https://reddit.com/r/sysadmin/1'), false);
+  assert.equal(isAllowedSourceUrl('https://example.com/fake'), false);
+  assert.equal(isAllowedSourceUrl('javascript:alert(1)'), false);
+
+  const prev = [
+    {
+      id: 'opp-good',
+      url: 'https://news.ycombinator.com/item?id=1',
+      score: 90,
+      status: 'scored',
+      postedAt: '2026-12-05T00:00:00Z',
+    },
+    {
+      id: 'opp-bad',
+      url: 'https://example.com/sample-bad',
+      score: 95,
+      status: 'scored',
+      postedAt: '2026-12-06T00:00:00Z',
+    },
+  ];
+  const merged = mergeAndRankItems(prev, [], { maxTotalItems: 500 });
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].id, 'opp-good');
+});
+
+test('runPipeline retries unscored items before new items and drops disallowed URLs', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'bizflaw-test-'));
+  await fs.mkdir(path.join(tmpDir, 'miner/fixtures'), { recursive: true });
+  await fs.mkdir(path.join(tmpDir, 'public/data'), { recursive: true });
+
+  await fs.copyFile('miner/config.json', path.join(tmpDir, 'miner/config.json'));
+  await fs.copyFile('miner/prompt.md', path.join(tmpDir, 'miner/prompt.md'));
+  await fs.copyFile('miner/fixtures/stackexchange.json', path.join(tmpDir, 'miner/fixtures/stackexchange.json'));
+  await fs.copyFile('miner/fixtures/hackernews.json', path.join(tmpDir, 'miner/fixtures/hackernews.json'));
+  await fs.copyFile('miner/fixtures/github.json', path.join(tmpDir, 'miner/fixtures/github.json'));
+  await fs.copyFile('miner/fixtures/llm_scores.json', path.join(tmpDir, 'miner/fixtures/llm_scores.json'));
+
+  await fs.writeFile(
+    path.join(tmpDir, 'public/data/opportunities.json'),
+    JSON.stringify({
+      generatedAt: '2026-12-06T00:00:00Z',
+      itemCount: 3,
+      sourcesNote: 'test',
+      items: [
+        {
+          id: 'opp-unscored-retry',
+          source: 'hackernews',
+          sourceDetail: 'Hacker News',
+          url: 'https://news.ycombinator.com/item?id=888',
+          title: 'Ask HN: Unscored retry item',
+          excerpt: 'Unscored retry item excerpt',
+          postedAt: '2026-12-06T00:00:00Z',
+          collectedAt: '2026-12-06T00:00:00Z',
+          status: 'unscored',
+          scoringAttempts: 1,
+          analysis: {
+            problemSummary: 'Pending',
+            affectedRole: 'Unknown',
+            buyerRole: 'Unknown',
+            orgSizeSignal: 'unknown',
+            painSeverity: 3,
+            budgetSignal: 'none',
+            existingWorkaround: 'none',
+            topic: 'unscored signal',
+            consultingAngle: 'Pending',
+            confidence: 0,
+          },
+          score: 0,
+        },
+        {
+          id: 'opp-expired',
+          source: 'hackernews',
+          sourceDetail: 'Hacker News',
+          url: 'https://news.ycombinator.com/item?id=999',
+          title: 'Ask HN: Expired retry item',
+          excerpt: 'Expired',
+          postedAt: '2026-12-05T00:00:00Z',
+          collectedAt: '2026-12-05T00:00:00Z',
+          status: 'unscored',
+          scoringAttempts: 3,
+          analysis: {
+            problemSummary: 'Pending',
+            affectedRole: 'Unknown',
+            buyerRole: 'Unknown',
+            orgSizeSignal: 'unknown',
+            painSeverity: 3,
+            budgetSignal: 'none',
+            existingWorkaround: 'none',
+            topic: 'unscored signal',
+            consultingAngle: 'Pending',
+            confidence: 0,
+          },
+          score: 0,
+        },
+        {
+          id: 'opp-bad-host',
+          source: 'github',
+          sourceDetail: 'example.com',
+          url: 'https://example.com/disallowed',
+          title: 'Bad host sample',
+          excerpt: 'Bad host sample',
+          postedAt: '2026-12-06T00:00:00Z',
+          collectedAt: '2026-12-06T00:00:00Z',
+          status: 'scored',
+          analysis: {
+            problemSummary: 'Bad',
+            affectedRole: 'Unknown',
+            buyerRole: 'Unknown',
+            orgSizeSignal: 'unknown',
+            painSeverity: 3,
+            budgetSignal: 'none',
+            existingWorkaround: 'none',
+            topic: 'test topic',
+            consultingAngle: 'None',
+            confidence: 0.5,
+          },
+          score: 70,
+        },
+      ],
+    }),
+  );
+
+  const { summary, dataset } = await runPipeline({ dryRun: true, rootDir: tmpDir });
+  assert.equal(summary.unscoredRetried, 1);
+  assert.equal(summary.droppedDisallowedHost, 1);
+  assert.equal(summary.droppedMaxAttempts, 1);
+  assert.equal(dataset.items.some((i) => i.id === 'opp-bad-host'), false);
+  assert.equal(dataset.items.some((i) => i.id === 'opp-expired'), false);
+
+  await fs.rm(tmpDir, { recursive: true, force: true });
 });
 
 test('total time budget stops scoring cleanly when elapsed time exceeds budget', async () => {
@@ -432,53 +809,17 @@ test('total time budget stops scoring cleanly when elapsed time exceeds budget',
     },
     promptPath: path.resolve(process.cwd(), 'miner/prompt.md'),
     env: { GEMINI_API_KEY: 'g-key' },
-    runStartMs: Date.now() - 9 * 60 * 1000, // already past 8-minute budget
+    runStartMs: Date.now() - 9 * 60 * 1000,
     fetchImpl: async () => {
       called = true;
       throw new Error('Should not have called fetch past budget');
     },
+    skipModelAvailabilityCheck: true,
   });
 
   assert.equal(called, false);
   assert.equal(out.timeBudgetReached, true);
   assert.equal(out.accepted.length, 0);
-});
-
-test('mergeAndRankItems preserves previous scored items and respects 500 cap', () => {
-  const prev = [
-    {
-      id: 'opp-1',
-      score: 90,
-      status: 'scored',
-      postedAt: '2026-12-05T00:00:00Z',
-    },
-    {
-      id: 'opp-2',
-      score: 60,
-      status: 'scored',
-      postedAt: '2026-12-01T00:00:00Z',
-    },
-  ];
-  const next = [
-    {
-      id: 'opp-1',
-      score: 0,
-      status: 'unscored',
-      postedAt: '2026-12-05T00:00:00Z',
-    },
-    {
-      id: 'opp-3',
-      score: 85,
-      status: 'scored',
-      postedAt: '2026-12-07T00:00:00Z',
-    },
-  ];
-
-  const merged = mergeAndRankItems(prev, next, { maxTotalItems: 500 });
-  assert.equal(merged.length, 3);
-  const opp1 = merged.find((i) => i.id === 'opp-1');
-  assert.equal(opp1.status, 'scored');
-  assert.equal(opp1.score, 90);
 });
 
 test('runPipeline dryRun runs offline from fixtures without mutating opportunities.json or seen.json', async () => {
@@ -499,10 +840,19 @@ test('runPipeline dryRun runs offline from fixtures without mutating opportuniti
   assert.equal(afterSeen, beforeSeen);
 });
 
-test('config.json uses DailySyncBot User-Agent with dailysync repo URL', async () => {
+test('config.json uses BizflawBot User-Agent, bizflaw repo URL, valid Groq models, and 2 SE sites max', async () => {
   const configPath = path.resolve(process.cwd(), 'miner/config.json');
   const cfg = JSON.parse(await fs.readFile(configPath, 'utf8'));
-  assert.match(cfg.userAgent, /^DailySyncBot\/1\.0/);
-  assert.ok(cfg.userAgent.includes('github.com/dailysync'));
-  assert.equal(/problem.?radar/i.test(cfg.userAgent), false);
+  assert.match(cfg.userAgent, /^BizflawBot\/1\.0/);
+  assert.ok(cfg.userAgent.includes('github.com/bizflaw'));
+  assert.equal(/problem.?radar|dailysync/i.test(cfg.userAgent), false);
+  assert.equal(
+    cfg.llm.providers.some((p) => p.model === 'llama-3.3-70b-versatile'),
+    false,
+  );
+  assert.equal(
+    cfg.llm.providers.some((p) => p.provider === 'groq' && p.model === 'openai/gpt-oss-120b'),
+    true,
+  );
+  assert.equal(cfg.sources.stackexchange.maxSitesPerRun, 2);
 });

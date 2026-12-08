@@ -34,7 +34,7 @@ export function Header({
           }}
           className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-lg whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
         >
-          DailySync
+          Bizflaw
         </a>
 
         <nav

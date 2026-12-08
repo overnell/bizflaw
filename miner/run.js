@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { passesCheapPreFilter, pruneAndDedupe } from './normalize.js';
+import { passesCheapPreFilter, pruneAndDedupe, sanitizeErrorBody } from './normalize.js';
 import { scoreCandidates } from './score.js';
 import { fetchCandidates as fetchGithub } from './sources/github.js';
 import { fetchCandidates as fetchHackerNews } from './sources/hackernews.js';
@@ -15,6 +15,44 @@ const SOURCE_REGISTRY = [
   { name: 'hackernews', fn: fetchHackerNews },
   { name: 'github', fn: fetchGithub },
 ];
+
+const STACKEXCHANGE_EXACT_HOSTS = new Set([
+  'stackexchange.com',
+  'stackoverflow.com',
+  'serverfault.com',
+  'meta.serverfault.com',
+  'superuser.com',
+  'meta.superuser.com',
+  'askubuntu.com',
+  'meta.askubuntu.com',
+  'stackapps.com',
+  'mathoverflow.net',
+  'meta.mathoverflow.net',
+]);
+
+export function isAllowedSourceUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return false;
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return false;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host === 'news.ycombinator.com') return true;
+  if (host === 'github.com' || host === 'www.github.com') return true;
+  if (
+    STACKEXCHANGE_EXACT_HOSTS.has(host) ||
+    host.endsWith('.stackexchange.com') ||
+    host.endsWith('.stackoverflow.com')
+  ) {
+    return true;
+  }
+  return false;
+}
 
 export function computeRecencyRank(item, now = new Date(), halfLifeDays = 45) {
   const postedMs = Date.parse(item.postedAt);
@@ -33,13 +71,13 @@ export function mergeAndRankItems(
   const byId = new Map();
 
   for (const prev of previousItems ?? []) {
-    if (prev && typeof prev.id === 'string') {
+    if (prev && typeof prev.id === 'string' && isAllowedSourceUrl(prev.url)) {
       byId.set(prev.id, prev);
     }
   }
 
   for (const next of newItems ?? []) {
-    if (!next || typeof next.id !== 'string') continue;
+    if (!next || typeof next.id !== 'string' || !isAllowedSourceUrl(next.url)) continue;
     const existing = byId.get(next.id);
     // Keep previously scored item rather than overwriting with an unscored failure
     if (existing && existing.status === 'scored' && next.status !== 'scored') {
@@ -85,6 +123,46 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
   const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
   const now = new Date();
   const collectedAt = now.toISOString();
+  const maxUnscoredAttempts = Math.max(1, config.maxUnscoredAttempts ?? 3);
+
+  // Load previous items early so we can drop disallowed hosts and retry unscored items first
+  const prevDataset = await readJsonSafe(outputPath, { items: [] });
+  const rawPreviousItems = Array.isArray(prevDataset?.items)
+    ? prevDataset.items
+    : [];
+  const previousAllowedItems = rawPreviousItems.filter((item) =>
+    isAllowedSourceUrl(item?.url),
+  );
+  const droppedDisallowedCount =
+    rawPreviousItems.length - previousAllowedItems.length;
+  if (droppedDisallowedCount > 0) {
+    console.log(
+      `[run] Dropped ${droppedDisallowedCount} items with non-allowed URL hosts from previous dataset.`,
+    );
+  }
+
+  const expiredUnscoredIds = new Set();
+  const unscoredRetries = [];
+  for (const item of previousAllowedItems) {
+    if (item?.status !== 'unscored') continue;
+    const priorAttempts =
+      typeof item.scoringAttempts === 'number' ? item.scoringAttempts : 1;
+    if (priorAttempts >= maxUnscoredAttempts) {
+      expiredUnscoredIds.add(item.id);
+      continue;
+    }
+    unscoredRetries.push({
+      id: item.id,
+      source: item.source,
+      sourceDetail: item.sourceDetail,
+      url: item.url,
+      title: item.title,
+      excerpt: item.excerpt,
+      postedAt: item.postedAt,
+      collectedAt: item.collectedAt,
+      scoringAttempts: priorAttempts,
+    });
+  }
 
   // 1. Fetch from all enabled sources independently
   const fetched = [];
@@ -103,17 +181,22 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
         fixturesDir,
         collectedAt,
         env: process.env,
+        now,
       });
       sourceStats[name] = { fetched: items.length, status: 'ok' };
       fetched.push(...items);
     } catch (err) {
-      console.warn(`[run] source=${name} failed cleanly: ${err.message}`);
+      console.warn(
+        `[run] source=${name} failed cleanly: ${sanitizeErrorBody(err.message)}`,
+      );
       sourceStats[name] = { fetched: 0, status: 'failed' };
     }
   }
 
-  // Cap new items per run
-  const cappedFetched = fetched.slice(0, config.maxNewItemsPerRun ?? 150);
+  // Cap new items per run & ensure allowed host
+  const cappedFetched = fetched
+    .filter((item) => isAllowedSourceUrl(item?.url))
+    .slice(0, config.maxNewItemsPerRun ?? 150);
 
   // 2. Dedupe against seen.json and prune entries older than 90 days
   const seenStore = await readJsonSafe(seenPath, { updatedAt: collectedAt, entries: {} });
@@ -124,13 +207,29 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     now,
   );
 
-  // 3. Cheap pre-filter (no LLM)
+  // 3. Cheap pre-filter (no LLM) on newly fetched items
   const candidatesForLlm = fresh.filter((item) =>
     passesCheapPreFilter(item, config.preFilter),
   );
 
-  // 4 & 5. Score with ordered LLM providers (or fixture scores in dry-run) + code-side formula
-  const scoringResult = await scoreCandidates(candidatesForLlm, {
+  // Queue unscored retries FIRST, before newly fetched items
+  const seenCandidateIds = new Set();
+  const scoringQueue = [];
+  for (const retryItem of unscoredRetries) {
+    if (!seenCandidateIds.has(retryItem.id)) {
+      seenCandidateIds.add(retryItem.id);
+      scoringQueue.push(retryItem);
+    }
+  }
+  for (const freshItem of candidatesForLlm) {
+    if (!seenCandidateIds.has(freshItem.id)) {
+      seenCandidateIds.add(freshItem.id);
+      scoringQueue.push(freshItem);
+    }
+  }
+
+  // 4 & 5. Score retries + new candidates with ordered LLM providers
+  const scoringResult = await scoreCandidates(scoringQueue, {
     config,
     promptPath,
     fixturesDir,
@@ -138,17 +237,24 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     runStartMs: now.getTime(),
   });
 
-  // 6. Merge with previous data and keep top 500 with recency decay
-  const prevDataset = await readJsonSafe(outputPath, { items: [] });
-  const previousItems = Array.isArray(prevDataset?.items)
-    ? prevDataset.items
-    : [];
+  // 6. Remove expired/rejected/dropped items and merge with previous data (top 500 with recency decay)
+  const droppedIdSet = new Set([
+    ...expiredUnscoredIds,
+    ...(scoringResult.droppedIds ?? []),
+  ]);
+  const retainedPreviousItems = previousAllowedItems.filter(
+    (item) => !droppedIdSet.has(item.id),
+  );
 
-  const mergedItems = mergeAndRankItems(previousItems, scoringResult.accepted, {
-    maxTotalItems: config.maxTotalItems ?? 500,
-    halfLifeDays: config.recencyDecayHalfLifeDays ?? 45,
-    now,
-  });
+  const mergedItems = mergeAndRankItems(
+    retainedPreviousItems,
+    scoringResult.accepted,
+    {
+      maxTotalItems: config.maxTotalItems ?? 500,
+      halfLifeDays: config.recencyDecayHalfLifeDays ?? 45,
+      now,
+    },
+  ).filter((item) => isAllowedSourceUrl(item?.url));
 
   const nextDataset = {
     generatedAt: collectedAt,
@@ -162,19 +268,23 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
   const summary = {
     dryRun,
     sources: sourceStats,
+    unscoredRetried: unscoredRetries.length,
     fetchedTotal: fetched.length,
     afterDedupe: fresh.length,
     afterPreFilter: candidatesForLlm.length,
     llmCallsUsed: scoringResult.llmCallsUsed,
     timeBudgetReached: scoringResult.timeBudgetReached,
     droppedNotBusiness: scoringResult.rejectedCount,
+    droppedMaxAttempts:
+      expiredUnscoredIds.size + (scoringResult.droppedMaxAttemptsCount ?? 0),
+    droppedDisallowedHost: droppedDisallowedCount,
     unscoredSaved: scoringResult.unscoredCount,
     newAcceptedTotal: scoringResult.accepted.length,
     finalItemCount: mergedItems.length,
   };
 
   if (dryRun) {
-    console.log('=== DailySync Dry Run Summary ===');
+    console.log('=== Bizflaw Dry Run Summary ===');
     console.log(JSON.stringify(summary, null, 2));
     console.log('=== Sample New Items (Dry Run) ===');
     console.log(JSON.stringify(scoringResult.accepted.slice(0, 3), null, 2));
@@ -196,7 +306,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
   await fs.writeFile(outputPath, `${JSON.stringify(nextDataset, null, 2)}\n`, 'utf8');
   await fs.writeFile(seenPath, `${JSON.stringify(nextSeenStore, null, 2)}\n`, 'utf8');
 
-  console.log('=== DailySync Run Complete ===');
+  console.log('=== Bizflaw Run Complete ===');
   console.log(JSON.stringify(summary, null, 2));
   return { summary, dataset: nextDataset };
 }
@@ -208,7 +318,7 @@ const isMain =
 if (isMain) {
   const dryRun = process.argv.includes('--dry-run');
   runPipeline({ dryRun }).catch((err) => {
-    console.error('[run] Unexpected pipeline error:', err.message);
+    console.error('[run] Unexpected pipeline error:', sanitizeErrorBody(err.message));
     process.exitCode = 1;
   });
 }

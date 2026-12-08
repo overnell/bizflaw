@@ -100,6 +100,27 @@ export function escapeXmlTagText(value) {
     .replace(/>/g, '&gt;');
 }
 
+export function sanitizeErrorBody(bodyText, maxLength = 200) {
+  let text = String(bodyText ?? '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+
+  text = text
+    .replace(/\b(?:org|acct|proj|user)_[A-Za-z0-9_-]{3,}\b/gi, '[REDACTED_ID]')
+    .replace(/\b(?:gsk|ghp|ghs|gho)_[A-Za-z0-9_-]{6,}\b/g, '[REDACTED_KEY]')
+    .replace(/\bgithub_pat_[A-Za-z0-9_]{6,}\b/g, '[REDACTED_KEY]')
+    .replace(/\bAIza[A-Za-z0-9_-]{10,}\b/g, '[REDACTED_KEY]')
+    .replace(/\bBearer\s+[A-Za-z0-9._-]{8,}\b/gi, 'Bearer [REDACTED_TOKEN]')
+    .replace(
+      /(["']?(?:organization|organization_id|org_id|account_id)["']?\s*[:=]\s*["']?)([A-Za-z0-9_-]{4,})(["']?)/gi,
+      '$1[REDACTED_ID]$3',
+    )
+    .replace(/([?&]|\b)(key|api_key|token|access_token)=([^&\s"']+)/gi, '$1$2=[REDACTED]');
+
+  return text.replace(/\s+/g, ' ').trim().slice(0, maxLength);
+}
+
 export function pruneAndDedupe(candidates, seenStore, retentionDays = 90, now = new Date()) {
   const cutoffMs = now.getTime() - retentionDays * 24 * 60 * 60 * 1000;
   const existingEntries = seenStore?.entries && typeof seenStore.entries === 'object'

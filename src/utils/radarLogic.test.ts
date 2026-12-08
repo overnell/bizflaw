@@ -86,7 +86,10 @@ test('filterAndSortItems filters by source, org size, minScore, scoredOnly, sear
   assert.equal(uniqueMatch[0].id, 'opp-005');
 });
 
-test('URL state serialization and parsing round-trips cleanly', () => {
+test('URL state serialization and parsing round-trips cleanly with scoredOnly defaulting to true', () => {
+  assert.equal(DEFAULT_FILTERS.scoredOnly, true);
+  assert.equal(parseStateFromSearch('').filters.scoredOnly, true);
+
   const original = {
     filters: {
       ...DEFAULT_FILTERS,
@@ -96,7 +99,7 @@ test('URL state serialization and parsing round-trips cleanly', () => {
       orgSize: 'enterprise' as const,
       minScore: 70,
       dateRange: '30d' as const,
-      scoredOnly: true,
+      scoredOnly: false,
       sort: 'pain_desc' as const,
     },
     view: 'topics' as const,
@@ -104,6 +107,7 @@ test('URL state serialization and parsing round-trips cleanly', () => {
   };
 
   const query = serializeStateToSearch(original);
+  assert.ok(query.includes('scored=0'));
   const parsed = parseStateFromSearch(query);
   assert.deepEqual(parsed, original);
   assert.equal(serializeStateToSearch({ filters: DEFAULT_FILTERS, view: 'board', layout: 'cards' }), '');
