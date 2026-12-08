@@ -61,6 +61,7 @@ const DEFAULT_ALLOWED_HOSTS = new Set([
   'www.dev.to',
   'discuss.hashicorp.com',
   'community.cloudflare.com',
+  'community.grafana.com',
   'discuss.kubernetes.io',
   'www.contractsfinder.service.gov.uk',
   'contractsfinder.service.gov.uk',

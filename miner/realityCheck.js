@@ -136,6 +136,32 @@ export function selectTopItemsForRealityCheck(items, realityConfig = {}) {
     .slice(0, topN);
 }
 
+export function parseGeminiQuotaError(errMsg) {
+  const msg = String(errMsg ?? '');
+  const isQuota429 = /\b429\b|RESOURCE_EXHAUSTED|exceeded your current quota|rate-limits/i.test(msg);
+  const isZeroLimit = /"limit"\s*:\s*0\b|limit:\s*0\b|free_tier.*limit.*0/i.test(msg);
+  const retryMatch =
+    msg.match(/retry in\s+(\d+(?:\.\d+)?)\s*s/i) ||
+    msg.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/i);
+  const retryMs = retryMatch
+    ? Math.min(25000, Math.max(1000, Math.ceil(Number(retryMatch[1]) * 1000)))
+    : null;
+  const isTransient = /\b503\b|\b500\b|\b502\b|\b504\b|UNAVAILABLE|TimeoutError|timed out|high demand/i.test(msg);
+  return { isQuota429, isZeroLimit, retryMs, isTransient };
+}
+
+export function resolveRealityCheckModels(realityConfig = {}) {
+  if (Array.isArray(realityConfig.models) && realityConfig.models.length > 0) {
+    return realityConfig.models.filter((m) => typeof m === 'string' && m.trim());
+  }
+  const primary = typeof realityConfig.model === 'string' && realityConfig.model.trim()
+    ? realityConfig.model.trim()
+    : 'gemini-4-hydrogen';
+  return primary === 'gemini-3.1-flash-lite'
+    ? [primary]
+    : [primary, 'gemini-3.1-flash-lite'];
+}
+
 export async function runRealityChecks(items, options = {}) {
   const {
     config = {},
@@ -207,8 +233,8 @@ export async function runRealityChecks(items, options = {}) {
     return { items, checkedCount: 0, skippedReason: 'missing_gemini_key' };
   }
 
-  const model = realityConfig.model || 'gemini-4-hydrogen';
-  const delayMs = realityConfig.delayBetweenCallsMs ?? 1500;
+  const models = resolveRealityCheckModels(realityConfig);
+  const delayMs = realityConfig.delayBetweenCallsMs ?? 3000;
   const maxRetries = realityConfig.maxRetries ?? 1;
   const budgetMinutes = config?.totalTimeBudgetMinutes ?? 8;
   const deadlineMs =
@@ -229,19 +255,24 @@ export async function runRealityChecks(items, options = {}) {
 
   const callGrounded =
     generateGroundedImpl ??
-    (async (promptText) =>
+    (async (promptText, _target, modelName) =>
       client.models.generateContent({
-        model,
+        model: modelName,
         contents: promptText,
         config: {
           tools: [{ googleSearch: {} }],
-          thinkingConfig: { thinkingLevel: 'LOW' },
+          ...(modelName.startsWith('gemini-4')
+            ? { thinkingConfig: { thinkingLevel: 'LOW' } }
+            : {}),
         },
       }));
 
   const updatedMap = new Map();
+  const exhaustedModels = new Set();
+  let stoppedForQuota = false;
 
   for (let i = 0; i < targets.length; i++) {
+    if (stoppedForQuota) break;
     if (deadlineMs && Date.now() >= deadlineMs) {
       console.warn('[realityCheck] Time budget reached; stopping reality checks.');
       break;
@@ -249,48 +280,81 @@ export async function runRealityChecks(items, options = {}) {
 
     const target = targets[i];
     const promptText = buildRealityCheckPrompt(target);
+    let completedTarget = false;
 
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      try {
-        const response = await callGrounded(promptText, target);
-        const rawText =
-          response?.text ??
-          response?.candidates?.[0]?.content?.parts
-            ?.map((p) => p?.text || '')
-            .join('\n') ??
-          '';
-        const parsedObj = extractJsonObjectFromText(rawText);
-        const sourceUrls = extractGroundingUrls(response, 4);
-        const normalized = normalizeRealityCheckResult(
-          parsedObj,
-          sourceUrls,
-          checkedAt,
-        );
+    for (const modelName of models) {
+      if (exhaustedModels.has(modelName) || completedTarget) continue;
 
-        if (normalized) {
-          updatedMap.set(target.id, {
-            ...target,
-            marketRealityCheck: normalized,
-          });
-        } else {
-          console.warn(
-            `[realityCheck] Grounded response for ${target.id} was not valid JSON verdict; skipping.`,
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await callGrounded(promptText, target, modelName);
+          const rawText =
+            response?.text ??
+            response?.candidates?.[0]?.content?.parts
+              ?.map((p) => p?.text || '')
+              .join('\n') ??
+            '';
+          const parsedObj = extractJsonObjectFromText(rawText);
+          const sourceUrls = extractGroundingUrls(response, 4);
+          const normalized = normalizeRealityCheckResult(
+            parsedObj,
+            sourceUrls,
+            checkedAt,
           );
-        }
-        break;
-      } catch (err) {
-        const msg = sanitizeErrorBody(err?.message || String(err));
-        if (attempt < maxRetries) {
-          console.warn(
-            `[realityCheck] Error checking ${target.id} (${msg}); retrying...`,
+
+          if (normalized) {
+            updatedMap.set(target.id, {
+              ...target,
+              marketRealityCheck: normalized,
+            });
+          } else {
+            console.warn(
+              `[realityCheck] Grounded response for ${target.id} (${modelName}) was not valid JSON verdict; skipping.`,
+            );
+          }
+          completedTarget = true;
+          break;
+        } catch (err) {
+          const msg = sanitizeErrorBody(err?.message || String(err));
+          const { isQuota429, isZeroLimit, retryMs, isTransient } = parseGeminiQuotaError(
+            err?.message || String(err),
           );
-          await sleepImpl(1500);
-          continue;
+
+          if (isQuota429 && (isZeroLimit || !retryMs || attempt >= maxRetries)) {
+            exhaustedModels.add(modelName);
+            console.warn(
+              `[realityCheck] Quota limit on ${modelName} for ${target.id}; trying fallback or skipping remaining checks.`,
+            );
+            break;
+          }
+
+          if (attempt < maxRetries && (isTransient || (isQuota429 && retryMs))) {
+            const waitMs = retryMs ?? 2000;
+            if (deadlineMs && Date.now() + waitMs >= deadlineMs) {
+              stoppedForQuota = true;
+              break;
+            }
+            console.warn(
+              `[realityCheck] Transient error on ${modelName} for ${target.id} (${msg}); retrying in ${waitMs}ms...`,
+            );
+            await sleepImpl(waitMs);
+            continue;
+          }
+
+          console.warn(
+            `[realityCheck] Failed ${target.id} on ${modelName}: ${msg}`,
+          );
+          break;
         }
-        console.warn(
-          `[realityCheck] Skipped ${target.id} after error: ${msg}`,
-        );
       }
+    }
+
+    if (exhaustedModels.size >= models.length) {
+      console.warn(
+        '[realityCheck] All configured Gemini Search Grounding models hit quota limits; stopping remaining reality checks cleanly.',
+      );
+      stoppedForQuota = true;
+      break;
     }
 
     if (i < targets.length - 1 && delayMs > 0) {
@@ -302,6 +366,6 @@ export async function runRealityChecks(items, options = {}) {
   return {
     items: items.map((item) => updatedMap.get(item.id) ?? item),
     checkedCount: updatedMap.size,
-    skippedReason: null,
+    skippedReason: stoppedForQuota && updatedMap.size === 0 ? 'quota_exhausted' : null,
   };
 }

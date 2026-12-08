@@ -38,20 +38,24 @@
         "model": "openai/gpt-oss-20b"
       }
     ],
-    "maxLlmCallsPerRun": 6,
-    "itemsPerCall": 8,
+    "maxLlmCallsPerRun": 8,
+    "itemsPerCall": 10,
     "delayBetweenCallsMs": 2500,
-    "maxRetries": 3,
+    "maxRetries": 2,
     "baseRetryDelayMs": 2000,
-    "requestTimeoutMs": 60000,
+    "requestTimeoutMs": 45000,
     "circuitBreakerThreshold": 3
   },
   "realityCheck": {
     "enabled": true,
-    "topN": 4,
+    "topN": 3,
     "minScore": 75,
     "model": "gemini-4-hydrogen",
-    "delayBetweenCallsMs": 1500,
+    "models": [
+      "gemini-4-hydrogen",
+      "gemini-3.1-flash-lite"
+    ],
+    "delayBetweenCallsMs": 3000,
     "maxRetries": 1
   },
   "sources": {
@@ -197,9 +201,9 @@
           "query": "drift OR compliance OR RBAC OR manual OR workaround"
         },
         {
-          "name": "Cloudflare Community",
-          "baseUrl": "https://community.cloudflare.com",
-          "query": "Zero Trust OR audit OR manual OR billing OR automation"
+          "name": "Grafana Community",
+          "baseUrl": "https://community.grafana.com",
+          "query": "audit OR RBAC OR multi-tenant OR alert OR provisioning"
         },
         {
           "name": "Kubernetes Discuss",

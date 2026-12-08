@@ -1279,7 +1279,7 @@ test('runRealityChecks selects top 3-5 items >= 75, extracts grounded JSON & URL
   // Grounded calls run only on top 3, populate marketRealityCheck, and handle partial errors cleanly
   let callCount = 0;
   const out = await runRealityChecks(items, {
-    config: { realityCheck: { enabled: true, topN: 3, minScore: 75, delayBetweenCallsMs: 0, maxRetries: 0 } },
+    config: { realityCheck: { enabled: true, topN: 3, minScore: 75, models: ['gemini-4-hydrogen'], delayBetweenCallsMs: 0, maxRetries: 0 } },
     env: { GEMINI_API_KEY: 'g-key' },
     sleepImpl: async () => {},
     generateGroundedImpl: async (_prompt, target) => {
@@ -1310,6 +1310,131 @@ test('runRealityChecks selects top 3-5 items >= 75, extracts grounded JSON & URL
   assert.deepEqual(out.items[0].marketRealityCheck.sourceUrls, ['https://tipalti.com/pricing']);
   assert.equal(out.items[2].marketRealityCheck, undefined);
   assert.equal(out.items[4].marketRealityCheck, undefined);
+
+  // Fallback to secondary Gemini model when primary hits 429 quota, and stop cleanly if all models hit quota
+  const modelCalls = [];
+  const fallbackOut = await runRealityChecks(items.slice(0, 2), {
+    config: {
+      realityCheck: {
+        enabled: true,
+        topN: 3,
+        minScore: 75,
+        models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+        delayBetweenCallsMs: 0,
+        maxRetries: 0,
+      },
+    },
+    env: { GEMINI_API_KEY: 'g-key' },
+    sleepImpl: async () => {},
+    generateGroundedImpl: async (_prompt, target, modelName) => {
+      modelCalls.push(`${target.id}:${modelName}`);
+      if (modelName === 'gemini-4-hydrogen') {
+        throw new Error('429 You exceeded your current quota');
+      }
+      return {
+        text: JSON.stringify({
+          existing_competitors: 'Vanta ($10k/yr)',
+          pricing_cliff_gap: 'No mid-market $199/mo self-serve plan',
+          whitespace_verdict: 'underserved',
+        }),
+        candidates: [],
+      };
+    },
+  });
+  assert.equal(fallbackOut.checkedCount, 2);
+  assert.deepEqual(modelCalls, [
+    's-95:gemini-4-hydrogen',
+    's-95:gemini-3.1-flash-lite',
+    's-88:gemini-3.1-flash-lite',
+  ]);
+
+  const allExhaustedCalls = [];
+  const quotaStopped = await runRealityChecks(items.slice(0, 3), {
+    config: {
+      realityCheck: {
+        enabled: true,
+        topN: 3,
+        minScore: 75,
+        models: ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'],
+        delayBetweenCallsMs: 0,
+        maxRetries: 1,
+      },
+    },
+    env: { GEMINI_API_KEY: 'g-key' },
+    sleepImpl: async () => {},
+    generateGroundedImpl: async (_prompt, target, modelName) => {
+      allExhaustedCalls.push(`${target.id}:${modelName}`);
+      throw new Error('429 RESOURCE_EXHAUSTED exceeded your current quota');
+    },
+  });
+  assert.equal(quotaStopped.checkedCount, 0);
+  assert.equal(quotaStopped.skippedReason, 'quota_exhausted');
+  assert.deepEqual(allExhaustedCalls, [
+    's-95:gemini-4-hydrogen',
+    's-95:gemini-3.1-flash-lite',
+  ]);
+});
+
+test('ecosystems and discourse split OR queries cleanly and fall back to /latest.json', async () => {
+  const now = new Date('2026-12-08T00:00:00Z');
+  const freshIso = '2026-12-06T12:00:00Z';
+  const requestedUrls = [];
+
+  const ecoItems = await fetchEcosystems(
+    {
+      sites: [
+        {
+          name: 'Frappe / ERPNext',
+          baseUrl: 'https://discuss.frappe.io',
+          query: 'VAT OR reconcile OR EDI',
+        },
+      ],
+      maxSitesPerRun: 1,
+      enrichTopN: 0,
+    },
+    {
+      now,
+      maxPostAgeDays: 14,
+      sleepImpl: async () => {},
+      fetchImpl: async (url) => {
+        requestedUrls.push(url);
+        if (url.includes('/search.json')) {
+          assert.equal(decodeURIComponent(url).includes(' OR '), false);
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({ topics: [], posts: [] }),
+          };
+        }
+        if (url.endsWith('/latest.json')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              topic_list: {
+                topics: [
+                  {
+                    id: 9123,
+                    title: 'Automated VAT reconcile fails on ERPNext credit notes',
+                    slug: 'automated-vat-reconcile',
+                    posts_count: 4,
+                    like_count: 8,
+                    has_accepted_answer: false,
+                    created_at: freshIso,
+                  },
+                ],
+              },
+            }),
+          };
+        }
+        return { ok: false, status: 404, text: async () => 'not found' };
+      },
+    },
+  );
+
+  assert.equal(ecoItems.length, 1);
+  assert.equal(ecoItems[0].id, 'eco-discuss-frappe-io-9123');
+  assert.ok(requestedUrls.some((u) => u.endsWith('/latest.json')));
 });
 
 test('isAllowedSourceUrl and mergeAndRankItems accept new official sources and drop disallowed URL hosts', () => {
