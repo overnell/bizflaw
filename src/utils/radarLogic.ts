@@ -125,6 +125,23 @@ export function formatRelativeAge(isoDate: string, now: Date = new Date()): stri
   return `${diffMonths}mo`;
 }
 
+export function formatRelativeTimeLong(
+  isoDate: string,
+  now: Date = new Date(),
+): string {
+  const ts = Date.parse(isoDate);
+  if (Number.isNaN(ts)) return 'recently';
+  const diffHours = Math.max(
+    0,
+    Math.floor((now.getTime() - ts) / (1000 * 60 * 60)),
+  );
+  if (diffHours < 1) return 'less than an hour ago';
+  if (diffHours === 1) return '1 hour ago';
+  if (diffHours < 24) return `${diffHours} hours ago`;
+  const diffDays = Math.floor(diffHours / 24);
+  return diffDays === 1 ? '1 day ago' : `${diffDays} days ago`;
+}
+
 export function filterAndSortItems(
   items: OpportunityItem[],
   filters: FilterState,
@@ -306,7 +323,7 @@ export function parseStateFromSearch(search: string): UrlState {
 
   const view: ViewTab =
     rawView === 'topics' || rawView === 'shortlist' ? rawView : 'board';
-  const layout: LayoutMode = rawLayout === 'table' ? 'table' : 'cards';
+  const layout: LayoutMode = rawLayout === 'cards' ? 'cards' : 'table';
 
   return {
     filters: {
@@ -339,10 +356,96 @@ export function serializeStateToSearch(state: UrlState): string {
   if (!filters.scoredOnly) params.set('scored', '0');
   if (filters.sort !== 'score_desc') params.set('sort', filters.sort);
   if (view !== 'board') params.set('view', view);
-  if (layout !== 'cards') params.set('layout', layout);
+  if (layout !== 'table') params.set('layout', layout);
 
   const str = params.toString();
   return str ? `?${str}` : '';
+}
+
+function lerpChannel(a: number, b: number, t: number): number {
+  return Math.round(a + (b - a) * t);
+}
+
+function lerpRgb(
+  from: [number, number, number],
+  to: [number, number, number],
+  t: number,
+): string {
+  const clamped = Math.max(0, Math.min(1, t));
+  return `rgb(${lerpChannel(from[0], to[0], clamped)}, ${lerpChannel(
+    from[1],
+    to[1],
+    clamped,
+  )}, ${lerpChannel(from[2], to[2], clamped)})`;
+}
+
+export function interpolateScoreColor(
+  score: number,
+  theme: 'dark' | 'light' = 'dark',
+): string {
+  const darkStops: [[number, number, number], [number, number, number], [number, number, number]] = [
+    [91, 143, 168],  // #5B8FA8
+    [232, 163, 61],  // #E8A33D
+    [226, 85, 45],   // #E2552D
+  ];
+  const lightStops: [[number, number, number], [number, number, number], [number, number, number]] = [
+    [53, 104, 128],  // #356880
+    [166, 104, 16],  // #A66810
+    [196, 62, 26],   // #C43E1A
+  ];
+  const [low, mid, high] = theme === 'dark' ? darkStops : lightStops;
+  const clamped = Math.max(0, Math.min(100, score));
+  if (clamped <= 55) return lerpRgb(low, low, 0);
+  if (clamped <= 78) {
+    return lerpRgb(low, mid, (clamped - 55) / 23);
+  }
+  return lerpRgb(mid, high, (clamped - 78) / 17);
+}
+
+export function buildHeroSummarySentence(
+  items: OpportunityItem[],
+  generatedAt: string,
+  now: Date = new Date(),
+): string {
+  const scoredCount = items.filter((item) => item.status === 'scored').length;
+  const count = scoredCount > 0 ? scoredCount : items.length;
+
+  const counts = new Map<OpportunitySource, number>();
+  for (const item of items) {
+    counts.set(item.source, (counts.get(item.source) ?? 0) + 1);
+  }
+  const topSources = Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([src]) => formatSourceLabel(src));
+
+  let sourceList = 'public forums';
+  if (topSources.length === 1) {
+    sourceList = topSources[0];
+  } else if (topSources.length === 2) {
+    sourceList = `${topSources[0]} and ${topSources[1]}`;
+  } else if (topSources.length >= 3) {
+    sourceList = `${topSources[0]}, ${topSources[1]} and ${topSources[2]}`;
+  }
+
+  const ts = Date.parse(generatedAt);
+  let updatedPhrase = 'Updated recently';
+  if (!Number.isNaN(ts)) {
+    const diffHours = Math.max(0, Math.floor((now.getTime() - ts) / (1000 * 60 * 60)));
+    if (diffHours < 1) {
+      updatedPhrase = 'Updated less than an hour ago';
+    } else if (diffHours === 1) {
+      updatedPhrase = 'Updated 1 hour ago';
+    } else if (diffHours < 24) {
+      updatedPhrase = `Updated ${diffHours} hours ago`;
+    } else {
+      const diffDays = Math.floor(diffHours / 24);
+      updatedPhrase =
+        diffDays === 1 ? 'Updated 1 day ago' : `Updated ${diffDays} days ago`;
+    }
+  }
+
+  return `${count} ${count === 1 ? 'problem' : 'problems'} from ${sourceList}. ${updatedPhrase}.`;
 }
 
 export function formatSourceLabel(source: OpportunitySource): string {

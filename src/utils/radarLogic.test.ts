@@ -5,12 +5,15 @@ import path from 'node:path';
 import {
   DEFAULT_FILTERS,
   buildBriefSeed,
+  buildHeroSummarySentence,
   exportToCsv,
   exportToJson,
   filterAndSortItems,
+  formatRelativeTimeLong,
   formatSourceLabel,
   formatWhitespaceLabel,
   groupItemsByTopic,
+  interpolateScoreColor,
   isDataStale,
   parseStateFromSearch,
   serializeStateToSearch,
@@ -123,16 +126,18 @@ test('URL state serialization and parsing round-trips cleanly with scoredOnly de
       sort: 'pain_desc' as const,
     },
     view: 'topics' as const,
-    layout: 'table' as const,
+    layout: 'cards' as const,
   };
 
   const query = serializeStateToSearch(original);
   assert.ok(query.includes('scored=0'));
   assert.ok(query.includes('source=procurement'));
   assert.ok(query.includes('ws=underserved'));
+  assert.ok(query.includes('layout=cards'));
   const parsed = parseStateFromSearch(query);
   assert.deepEqual(parsed, original);
-  assert.equal(serializeStateToSearch({ filters: DEFAULT_FILTERS, view: 'board', layout: 'cards' }), '');
+  assert.equal(parseStateFromSearch('').layout, 'table');
+  assert.equal(serializeStateToSearch({ filters: DEFAULT_FILTERS, view: 'board', layout: 'table' }), '');
 });
 
 test('groupItemsByTopic aggregates counts and average scores accurately', () => {
@@ -192,3 +197,18 @@ test('CSV export escapes quotes/commas and brief seed includes key fields', () =
   assert.ok(buildBriefSeed(checkedItem).includes('MARKET REALITY CHECK (Whitespace):'));
   assert.ok(exportToCsv([checkedItem]).includes('whitespace'));
 });
+
+test('interpolateScoreColor and buildHeroSummarySentence compute accurate output', () => {
+  assert.equal(interpolateScoreColor(40, 'dark'), 'rgb(91, 143, 168)');
+  assert.equal(interpolateScoreColor(78, 'dark'), 'rgb(232, 163, 61)');
+  assert.equal(interpolateScoreColor(95, 'dark'), 'rgb(226, 85, 45)');
+  assert.equal(interpolateScoreColor(50, 'light'), 'rgb(53, 104, 128)');
+
+  const dataset = validateDataset(rawFixture);
+  const now = new Date(Date.parse(dataset.generatedAt) + 6 * 60 * 60 * 1000);
+  const sentence = buildHeroSummarySentence(dataset.items, dataset.generatedAt, now);
+  assert.ok(sentence.includes('problems from'));
+  assert.ok(sentence.endsWith('Updated 6 hours ago.'));
+  assert.equal(formatRelativeTimeLong(dataset.generatedAt, now), '6 hours ago');
+});
+

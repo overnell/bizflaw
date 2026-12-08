@@ -3,33 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bizflaw — Ranked Business Problem Intelligence</title>
-    <meta name="description" content="A ranked research board of real B2B and organizational problems surfaced from public online discussions." />
-    <meta property="og:title" content="Bizflaw — Ranked Business Problem Intelligence" />
-    <meta property="og:description" content="A ranked research board of real B2B and organizational problems surfaced from public online discussions." />
+    <title>Bizflaw: Business Problem Index</title>
+    <meta
+      name="description"
+      content="Real organizational complaints from public forums, scored for pain, buyer role and budget."
+    />
+    <meta property="og:title" content="Bizflaw: Business Problem Index" />
+    <meta
+      property="og:description"
+      content="Real organizational complaints from public forums, scored for pain, buyer role and budget."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('bizflaw:theme') || localStorage.getItem('dailysync:theme') || localStorage.getItem('problem-radar:theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

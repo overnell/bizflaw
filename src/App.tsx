@@ -1,15 +1,21 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   EmptyState,
   ErrorState,
   LoadingState,
   StaleBanner,
 } from './components/BannerStates';
+import { CustomCursor } from './components/CustomCursor';
 import { DetailDrawer } from './components/DetailDrawer';
-import { FilterSidebar, hasActiveFilters } from './components/FilterSidebar';
+import {
+  FilterDrawer,
+  countActiveFilters,
+  hasActiveFilters,
+} from './components/FilterDrawer';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { OpportunityBoard } from './components/OpportunityBoard';
+import { PinnedStory } from './components/PinnedStory';
 import { TopicView } from './components/TopicView';
 import type {
   FilterState,
@@ -30,13 +36,11 @@ import {
   serializeStateToSearch,
   validateDataset,
 } from './utils/radarLogic';
+import { loadShortlistIds, saveShortlistIds } from './utils/storage';
 import {
-  applyThemeMode,
-  loadShortlistIds,
-  loadThemeMode,
-  saveShortlistIds,
-  type ThemeMode,
-} from './utils/storage';
+  computeJaggedParallaxOffset,
+  getTopStoryProblems,
+} from './utils/storyLogic';
 
 function triggerDownload(content: string, filename: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType });
@@ -59,6 +63,7 @@ export default function App() {
   const [filters, setFilters] = useState<FilterState>(initialUrlState.filters);
   const [view, setView] = useState<ViewTab>(initialUrlState.view);
   const [layout, setLayout] = useState<LayoutMode>(initialUrlState.layout);
+  const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
 
   const [dataset, setDataset] = useState<OpportunitiesDataset | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -67,8 +72,15 @@ export default function App() {
   const [shortlistIds, setShortlistIds] = useState<Set<string>>(() =>
     loadShortlistIds(),
   );
-  const [selectedItem, setSelectedItem] = useState<OpportunityItem | null>(null);
-  const [theme, setTheme] = useState<ThemeMode>(() => loadThemeMode());
+  const [selectedEntry, setSelectedEntry] = useState<{
+    item: OpportunityItem;
+    originRect: DOMRect | null;
+  } | null>(null);
+
+  const [overBlueHeader, setOverBlueHeader] = useState<boolean>(
+    initialUrlState.view === 'board',
+  );
+  const handoffPanelRef = useRef<HTMLDivElement | null>(null);
 
   const fetchOpportunities = useCallback(async () => {
     setLoading(true);
@@ -118,13 +130,50 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
-      applyThemeMode(next);
-      return next;
-    });
-  }, []);
+  const showStory = view === 'board';
+
+  // Keep header polarity synced when switching views or under reduced motion
+  useEffect(() => {
+    if (!showStory) {
+      setOverBlueHeader(false);
+      if (handoffPanelRef.current) {
+        handoffPanelRef.current.style.transform = '';
+      }
+      return;
+    }
+
+    const checkPolarity = () => {
+      const storyEl = document.querySelector<HTMLElement>('[data-story-section]');
+      if (!storyEl) {
+        setOverBlueHeader(false);
+        return;
+      }
+      const rect = storyEl.getBoundingClientRect();
+      setOverBlueHeader(rect.bottom > 56);
+    };
+
+    checkPolarity();
+    window.addEventListener('scroll', checkPolarity, { passive: true });
+    window.addEventListener('resize', checkPolarity, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', checkPolarity);
+      window.removeEventListener('resize', checkPolarity);
+    };
+  }, [showStory, dataset, loading, error]);
+
+  const handleStoryProgressFrame = useCallback(
+    (storyBottomPx: number, viewportHeight: number) => {
+      const nextOverBlue = storyBottomPx > 56;
+      setOverBlueHeader((prev) => (prev === nextOverBlue ? prev : nextOverBlue));
+
+      const panel = handoffPanelRef.current;
+      if (panel) {
+        const shift = computeJaggedParallaxOffset(storyBottomPx, viewportHeight, 48);
+        panel.style.transform = shift === 0 ? '' : `translate3d(0, ${shift}px, 0)`;
+      }
+    },
+    [],
+  );
 
   const handleToggleShortlist = useCallback((id: string) => {
     setShortlistIds((prev) => {
@@ -146,7 +195,22 @@ export default function App() {
   const handleDrillDownTopic = useCallback((topic: string) => {
     setFilters((prev) => ({ ...prev, topic }));
     setView('board');
+    window.requestAnimationFrame(() => {
+      document.getElementById('main-content')?.scrollIntoView({ behavior: 'auto' });
+    });
   }, []);
+
+  const handleSelectItem = useCallback(
+    (item: OpportunityItem, originRect?: DOMRect | null) => {
+      setSelectedEntry({ item, originRect: originRect ?? null });
+    },
+    [],
+  );
+
+  const topStoryItems = useMemo(
+    () => (dataset ? getTopStoryProblems(dataset.items, 6) : []),
+    [dataset],
+  );
 
   const topics = useMemo(
     () => (dataset ? getUniqueTopics(dataset.items) : []),
@@ -170,6 +234,8 @@ export default function App() {
     return isDataStale(dataset.generatedAt);
   }, [dataset]);
 
+  const activeFilterCount = useMemo(() => countActiveFilters(filters), [filters]);
+
   const handleExportCsv = useCallback(() => {
     if (filteredItems.length === 0) return;
     const csv = exportToCsv(filteredItems);
@@ -185,58 +251,64 @@ export default function App() {
   }, [filteredItems, view]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-[#0B111A] dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-4 focus:z-50 focus:bg-[#000000] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#FFFFFF]"
       >
         Skip to main content
       </a>
+
+      <CustomCursor />
 
       <Header
         activeView={view}
         onSelectView={setView}
         shortlistCount={shortlistIds.size}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
+        activeFilterCount={activeFilterCount}
+        filtersOpen={filtersOpen}
+        onOpenFilters={() => setFiltersOpen(true)}
+        overBlue={overBlueHeader}
       />
 
-      {freshness?.stale && dataset && (
-        <StaleBanner generatedAt={dataset.generatedAt} ageDays={freshness.ageDays} />
+      {showStory && (
+        <PinnedStory
+          items={topStoryItems}
+          generatedAt={dataset?.generatedAt}
+          onSelectItem={handleSelectItem}
+          onProgressFrame={handleStoryProgressFrame}
+        />
       )}
 
-      <main
-        id="main-content"
-        className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 sm:px-6"
+      <div
+        ref={handoffPanelRef}
+        className={
+          showStory
+            ? 'jagged-handoff-panel relative z-10 -mt-10 flex flex-1 flex-col bg-[#FFFFFF] pt-14'
+            : 'flex flex-1 flex-col bg-[#FFFFFF] pt-16'
+        }
       >
-        {loading ? (
-          <div className="flex flex-col gap-6 lg:flex-row">
-            <div className="hidden w-[270px] shrink-0 lg:block">
-              <div className="h-[480px] animate-pulse rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
-            </div>
-            <LoadingState />
-          </div>
-        ) : error ? (
-          <ErrorState message={error} onRetry={fetchOpportunities} />
-        ) : dataset ? (
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-            <FilterSidebar
-              filters={filters}
-              topics={topics}
-              onChange={setFilters}
-              onReset={handleResetFilters}
-            />
+        {freshness?.stale && dataset && (
+          <StaleBanner generatedAt={dataset.generatedAt} ageDays={freshness.ageDays} />
+        )}
 
-            {view === 'topics' ? (
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-10 sm:px-10 lg:px-14"
+        >
+          {loading ? (
+            <LoadingState />
+          ) : error ? (
+            <ErrorState message={error} onRetry={fetchOpportunities} />
+          ) : dataset ? (
+            view === 'topics' ? (
               filteredItems.length === 0 ? (
-                <div className="min-w-0 flex-1">
-                  <EmptyState
-                    title="No topics match the active filters"
-                    description="Adjust or clear your filters to inspect recurring problem clusters across all discussions."
-                    actionLabel="Reset filters"
-                    onAction={handleResetFilters}
-                  />
-                </div>
+                <EmptyState
+                  title="No topics match the active filters"
+                  description="Adjust or clear your filters to inspect recurring problem clusters across all discussions."
+                  actionLabel="Reset filters"
+                  onAction={handleResetFilters}
+                />
               ) : (
                 <TopicView
                   topics={topicSummaries}
@@ -244,31 +316,27 @@ export default function App() {
                 />
               )
             ) : view === 'shortlist' && shortlistIds.size === 0 ? (
-              <div className="min-w-0 flex-1">
-                <EmptyState
-                  title="Your shortlist is empty"
-                  description="Star high-potential problems on the Ranked Board or in the detail drawer to save them locally in this browser."
-                  actionLabel="Browse Ranked Board"
-                  onAction={() => setView('board')}
-                />
-              </div>
+              <EmptyState
+                title="Your shortlist is empty"
+                description="Save high-potential problems on the Index or in the detail panel to store them locally in this browser."
+                actionLabel="Browse Problems"
+                onAction={() => setView('board')}
+              />
             ) : filteredItems.length === 0 ? (
-              <div className="min-w-0 flex-1">
-                <EmptyState
-                  title="No opportunities match these filters"
-                  description={
-                    hasActiveFilters(filters)
-                      ? 'Try lowering the minimum score, clearing your search query, or switching back to all sources.'
-                      : 'No opportunities are currently available in this dataset.'
-                  }
-                  actionLabel={
-                    hasActiveFilters(filters) ? 'Reset filters' : undefined
-                  }
-                  onAction={
-                    hasActiveFilters(filters) ? handleResetFilters : undefined
-                  }
-                />
-              </div>
+              <EmptyState
+                title="No problems match these filters"
+                description={
+                  hasActiveFilters(filters)
+                    ? 'Try lowering the minimum score, clearing your search query, or switching back to all sources.'
+                    : 'No problems are currently available in this dataset.'
+                }
+                actionLabel={
+                  hasActiveFilters(filters) ? 'Reset filters' : undefined
+                }
+                onAction={
+                  hasActiveFilters(filters) ? handleResetFilters : undefined
+                }
+              />
             ) : (
               <OpportunityBoard
                 items={filteredItems}
@@ -279,30 +347,42 @@ export default function App() {
                 onChangeLayout={setLayout}
                 shortlistIds={shortlistIds}
                 onToggleShortlist={handleToggleShortlist}
-                onSelectItem={setSelectedItem}
+                onSelectItem={handleSelectItem}
                 onExportCsv={handleExportCsv}
                 onExportJson={handleExportJson}
                 headingLabel={
                   view === 'shortlist'
-                    ? 'Shortlisted Opportunities'
-                    : 'Ranked Business Problems'
+                    ? 'Shortlisted problems'
+                    : 'Problem index'
                 }
               />
-            )}
-          </div>
-        ) : null}
-      </main>
+            )
+          ) : null}
+        </main>
 
-      <Footer
-        generatedAt={dataset?.generatedAt}
-        sourcesNote={dataset?.sourcesNote}
+        <Footer
+          generatedAt={dataset?.generatedAt}
+          sourcesNote={dataset?.sourcesNote}
+        />
+      </div>
+
+      <FilterDrawer
+        open={filtersOpen}
+        filters={filters}
+        topics={topics}
+        onChange={setFilters}
+        onReset={handleResetFilters}
+        onClose={() => setFiltersOpen(false)}
       />
 
       <DetailDrawer
-        item={selectedItem}
-        isStarred={selectedItem ? shortlistIds.has(selectedItem.id) : false}
+        item={selectedEntry?.item ?? null}
+        originRect={selectedEntry?.originRect ?? null}
+        isStarred={
+          selectedEntry ? shortlistIds.has(selectedEntry.item.id) : false
+        }
         onToggleShortlist={handleToggleShortlist}
-        onClose={() => setSelectedItem(null)}
+        onClose={() => setSelectedEntry(null)}
       />
     </div>
   );

@@ -44,10 +44,10 @@ export function loadThemeMode(): ThemeMode {
   } catch {
     // ignore
   }
-  if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
-    return 'dark';
+  if (typeof document !== 'undefined' && !document.documentElement.classList.contains('dark')) {
+    return 'light';
   }
-  return 'light';
+  return 'dark';
 }
 
 export function applyThemeMode(mode: ThemeMode): void {
