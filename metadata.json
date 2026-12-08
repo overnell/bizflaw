@@ -1,0 +1,6 @@
+{
+  "name": "Problem Radar",
+  "description": "A ranked research board of real B2B and organizational problems surfaced from public online discussions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

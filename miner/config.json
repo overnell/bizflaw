@@ -1,0 +1,69 @@
+{
+  "userAgent": "ProblemRadarBot/1.0 (+https://github.com/problem-radar; public-api-research)",
+  "maxNewItemsPerRun": 150,
+  "maxTotalItems": 500,
+  "seenRetentionDays": 90,
+  "recencyDecayHalfLifeDays": 45,
+  "preFilter": {
+    "minTextLength": 90,
+    "minTitleLength": 18
+  },
+  "llm": {
+    "model": "gemini-4-hydrogen",
+    "fallbackModels": [
+      "gemini-3.1-flash-lite"
+    ],
+    "maxLlmCallsPerRun": 12,
+    "itemsPerCall": 8,
+    "delayBetweenCallsMs": 2500,
+    "maxRetries": 3,
+    "baseRetryDelayMs": 2000,
+    "timeoutMs": 30000
+  },
+  "sources": {
+    "stackexchange": {
+      "enabled": true,
+      "sites": [
+        "serverfault",
+        "security",
+        "pm",
+        "dba",
+        "softwareengineering",
+        "workplace"
+      ],
+      "lookbackDays": 7,
+      "pageSize": 20,
+      "maxItems": 60,
+      "delayBetweenRequestsMs": 400
+    },
+    "hackernews": {
+      "enabled": true,
+      "lookbackDays": 7,
+      "hitsPerQuery": 25,
+      "maxItems": 50,
+      "painPhrases": [
+        "no good tool",
+        "manually every",
+        "audit",
+        "compliance",
+        "procurement",
+        "reconcile",
+        "spreadsheet"
+      ],
+      "delayBetweenRequestsMs": 300
+    },
+    "github": {
+      "enabled": true,
+      "lookbackDays": 14,
+      "perPage": 25,
+      "maxItems": 50,
+      "queries": [
+        "is:issue is:open (\"compliance\" OR \"audit\" OR \"SOC 2\") (\"manual\" OR \"spreadsheet\" OR \"workaround\")",
+        "is:issue is:open (\"multi-tenant\" OR \"enterprise\") (\"billing\" OR \"cost attribution\" OR \"RBAC\" OR \"SCIM\")",
+        "is:issue is:open (\"ERP\" OR \"NetSuite\" OR \"EDI\" OR \"Snowflake\") (\"sync\" OR \"drift\" OR \"reconcile\")"
+      ],
+      "delayBetweenRequestsMs": 500
+    }
+  },
+  "sourcesNote": "Public technical and operational discussions sampled via official Stack Exchange, Hacker News Algolia, and GitHub REST APIs."
+}

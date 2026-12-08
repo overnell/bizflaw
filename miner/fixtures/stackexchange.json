@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "site": "security",
+      "question_id": 990001,
+      "title": "Automating vendor SOC 2 evidence checks across Okta and Jira every quarter",
+      "body": "<p>Our security team spends 25 hours every quarter manually exporting terminated employee lists from Okta and matching them against Jira tickets for external audit sign-off.</p>",
+      "link": "https://security.stackexchange.com/questions/990001",
+      "creation_date": 1796580000
+    },
+    {
+      "site": "serverfault",
+      "question_id": 990002,
+      "title": "Who is hiring remote Linux admins this month?",
+      "body": "<p>Who is hiring for remote sysadmin roles in December?</p>",
+      "link": "https://serverfault.com/questions/990002",
+      "creation_date": 1796570000
+    }
+  ]
+}

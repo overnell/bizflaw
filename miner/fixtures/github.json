@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "id": 9900020,
+      "title": "Per-tenant Snowflake credit attribution fails on shared BI dashboards",
+      "body": "Enterprise customers run unindexed filters in our embedded BI portal, causing $10k+ weekend Snowflake overages with no automated per-tenant query governor.",
+      "html_url": "https://github.com/example-org/bi-platform/issues/9900020",
+      "repository_url": "https://api.github.com/repos/example-org/bi-platform",
+      "created_at": "2026-12-06T12:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "se-security-990001",
+    "is_business_problem": true,
+    "problem_summary": "Security teams spend 25 hours quarterly manually cross-checking Okta offboarding logs against Jira tickets for audit compliance.",
+    "affected_role": "Security Compliance Analyst",
+    "buyer_role": "CISO / Head of Security",
+    "org_size_signal": "enterprise",
+    "pain_severity": 5,
+    "budget_signal": "explicit",
+    "existing_workaround": "Manual quarterly Okta CSV exports matched against Jira tickets",
+    "topic": "compliance audit automation",
+    "consulting_angle": "Deploy automated Okta-to-Jira access revocation evidence collectors.",
+    "confidence": 0.9
+  },
+  {
+    "id": "hn-9900010",
+    "is_business_problem": true,
+    "problem_summary": "Wholesale finance teams manually reconcile 3PL shipment variance spreadsheets against NetSuite invoices every Friday.",
+    "affected_role": "Operations & Revenue Accountant",
+    "buyer_role": "COO / Controller",
+    "org_size_signal": "department",
+    "pain_severity": 4,
+    "budget_signal": "implied",
+    "existing_workaround": "Weekly manual CSV variance spreadsheets",
+    "topic": "erp supply sync",
+    "consulting_angle": "Build automated 3PL-to-NetSuite exception reconciliation middleware.",
+    "confidence": 0.85
+  },
+  {
+    "id": "gh-9900020",
+    "is_business_problem": true,
+    "problem_summary": "Embedded BI platforms lack per-tenant Snowflake query governors, triggering unexpected five-figure compute overages.",
+    "affected_role": "Data Platform Engineer",
+    "buyer_role": "VP of Data / CTO",
+    "org_size_signal": "enterprise",
+    "pain_severity": 5,
+    "budget_signal": "explicit",
+    "existing_workaround": "none",
+    "topic": "cloud warehouse billing",
+    "consulting_angle": "Implement per-tenant Snowflake query cost caps and routing alerts.",
+    "confidence": 0.88
+  },
+  {
+    "id": "hn-9900011",
+    "is_business_problem": false,
+    "problem_summary": "Personal editor color preference discussion.",
+    "affected_role": "Developer",
+    "buyer_role": "none",
+    "org_size_signal": "individual",
+    "pain_severity": 1,
+    "budget_signal": "none",
+    "existing_workaround": "none",
+    "topic": "editor themes",
+    "consulting_angle": "none",
+    "confidence": 0.1
+  }
+]

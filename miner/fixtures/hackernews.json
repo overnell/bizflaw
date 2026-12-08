@@ -1,0 +1,16 @@
+{
+  "hits": [
+    {
+      "objectID": "9900010",
+      "title": "Ask HN: Reconciling multi-entity NetSuite invoices with 3PL warehouse feeds",
+      "story_text": "We process 3,000 wholesale shipments a month across two 3PLs and our finance team still manually reconciles CSV inventory variance spreadsheets every Friday.",
+      "created_at_i": 1796590000
+    },
+    {
+      "objectID": "9900011",
+      "story_title": "Ask HN: What is your favorite IDE color theme?",
+      "comment_text": "Honestly I just switch between light and dark themes depending on the time of day, no workflow issue here.",
+      "created_at_i": 1796560000
+    }
+  ]
+}
