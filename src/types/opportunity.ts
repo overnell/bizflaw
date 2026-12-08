@@ -1,4 +1,11 @@
-export type OpportunitySource = 'stackexchange' | 'hackernews' | 'github';
+export type OpportunitySource =
+  | 'stackexchange'
+  | 'hackernews'
+  | 'github'
+  | 'github_discussions'
+  | 'lobsters'
+  | 'devto'
+  | 'discourse';
 
 export type OpportunityStatus = 'scored' | 'unscored';
 

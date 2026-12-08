@@ -26,6 +26,10 @@ const VALID_SOURCES = new Set<OpportunitySource>([
   'stackexchange',
   'hackernews',
   'github',
+  'github_discussions',
+  'lobsters',
+  'devto',
+  'discourse',
 ]);
 
 const VALID_ORG_SIZES = new Set<OrgSizeSignal>([
@@ -312,7 +316,17 @@ export function formatSourceLabel(source: OpportunitySource): string {
     case 'stackexchange':
       return 'Stack Exchange';
     case 'github':
-      return 'GitHub';
+      return 'GitHub Issues';
+    case 'github_discussions':
+      return 'GitHub Discussions';
+    case 'lobsters':
+      return 'Lobste.rs';
+    case 'devto':
+      return 'Dev.to';
+    case 'discourse':
+      return 'Discourse';
+    default:
+      return String(source);
   }
 }
 

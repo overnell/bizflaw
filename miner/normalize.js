@@ -46,6 +46,74 @@ export function truncateExcerpt(raw, maxLength = 300) {
   return `${cut.replace(/[,;:\-]+$/, '').trim()}…`;
 }
 
+export function extractLlmContext(rawBody, topComments = [], maxChars = 1200) {
+  const cleanedBody = stripHtmlAndClean(rawBody);
+  const cleanedComments = (Array.isArray(topComments) ? topComments : [])
+    .map((c) => stripHtmlAndClean(c))
+    .filter(Boolean)
+    .slice(0, 3);
+
+  if (!cleanedBody && cleanedComments.length === 0) return '';
+
+  if (cleanedComments.length === 0) {
+    return truncateExcerpt(cleanedBody, maxChars);
+  }
+
+  const commentsBlock = cleanedComments
+    .map((c, idx) => `Comment ${idx + 1}: ${truncateExcerpt(c, 220)}`)
+    .join(' | ');
+  const suffix = `\nTop replies: ${commentsBlock}`;
+
+  if (cleanedBody.length + suffix.length <= maxChars) {
+    return `${cleanedBody}${suffix}`;
+  }
+
+  const bodyBudget = Math.max(300, maxChars - Math.min(suffix.length, 520));
+  const bodySlice = truncateExcerpt(cleanedBody, bodyBudget);
+  const remaining = Math.max(120, maxChars - bodySlice.length - '\nTop replies: '.length);
+  const commentSlice = truncateExcerpt(commentsBlock, remaining);
+  return `${bodySlice}\nTop replies: ${commentSlice}`.slice(0, maxChars);
+}
+
+export function isWithinPostAge(postedAt, maxPostAgeDays = 14, now = new Date()) {
+  if (!Number.isFinite(maxPostAgeDays) || maxPostAgeDays <= 0) return true;
+  const postedMs =
+    typeof postedAt === 'number'
+      ? postedAt
+      : postedAt instanceof Date
+        ? postedAt.getTime()
+        : Date.parse(postedAt);
+  if (!Number.isFinite(postedMs)) return false;
+  const ageDays = (now.getTime() - postedMs) / (1000 * 60 * 60 * 24);
+  return ageDays <= maxPostAgeDays && ageDays >= -1;
+}
+
+export function stripEphemeralFields(item) {
+  if (!item || typeof item !== 'object') return item;
+  const clean = { ...item };
+  delete clean._llmContext;
+  delete clean._engagement;
+  return clean;
+}
+
+function normalizeEngagement(raw) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const normalized = {};
+  if (Number.isFinite(Number(raw.votes))) {
+    normalized.votes = Math.max(0, Math.round(Number(raw.votes)));
+  }
+  if (Number.isFinite(Number(raw.comments))) {
+    normalized.comments = Math.max(0, Math.round(Number(raw.comments)));
+  }
+  if (typeof raw.isAnswered === 'boolean') {
+    normalized.isAnswered = raw.isAnswered;
+  }
+  if (typeof raw.hasAcceptedAnswer === 'boolean') {
+    normalized.hasAcceptedAnswer = raw.hasAcceptedAnswer;
+  }
+  return Object.keys(normalized).length > 0 ? normalized : undefined;
+}
+
 export function normalizeItem({
   id,
   source,
@@ -53,13 +121,18 @@ export function normalizeItem({
   url,
   title,
   body,
+  comments = [],
+  engagement = null,
   postedAt,
   collectedAt = new Date().toISOString(),
 }) {
   const cleanTitle = stripHtmlAndClean(title).slice(0, 220);
-  const cleanExcerpt = truncateExcerpt(body || title, 300);
+  const rawContent = body || title;
+  const cleanExcerpt = truncateExcerpt(rawContent, 300);
+  const llmContext = extractLlmContext(rawContent, comments, 1200);
+  const normalizedEngagement = normalizeEngagement(engagement);
 
-  return {
+  const item = {
     id: String(id),
     source,
     sourceDetail: stripHtmlAndClean(sourceDetail).slice(0, 120),
@@ -69,6 +142,15 @@ export function normalizeItem({
     postedAt: new Date(postedAt).toISOString(),
     collectedAt: new Date(collectedAt).toISOString(),
   };
+
+  if (llmContext) {
+    item._llmContext = llmContext;
+  }
+  if (normalizedEngagement) {
+    item._engagement = normalizedEngagement;
+  }
+
+  return item;
 }
 
 const PAIN_SIGNAL_REGEX =
@@ -84,13 +166,18 @@ export function passesCheapPreFilter(item, preFilterConfig = {}) {
   if (!item || !item.title || !item.url) return false;
   if (item.title.length < minTitleLength) return false;
 
-  const combined = `${item.title} ${item.excerpt}`;
-  if (combined.length < minTextLength) return false;
-  if (NOISE_REGEX.test(combined)) return false;
+  const baseCombined = `${item.title} ${item.excerpt}`;
+  if (baseCombined.length < minTextLength) return false;
 
-  const hasQuestion = item.title.includes('?') || item.excerpt.includes('?');
-  const hasPainSignal = PAIN_SIGNAL_REGEX.test(combined);
-  return hasPainSignal || (hasQuestion && combined.length >= minTextLength + 30);
+  const richCombined = `${item.title} ${item._llmContext || item.excerpt}`;
+  if (NOISE_REGEX.test(richCombined)) return false;
+
+  const hasQuestion =
+    item.title.includes('?') ||
+    item.excerpt.includes('?') ||
+    (item._llmContext ? item._llmContext.includes('?') : false);
+  const hasPainSignal = PAIN_SIGNAL_REGEX.test(richCombined);
+  return hasPainSignal || (hasQuestion && richCombined.length >= minTextLength + 30);
 }
 
 export function escapeXmlTagText(value) {

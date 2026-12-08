@@ -20,7 +20,11 @@ const SOURCE_OPTIONS: { value: 'all' | OpportunitySource; label: string }[] = [
   { value: 'all', label: 'All sources' },
   { value: 'hackernews', label: 'Hacker News' },
   { value: 'stackexchange', label: 'Stack Exchange' },
-  { value: 'github', label: 'GitHub' },
+  { value: 'github', label: 'GitHub Issues' },
+  { value: 'github_discussions', label: 'GitHub Discussions' },
+  { value: 'lobsters', label: 'Lobste.rs' },
+  { value: 'devto', label: 'Dev.to' },
+  { value: 'discourse', label: 'Discourse' },
 ];
 
 const ORG_SIZE_OPTIONS: { value: 'all' | OrgSizeSignal; label: string }[] = [

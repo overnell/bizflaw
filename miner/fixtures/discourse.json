@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "siteKey": "discuss-hashicorp-com",
+      "siteName": "HashiCorp Discuss",
+      "topicId": 990060,
+      "url": "https://discuss.hashicorp.com/t/cross-workspace-rbac-audit-export/990060",
+      "title": "No clean audit export for cross-workspace RBAC and variable access in production",
+      "body": "<p>Our platform security team needs a scheduled compliance report showing who holds apply rights across 350 production workspaces, and we currently export JSON manually every month.</p>",
+      "votes": 14,
+      "comments": 3,
+      "hasAcceptedAnswer": false,
+      "createdAt": "2026-12-06T20:00:00Z",
+      "top_replies": [
+        "Auditors rejected manual screenshots last quarter; still waiting on native export scheduling."
+      ]
+    }
+  ]
+}

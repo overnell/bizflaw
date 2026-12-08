@@ -1,6 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { escapeXmlTagText, sanitizeErrorBody } from './normalize.js';
+import {
+  escapeXmlTagText,
+  sanitizeErrorBody,
+  stripEphemeralFields,
+} from './normalize.js';
 
 export const ORG_SIZE_WEIGHTS = {
   individual: 0,
@@ -108,7 +112,7 @@ export function computeScore({
 }
 
 export function buildUnscoredItem(candidate, scoringAttempts = candidate?.scoringAttempts ?? 0) {
-  const cleanCandidate = { ...candidate };
+  const cleanCandidate = stripEphemeralFields(candidate);
   delete cleanCandidate.scoringAttempts;
   return {
     ...cleanCandidate,
@@ -172,7 +176,7 @@ export function validateAndScoreModelRow(rawRow, candidateById, scoredBy) {
     confidence,
   });
 
-  const cleanCandidate = { ...candidate };
+  const cleanCandidate = stripEphemeralFields(candidate);
   delete cleanCandidate.scoringAttempts;
 
   const item = {
@@ -201,16 +205,45 @@ export function validateAndScoreModelRow(rawRow, candidateById, scoredBy) {
   };
 }
 
+export function formatEngagementSignal(engagement) {
+  if (!engagement || typeof engagement !== 'object') return '';
+  const parts = [];
+  if (Number.isFinite(Number(engagement.votes))) {
+    parts.push(`votes=${Math.round(Number(engagement.votes))}`);
+  }
+  if (Number.isFinite(Number(engagement.comments))) {
+    parts.push(`comments=${Math.round(Number(engagement.comments))}`);
+  }
+  if (typeof engagement.hasAcceptedAnswer === 'boolean') {
+    parts.push(
+      `solved=${
+        engagement.hasAcceptedAnswer
+          ? 'accepted_answer'
+          : engagement.isAnswered
+            ? 'answered_unaccepted'
+            : 'unanswered'
+      }`,
+    );
+  } else if (typeof engagement.isAnswered === 'boolean') {
+    parts.push(`solved=${engagement.isAnswered ? 'answered' : 'unanswered'}`);
+  }
+  return parts.join(', ');
+}
+
 export function buildBatchPrompt(batch) {
   return batch
-    .map(
-      (item) =>
+    .map((item) => {
+      const content = item._llmContext || item.excerpt || '';
+      const signalLine = formatEngagementSignal(item._engagement);
+      return (
         `<item id="${escapeXmlTagText(item.id)}">\n` +
         `Source: ${escapeXmlTagText(item.sourceDetail)}\n` +
         `Title: ${escapeXmlTagText(item.title)}\n` +
-        `Excerpt: ${escapeXmlTagText(item.excerpt)}\n` +
-        `</item>`,
-    )
+        (signalLine ? `Signals: ${escapeXmlTagText(signalLine)}\n` : '') +
+        `Content: ${escapeXmlTagText(content)}\n` +
+        `</item>`
+      );
+    })
     .join('\n\n');
 }
 

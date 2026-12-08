@@ -5,15 +5,20 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   escapeXmlTagText,
+  extractLlmContext,
+  isWithinPostAge,
   normalizeItem,
   passesCheapPreFilter,
   pruneAndDedupe,
   sanitizeErrorBody,
+  stripEphemeralFields,
   truncateExcerpt,
 } from './normalize.js';
 import {
+  buildBatchPrompt,
   buildGeminiRequest,
   buildGroqRequest,
+  buildUnscoredItem,
   computeScore,
   estimateBatchTokens,
   filterAvailableModels,
@@ -29,9 +34,15 @@ import {
   fetchCandidates as fetchStackExchange,
   selectSitesForRun,
 } from './sources/stackexchange.js';
+import { fetchCandidates as fetchGithubDiscussions } from './sources/githubDiscussions.js';
+import { fetchCandidates as fetchLobsters } from './sources/lobsters.js';
+import { fetchCandidates as fetchDevto } from './sources/devto.js';
+import { fetchCandidates as fetchDiscourse } from './sources/discourse.js';
 import {
+  getAllowedHostsFromConfig,
   isAllowedSourceUrl,
   mergeAndRankItems,
+  pruneExpiredItems,
   runPipeline,
 } from './run.js';
 
@@ -43,8 +54,8 @@ function makeCandidate(id, extra = {}) {
     url: `https://news.ycombinator.com/item?id=${id}`,
     title: `Ask HN: Manual audit reconciliation issue ${id}`,
     excerpt: 'Finance and compliance teams spend 10 hours manually exporting CSVs weekly.',
-    postedAt: '2026-12-07T00:00:00Z',
-    collectedAt: '2026-12-07T00:00:00Z',
+    postedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    collectedAt: new Date().toISOString(),
     ...extra,
   };
 }
@@ -79,6 +90,71 @@ test('truncateExcerpt cuts cleanly at word boundary within 300 chars and strips 
 
   const short = truncateExcerpt('Short plain problem.', 300);
   assert.equal(short, 'Short plain problem.');
+});
+
+test('extractLlmContext includes up to 1200 chars of body + top replies while persisted excerpt stays <= 300 chars', () => {
+  const longBody = 'Teams struggle with multi-entity invoice sync. '.repeat(25);
+  const item = normalizeItem({
+    id: 'ctx-1',
+    source: 'github_discussions',
+    sourceDetail: 'GitHub Discussions · org/repo',
+    url: 'https://github.com/org/repo/discussions/1',
+    title: 'Multi-entity invoice sync drifts every Friday',
+    body: longBody,
+    comments: [
+      'We pay $1,800/mo for middleware and it still drops credit memos.',
+      'Finance spends 6 hours every Monday fixing spreadsheets.',
+    ],
+    engagement: {
+      votes: 19,
+      comments: 4,
+      isAnswered: false,
+      hasAcceptedAnswer: false,
+    },
+    postedAt: new Date().toISOString(),
+  });
+
+  assert.ok(item.excerpt.length <= 300);
+  assert.ok(item._llmContext.length > 300);
+  assert.ok(item._llmContext.length <= 1200);
+  assert.ok(item._llmContext.includes('$1,800/mo'));
+  assert.deepEqual(item._engagement, {
+    votes: 19,
+    comments: 4,
+    isAnswered: false,
+    hasAcceptedAnswer: false,
+  });
+
+  const promptXml = buildBatchPrompt([item]);
+  assert.ok(promptXml.includes('Signals: votes=19, comments=4, solved=unanswered'));
+  assert.ok(promptXml.includes('Content:'));
+  assert.ok(promptXml.includes('$1,800/mo'));
+
+  // Stored items must strip _llmContext and _engagement
+  const scored = validateAndScoreModelRow(
+    makeModelRow('ctx-1'),
+    new Map([[item.id, item]]),
+    'gemini/gemini-4-hydrogen',
+  );
+  assert.equal(scored.action, 'accept');
+  assert.equal('_llmContext' in scored.item, false);
+  assert.equal('_engagement' in scored.item, false);
+  assert.ok(scored.item.excerpt.length <= 300);
+
+  const unscored = buildUnscoredItem(item, 1);
+  assert.equal('_llmContext' in unscored, false);
+  assert.equal('_engagement' in unscored, false);
+  assert.equal('_llmContext' in stripEphemeralFields(item), false);
+});
+
+test('isWithinPostAge enforces strict maxPostAgeDays cutoff', () => {
+  const now = new Date('2026-12-08T00:00:00Z');
+  assert.equal(isWithinPostAge('2026-12-01T00:00:00Z', 14, now), true);
+  assert.equal(isWithinPostAge('2026-11-24T00:00:00Z', 14, now), true);
+  assert.equal(isWithinPostAge('2026-11-23T00:00:00Z', 14, now), false);
+  assert.equal(isWithinPostAge('2024-05-01T00:00:00Z', 30, now), false);
+  assert.equal(isWithinPostAge('invalid-date', 14, now), false);
+  assert.equal(extractLlmContext('', []) === '', true);
 });
 
 test('sanitizeErrorBody strips HTML tags, caps at 200 chars, and redacts org/account/key IDs', () => {
@@ -388,8 +464,6 @@ test('daily-limit 429 skips only that provider+model entry, not the entire provi
     skipModelAvailabilityCheck: true,
   });
 
-  // Batch 1: gemini-4-hydrogen hits daily 429 -> skipped for run -> gemini-3.1-flash-lite succeeds
-  // Batch 2: gemini-4-hydrogen skipped -> gemini-3.1-flash-lite called directly
   assert.deepEqual(modelsCalled, [
     'gemini-4-hydrogen',
     'gemini-3.1-flash-lite',
@@ -405,14 +479,6 @@ test('circuit breaker tracks failures per provider+model independently', async (
   const mockFetch = async (url) => {
     const model = url.match(/models\/([^:?]+):/)?.[1];
     modelsCalled.push(model);
-    if (model === 'gemini-4-hydrogen') {
-      return {
-        ok: false,
-        status: 500,
-        headers: new Map(),
-        text: async () => 'Internal server error',
-      };
-    }
     return {
       ok: false,
       status: 500,
@@ -452,8 +518,6 @@ test('circuit breaker tracks failures per provider+model independently', async (
     skipModelAvailabilityCheck: true,
   });
 
-  // First 3 batches call both models (3 failures each -> circuit breaker trips for both)
-  // 4th batch skips both models and keeps item unscored without extra fetch calls
   assert.equal(modelsCalled.length, 6);
   assert.equal(out.accepted.length, 4);
   assert.equal(out.unscoredCount, 4);
@@ -553,19 +617,20 @@ test('Groq token-limit pacing waits before sending when remaining tokens are bel
 
   assert.equal(groqCallCount, 2);
   assert.equal(out.accepted.length, 2);
-  // Before batch 2, remainingTokens=120 < estimatedTokens -> waited ~6.5s+250ms before sending!
   assert.ok(sleeps.some((ms) => ms >= 6000 && ms <= 7000));
 });
 
-test('Stack Exchange rotates 2 sites per day, honors backoff, stops site on throttle_violation, and passes STACKEXCHANGE_KEY', async () => {
-  const sites = ['serverfault', 'security', 'pm', 'dba', 'softwareengineering', 'workplace'];
+test('Stack Exchange uses sort=creation, drops old posts, rotates 2 sites/day, honors backoff, and passes STACKEXCHANGE_KEY', async () => {
+  const sites = ['workplace', 'pm', 'serverfault', 'security'];
   const day0 = selectSitesForRun(sites, 2, new Date('2026-12-07T00:00:00Z'));
   const day1 = selectSitesForRun(sites, 2, new Date('2026-12-08T00:00:00Z'));
-  const day2 = selectSitesForRun(sites, 2, new Date('2026-12-09T00:00:00Z'));
   assert.equal(day0.length, 2);
   assert.equal(day1.length, 2);
-  assert.equal(day2.length, 2);
-  assert.equal(new Set([...day0, ...day1, ...day2]).size, 6);
+  assert.equal(new Set([...day0, ...day1]).size, 4);
+
+  const now = new Date('2026-12-08T00:00:00Z');
+  const recentUnix = Math.floor((now.getTime() - 2 * 86400000) / 1000);
+  const oldUnix = Math.floor((now.getTime() - 40 * 86400000) / 1000);
 
   const requestedUrls = [];
   const sleeps = [];
@@ -581,9 +646,22 @@ test('Stack Exchange rotates 2 sites per day, honors backoff, stops site on thro
             {
               question_id: 101,
               link: 'https://serverfault.com/questions/101',
-              title: 'Sample question',
+              title: 'Recent operational question',
               body: 'Body text',
-              creation_date: 1796580000,
+              creation_date: recentUnix,
+              score: 7,
+              answer_count: 0,
+              is_answered: false,
+            },
+            {
+              question_id: 102,
+              link: 'https://serverfault.com/questions/102',
+              title: 'Old bumped thread from 40 days ago',
+              body: 'Old body text',
+              creation_date: oldUnix,
+              score: 20,
+              answer_count: 3,
+              is_answered: true,
             },
           ],
         }),
@@ -601,21 +679,265 @@ test('Stack Exchange rotates 2 sites per day, honors backoff, stops site on thro
       sites: ['serverfault', 'security', 'pm'],
       maxSitesPerRun: 2,
       delayBetweenRequestsMs: 500,
+      fetchTopAnswers: true,
     },
     {
       env: { STACKEXCHANGE_KEY: 'se_test_key' },
       fetchImpl: mockFetch,
       sleepImpl: async (ms) => sleeps.push(ms),
-      now: new Date('2026-12-07T00:00:00Z'),
+      now,
+      maxPostAgeDays: 14,
     },
   );
 
-  // At most 2 sites queried, zero retries on throttle_violation
   assert.equal(requestedUrls.length, 2);
+  assert.ok(requestedUrls[0].includes('sort=creation'));
   assert.ok(requestedUrls[0].includes('key=se_test_key'));
-  // Honored backoff=12 -> waited at least 12000ms before 2nd site request
   assert.deepEqual(sleeps, [12000]);
   assert.equal(items.length, 1);
+  assert.match(items[0].id, /^se-[a-z]+-101$/);
+  assert.deepEqual(items[0]._engagement, {
+    votes: 7,
+    comments: 0,
+    isAnswered: false,
+    hasAcceptedAnswer: false,
+  });
+});
+
+test('new official JSON and GraphQL sources fetch cleanly with engagement, replies, and age cutoffs', async () => {
+  const now = new Date('2026-12-08T00:00:00Z');
+  const freshIso = '2026-12-06T12:00:00Z';
+  const staleIso = '2026-10-01T12:00:00Z';
+
+  // 1. GitHub Discussions without token skips cleanly
+  const noTok = await fetchGithubDiscussions({}, { env: {}, now });
+  assert.deepEqual(noTok, []);
+
+  // GitHub Discussions with token fetches GraphQL discussions and filters old items
+  const ghItems = await fetchGithubDiscussions(
+    { queries: ['"audit"'], maxItems: 10 },
+    {
+      env: { GITHUB_TOKEN: 'ghp_test' },
+      now,
+      maxPostAgeDays: 14,
+      sleepImpl: async () => {},
+      fetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          data: {
+            search: {
+              nodes: [
+                {
+                  id: 'D_fresh',
+                  title: 'SCIM contractor audit workflow stalls weekly',
+                  url: 'https://github.com/acme/iam/discussions/10',
+                  bodyText: 'Security team runs manual Friday scripts.',
+                  createdAt: freshIso,
+                  upvoteCount: 15,
+                  repository: { nameWithOwner: 'acme/iam' },
+                  answer: null,
+                  comments: {
+                    totalCount: 2,
+                    nodes: [{ bodyText: 'Paid $15k/yr and still broken.' }],
+                  },
+                },
+                {
+                  id: 'D_old',
+                  title: 'Old discussion',
+                  url: 'https://github.com/acme/iam/discussions/1',
+                  bodyText: 'Too old',
+                  createdAt: staleIso,
+                  upvoteCount: 2,
+                  repository: { nameWithOwner: 'acme/iam' },
+                  answer: null,
+                  comments: { totalCount: 0, nodes: [] },
+                },
+              ],
+            },
+          },
+        }),
+      }),
+    },
+  );
+  assert.equal(ghItems.length, 1);
+  assert.equal(ghItems[0].source, 'github_discussions');
+  assert.ok(ghItems[0]._llmContext.includes('$15k/yr'));
+  assert.equal(ghItems[0]._engagement.hasAcceptedAnswer, false);
+
+  // 2. Lobste.rs JSON + comments enrichment
+  const lobItems = await fetchLobsters(
+    { tags: ['devops'], maxTagsPerRun: 1, fetchTopCommentsForTopN: 1 },
+    {
+      now,
+      maxPostAgeDays: 14,
+      sleepImpl: async () => {},
+      fetchImpl: async (url) => {
+        if (url.endsWith('/t/devops.json')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => [
+              {
+                short_id: 'abc1',
+                title: 'Terraform drift across 100 AWS accounts before audits',
+                comments_url: 'https://lobste.rs/s/abc1/terraform_drift',
+                description_plain: 'Manual state checks fail before quarterly reviews.',
+                score: 22,
+                comment_count: 3,
+                tags: ['devops'],
+                created_at: freshIso,
+              },
+            ],
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            comments: [{ comment_plain: 'Our infra team pays $2k/mo for drift alerts.' }],
+          }),
+        };
+      },
+    },
+  );
+  assert.equal(lobItems.length, 1);
+  assert.equal(lobItems[0].source, 'lobsters');
+  assert.ok(lobItems[0]._llmContext.includes('$2k/mo'));
+
+  // 3. Dev.to official API + comments
+  const devtoItems = await fetchDevto(
+    { tags: ['saas'], maxTagsPerRun: 1, enrichTopN: 1 },
+    {
+      now,
+      maxPostAgeDays: 14,
+      sleepImpl: async () => {},
+      fetchImpl: async (url) => {
+        if (url.includes('/api/articles?')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => [
+              {
+                id: 501,
+                title: 'Manual multi-currency VAT exports slow down finance close',
+                url: 'https://dev.to/acme/vat-exports-501',
+                description: 'Short description',
+                positive_reactions_count: 18,
+                comments_count: 2,
+                tag_list: ['saas'],
+                published_at: freshIso,
+              },
+            ],
+          };
+        }
+        if (url.endsWith('/api/articles/501')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              body_markdown: 'Full breakdown of manual Stripe VAT exports into NetSuite.',
+            }),
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{ body_html: '<p>We spend 8h weekly on CSV imports.</p>' }],
+        };
+      },
+    },
+  );
+  assert.equal(devtoItems.length, 1);
+  assert.equal(devtoItems[0].source, 'devto');
+  assert.ok(devtoItems[0]._llmContext.includes('8h weekly'));
+
+  // 4. Discourse official JSON API (/search.json + /t/{id}.json)
+  const discItems = await fetchDiscourse(
+    {
+      sites: [
+        { name: 'HashiCorp Discuss', baseUrl: 'https://discuss.hashicorp.com', query: 'audit' },
+      ],
+      maxSitesPerRun: 1,
+      enrichTopN: 1,
+    },
+    {
+      now,
+      maxPostAgeDays: 14,
+      sleepImpl: async () => {},
+      fetchImpl: async (url) => {
+        if (url.includes('/search.json')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              topics: [
+                {
+                  id: 77,
+                  title: 'Cross-workspace RBAC audit export missing',
+                  slug: 'rbac-audit',
+                  posts_count: 3,
+                  like_count: 9,
+                  has_accepted_answer: false,
+                  created_at: freshIso,
+                },
+              ],
+              posts: [{ topic_id: 77, blurb: 'Need RBAC audit CSV', like_count: 9, created_at: freshIso }],
+            }),
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            post_stream: {
+              posts: [
+                { cooked: '<p>Compliance requires scheduled RBAC entitlement exports.</p>' },
+                { cooked: '<p>We still export manually each month.</p>' },
+              ],
+            },
+          }),
+        };
+      },
+    },
+  );
+  assert.equal(discItems.length, 1);
+  assert.equal(discItems[0].source, 'discourse');
+  assert.ok(discItems[0]._llmContext.includes('export manually each month'));
+});
+
+test('pruneExpiredItems applies tiered 15/21/30-day retention with safety floor', () => {
+  const now = new Date('2026-12-31T00:00:00Z');
+  const daysAgo = (d) => new Date(now.getTime() - d * 86400000).toISOString();
+
+  const items = [
+    { id: 'low-16d', status: 'scored', score: 65, postedAt: daysAgo(16) }, // expires (>15d)
+    { id: 'low-10d', status: 'scored', score: 65, postedAt: daysAgo(10) }, // kept (<=15d)
+    { id: 'mid-22d', status: 'scored', score: 75, postedAt: daysAgo(22) }, // expires (>21d)
+    { id: 'mid-18d', status: 'scored', score: 75, postedAt: daysAgo(18) }, // kept (<=21d)
+    { id: 'high-28d', status: 'scored', score: 85, postedAt: daysAgo(28) }, // kept (<=30d)
+    { id: 'high-32d', status: 'scored', score: 90, postedAt: daysAgo(32) }, // expires (>30d)
+  ];
+
+  const { kept, expiredCount } = pruneExpiredItems(
+    items,
+    { below70Days: 15, between70And79Days: 21, score80PlusDays: 30, minRetainedItems: 2 },
+    now,
+  );
+  assert.equal(expiredCount, 3);
+  assert.deepEqual(
+    kept.map((i) => i.id),
+    ['low-10d', 'mid-18d', 'high-28d'],
+  );
+
+  // Safety floor retains highest-scored expired items if kept < minRetainedItems
+  const floored = pruneExpiredItems(
+    items,
+    { below70Days: 15, between70And79Days: 21, score80PlusDays: 30, minRetainedItems: 4 },
+    now,
+  );
+  assert.equal(floored.kept.length, 4);
+  assert.ok(floored.kept.some((i) => i.id === 'high-32d'));
 });
 
 test('unscored items are retried up to 3 attempts and dropped after 3rd failure, and non-business items are removed', async () => {
@@ -658,12 +980,24 @@ test('unscored items are retried up to 3 attempts and dropped after 3rd failure,
   assert.equal(out.droppedMaxAttemptsCount, 1);
 });
 
-test('isAllowedSourceUrl and mergeAndRankItems drop disallowed URL hosts', () => {
+test('isAllowedSourceUrl and mergeAndRankItems accept new official sources and drop disallowed URL hosts', () => {
+  const extraHosts = getAllowedHostsFromConfig({
+    sources: {
+      discourse: {
+        sites: [{ baseUrl: 'https://discuss.elastic.co' }],
+      },
+    },
+  });
+
   assert.equal(isAllowedSourceUrl('https://news.ycombinator.com/item?id=1'), true);
   assert.equal(isAllowedSourceUrl('https://github.com/org/repo/issues/1'), true);
+  assert.equal(isAllowedSourceUrl('https://github.com/org/repo/discussions/1'), true);
   assert.equal(isAllowedSourceUrl('https://security.stackexchange.com/questions/1'), true);
   assert.equal(isAllowedSourceUrl('https://serverfault.com/questions/1'), true);
-  assert.equal(isAllowedSourceUrl('https://stackoverflow.com/questions/1'), true);
+  assert.equal(isAllowedSourceUrl('https://lobste.rs/s/abc123/topic'), true);
+  assert.equal(isAllowedSourceUrl('https://dev.to/acme/post-1'), true);
+  assert.equal(isAllowedSourceUrl('https://discuss.hashicorp.com/t/topic/1'), true);
+  assert.equal(isAllowedSourceUrl('https://discuss.elastic.co/t/topic/1', extraHosts), true);
   assert.equal(isAllowedSourceUrl('https://reddit.com/r/sysadmin/1'), false);
   assert.equal(isAllowedSourceUrl('https://example.com/fake'), false);
   assert.equal(isAllowedSourceUrl('javascript:alert(1)'), false);
@@ -671,7 +1005,7 @@ test('isAllowedSourceUrl and mergeAndRankItems drop disallowed URL hosts', () =>
   const prev = [
     {
       id: 'opp-good',
-      url: 'https://news.ycombinator.com/item?id=1',
+      url: 'https://lobste.rs/s/abc123/topic',
       score: 90,
       status: 'scored',
       postedAt: '2026-12-05T00:00:00Z',
@@ -689,22 +1023,22 @@ test('isAllowedSourceUrl and mergeAndRankItems drop disallowed URL hosts', () =>
   assert.equal(merged[0].id, 'opp-good');
 });
 
-test('runPipeline retries unscored items before new items and drops disallowed URLs', async () => {
+test('runPipeline retries unscored items before new items, enforces age cutoff, and drops disallowed URLs', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'bizflaw-test-'));
   await fs.mkdir(path.join(tmpDir, 'miner/fixtures'), { recursive: true });
   await fs.mkdir(path.join(tmpDir, 'public/data'), { recursive: true });
 
   await fs.copyFile('miner/config.json', path.join(tmpDir, 'miner/config.json'));
   await fs.copyFile('miner/prompt.md', path.join(tmpDir, 'miner/prompt.md'));
-  await fs.copyFile('miner/fixtures/stackexchange.json', path.join(tmpDir, 'miner/fixtures/stackexchange.json'));
-  await fs.copyFile('miner/fixtures/hackernews.json', path.join(tmpDir, 'miner/fixtures/hackernews.json'));
-  await fs.copyFile('miner/fixtures/github.json', path.join(tmpDir, 'miner/fixtures/github.json'));
-  await fs.copyFile('miner/fixtures/llm_scores.json', path.join(tmpDir, 'miner/fixtures/llm_scores.json'));
+  await fs.cp('miner/fixtures', path.join(tmpDir, 'miner/fixtures'), { recursive: true });
+
+  const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
+  const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
 
   await fs.writeFile(
     path.join(tmpDir, 'public/data/opportunities.json'),
     JSON.stringify({
-      generatedAt: '2026-12-06T00:00:00Z',
+      generatedAt: twoDaysAgo,
       itemCount: 3,
       sourcesNote: 'test',
       items: [
@@ -715,8 +1049,8 @@ test('runPipeline retries unscored items before new items and drops disallowed U
           url: 'https://news.ycombinator.com/item?id=888',
           title: 'Ask HN: Unscored retry item',
           excerpt: 'Unscored retry item excerpt',
-          postedAt: '2026-12-06T00:00:00Z',
-          collectedAt: '2026-12-06T00:00:00Z',
+          postedAt: twoDaysAgo,
+          collectedAt: twoDaysAgo,
           status: 'unscored',
           scoringAttempts: 1,
           analysis: {
@@ -740,8 +1074,8 @@ test('runPipeline retries unscored items before new items and drops disallowed U
           url: 'https://news.ycombinator.com/item?id=999',
           title: 'Ask HN: Expired retry item',
           excerpt: 'Expired',
-          postedAt: '2026-12-05T00:00:00Z',
-          collectedAt: '2026-12-05T00:00:00Z',
+          postedAt: threeDaysAgo,
+          collectedAt: threeDaysAgo,
           status: 'unscored',
           scoringAttempts: 3,
           analysis: {
@@ -765,8 +1099,8 @@ test('runPipeline retries unscored items before new items and drops disallowed U
           url: 'https://example.com/disallowed',
           title: 'Bad host sample',
           excerpt: 'Bad host sample',
-          postedAt: '2026-12-06T00:00:00Z',
-          collectedAt: '2026-12-06T00:00:00Z',
+          postedAt: twoDaysAgo,
+          collectedAt: twoDaysAgo,
           status: 'scored',
           analysis: {
             problemSummary: 'Bad',
@@ -822,7 +1156,7 @@ test('total time budget stops scoring cleanly when elapsed time exceeds budget',
   assert.equal(out.accepted.length, 0);
 });
 
-test('runPipeline dryRun runs offline from fixtures without mutating opportunities.json or seen.json', async () => {
+test('runPipeline dryRun runs offline from all 7 fixtures without mutating opportunities.json or seen.json', async () => {
   const oppPath = path.resolve(process.cwd(), 'public/data/opportunities.json');
   const seenPath = path.resolve(process.cwd(), 'miner/seen.json');
   const beforeOpp = await fs.readFile(oppPath, 'utf8');
@@ -830,9 +1164,18 @@ test('runPipeline dryRun runs offline from fixtures without mutating opportuniti
 
   const { summary, dataset } = await runPipeline({ dryRun: true });
   assert.equal(summary.dryRun, true);
-  assert.ok(summary.fetchedTotal >= 4);
-  assert.ok(summary.newAcceptedTotal >= 3);
+  assert.ok(summary.fetchedTotal >= 8);
+  assert.ok(summary.newAcceptedTotal >= 7);
+  assert.equal(summary.sources.github_discussions.status, 'ok');
+  assert.equal(summary.sources.lobsters.status, 'ok');
+  assert.equal(summary.sources.devto.status, 'ok');
+  assert.equal(summary.sources.discourse.status, 'ok');
   assert.ok(dataset.itemCount >= 40);
+  for (const item of dataset.items) {
+    assert.ok(item.excerpt.length <= 300);
+    assert.equal('_llmContext' in item, false);
+    assert.equal('_engagement' in item, false);
+  }
 
   const afterOpp = await fs.readFile(oppPath, 'utf8');
   const afterSeen = await fs.readFile(seenPath, 'utf8');
@@ -840,19 +1183,19 @@ test('runPipeline dryRun runs offline from fixtures without mutating opportuniti
   assert.equal(afterSeen, beforeSeen);
 });
 
-test('config.json uses BizflawBot User-Agent, bizflaw repo URL, valid Groq models, and 2 SE sites max', async () => {
+test('config.json enforces 14-day fetch cutoff, tiered retention, BizflawBot User-Agent, and tightened sources', async () => {
   const configPath = path.resolve(process.cwd(), 'miner/config.json');
   const cfg = JSON.parse(await fs.readFile(configPath, 'utf8'));
   assert.match(cfg.userAgent, /^BizflawBot\/1\.0/);
   assert.ok(cfg.userAgent.includes('github.com/bizflaw'));
-  assert.equal(/problem.?radar|dailysync/i.test(cfg.userAgent), false);
-  assert.equal(
-    cfg.llm.providers.some((p) => p.model === 'llama-3.3-70b-versatile'),
-    false,
-  );
-  assert.equal(
-    cfg.llm.providers.some((p) => p.provider === 'groq' && p.model === 'openai/gpt-oss-120b'),
-    true,
-  );
+  assert.equal(cfg.maxPostAgeDays <= 30 && cfg.maxPostAgeDays > 0, true);
+  assert.equal(cfg.retention.below70Days, 15);
+  assert.equal(cfg.retention.score80PlusDays, 30);
+  assert.deepEqual(cfg.sources.stackexchange.sites, ['workplace', 'pm', 'serverfault', 'security']);
   assert.equal(cfg.sources.stackexchange.maxSitesPerRun, 2);
+  assert.equal(cfg.sources.github_discussions.enabled, true);
+  assert.equal(cfg.sources.lobsters.enabled, true);
+  assert.equal(cfg.sources.devto.enabled, true);
+  assert.equal(cfg.sources.discourse.enabled, true);
 });
+

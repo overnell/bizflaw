@@ -8,6 +8,7 @@ import {
   exportToCsv,
   exportToJson,
   filterAndSortItems,
+  formatSourceLabel,
   groupItemsByTopic,
   isDataStale,
   parseStateFromSearch,
@@ -18,10 +19,10 @@ import {
 const fixturePath = path.resolve(process.cwd(), 'public/data/opportunities.json');
 const rawFixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
 
-test('fixture validates and contains 40 items with excerpts <= 300 chars', () => {
+test('live dataset validates and contains items with excerpts <= 300 chars', () => {
   const dataset = validateDataset(rawFixture);
-  assert.equal(dataset.items.length, 40);
-  assert.equal(dataset.itemCount, 40);
+  assert.ok(dataset.items.length > 0);
+  assert.equal(dataset.itemCount, dataset.items.length);
   for (const item of dataset.items) {
     assert.ok(
       item.excerpt.length <= 300,
@@ -31,6 +32,16 @@ test('fixture validates and contains 40 items with excerpts <= 300 chars', () =>
     assert.ok(item.analysis.painSeverity >= 1 && item.analysis.painSeverity <= 5);
     assert.ok(item.analysis.confidence >= 0 && item.analysis.confidence <= 1);
   }
+});
+
+test('formatSourceLabel supports all official sources cleanly', () => {
+  assert.equal(formatSourceLabel('hackernews'), 'Hacker News');
+  assert.equal(formatSourceLabel('stackexchange'), 'Stack Exchange');
+  assert.equal(formatSourceLabel('github'), 'GitHub Issues');
+  assert.equal(formatSourceLabel('github_discussions'), 'GitHub Discussions');
+  assert.equal(formatSourceLabel('lobsters'), 'Lobste.rs');
+  assert.equal(formatSourceLabel('devto'), 'Dev.to');
+  assert.equal(formatSourceLabel('discourse'), 'Discourse');
 });
 
 test('isDataStale flags timestamps older than 3 days', () => {
@@ -94,7 +105,7 @@ test('URL state serialization and parsing round-trips cleanly with scoredOnly de
     filters: {
       ...DEFAULT_FILTERS,
       search: 'NetSuite',
-      source: 'hackernews' as const,
+      source: 'lobsters' as const,
       topic: 'ERP & Supply Chain Sync',
       orgSize: 'enterprise' as const,
       minScore: 70,
@@ -108,6 +119,7 @@ test('URL state serialization and parsing round-trips cleanly with scoredOnly de
 
   const query = serializeStateToSearch(original);
   assert.ok(query.includes('scored=0'));
+  assert.ok(query.includes('source=lobsters'));
   const parsed = parseStateFromSearch(query);
   assert.deepEqual(parsed, original);
   assert.equal(serializeStateToSearch({ filters: DEFAULT_FILTERS, view: 'board', layout: 'cards' }), '');

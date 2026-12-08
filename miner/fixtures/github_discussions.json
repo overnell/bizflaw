@@ -1,0 +1,27 @@
+{
+  "discussions": [
+    {
+      "id": "D_kwDO990030",
+      "title": "Enterprise SCIM group sync leaves orphaned contractor permissions during offboarding",
+      "url": "https://github.com/example-org/iam-sync/discussions/990030",
+      "bodyText": "Our IT security team manages 1,400 contractors across Okta and GitHub Enterprise. When contractors rotate off projects, group deprovisioning silently stalls without audit reconciliation.",
+      "createdAt": "2026-12-06T15:00:00Z",
+      "upvoteCount": 24,
+      "repository": {
+        "nameWithOwner": "example-org/iam-sync"
+      },
+      "answer": null,
+      "comments": {
+        "totalCount": 4,
+        "nodes": [
+          {
+            "bodyText": "Same pain here — we pay for a $18k/yr governance add-on and still run a Friday Python export to catch stale seats."
+          },
+          {
+            "bodyText": "Audit team flagged this twice in our SOC 2 Type II review."
+          }
+        ]
+      }
+    }
+  ]
+}

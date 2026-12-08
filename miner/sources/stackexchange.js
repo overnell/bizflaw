@@ -1,6 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { normalizeItem, sanitizeErrorBody } from '../normalize.js';
+import {
+  isWithinPostAge,
+  normalizeItem,
+  sanitizeErrorBody,
+} from '../normalize.js';
 
 const SITE_LABELS = {
   serverfault: 'Server Fault',
@@ -44,18 +48,24 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
     fetchImpl = fetch,
     sleepImpl = sleep,
     now = new Date(),
+    maxPostAgeDays = 14,
   } = context;
 
   const allSites = Array.isArray(sourceConfig.sites)
     ? sourceConfig.sites
-    : ['serverfault', 'security', 'pm', 'dba', 'softwareengineering', 'workplace'];
+    : ['workplace', 'pm', 'serverfault', 'security'];
   const maxSitesPerRun = Math.min(2, Math.max(1, sourceConfig.maxSitesPerRun ?? 2));
   const sites = selectSitesForRun(allSites, maxSitesPerRun, now);
-  const maxItems = sourceConfig.maxItems ?? 60;
+  const maxItems = sourceConfig.maxItems ?? 50;
   const pageSize = Math.min(100, sourceConfig.pageSize ?? 20);
-  const lookbackDays = sourceConfig.lookbackDays ?? 7;
+  const effectiveMaxAgeDays = Math.min(
+    sourceConfig.lookbackDays ?? maxPostAgeDays,
+    maxPostAgeDays,
+  );
   const delayMs = sourceConfig.delayBetweenRequestsMs ?? 2000;
-  const seKey = typeof env.STACKEXCHANGE_KEY === 'string' ? env.STACKEXCHANGE_KEY.trim() : '';
+  const fetchTopAnswers = sourceConfig.fetchTopAnswers !== false;
+  const seKey =
+    typeof env.STACKEXCHANGE_KEY === 'string' ? env.STACKEXCHANGE_KEY.trim() : '';
 
   if (dryRun) {
     const raw = await fs.readFile(
@@ -63,22 +73,31 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
       'utf8',
     );
     const fixture = JSON.parse(raw);
-    return (fixture.items ?? []).slice(0, maxItems).map((q) =>
-      normalizeItem({
-        id: `se-${q.site}-${q.question_id}`,
-        source: 'stackexchange',
-        sourceDetail: SITE_LABELS[q.site] ?? `${q.site} Stack Exchange`,
-        url: q.link,
-        title: q.title,
-        body: q.body,
-        postedAt: q.creation_date * 1000,
-        collectedAt,
-      }),
-    );
+    return (fixture.items ?? [])
+      .slice(0, maxItems)
+      .map((q) =>
+        normalizeItem({
+          id: `se-${q.site}-${q.question_id}`,
+          source: 'stackexchange',
+          sourceDetail: SITE_LABELS[q.site] ?? `${q.site} Stack Exchange`,
+          url: q.link,
+          title: q.title,
+          body: q.body,
+          comments: Array.isArray(q.top_answers) ? q.top_answers : [],
+          engagement: {
+            votes: q.score ?? 0,
+            comments: q.answer_count ?? 0,
+            isAnswered: Boolean(q.is_answered),
+            hasAcceptedAnswer: Boolean(q.accepted_answer_id),
+          },
+          postedAt: q.creation_date * 1000,
+          collectedAt,
+        }),
+      );
   }
 
   const fromDate = Math.floor(
-    (now.getTime() - lookbackDays * 24 * 60 * 60 * 1000) / 1000,
+    (now.getTime() - effectiveMaxAgeDays * 24 * 60 * 60 * 1000) / 1000,
   );
   const results = [];
   const throttledSites = new Set();
@@ -90,7 +109,7 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
 
     const params = new URLSearchParams({
       order: 'desc',
-      sort: 'activity',
+      sort: 'creation',
       site,
       pagesize: String(pageSize),
       fromdate: String(fromDate),
@@ -102,6 +121,7 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
 
     const url = `https://api.stackexchange.com/2.3/questions?${params.toString()}`;
     let backoffSec = 0;
+    const siteRawQuestions = [];
 
     try {
       const res = await fetchImpl(url, {
@@ -119,19 +139,10 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
         }
         for (const q of payload?.items ?? []) {
           if (!q?.question_id || !q?.link || !q?.title) continue;
-          results.push(
-            normalizeItem({
-              id: `se-${site}-${q.question_id}`,
-              source: 'stackexchange',
-              sourceDetail: SITE_LABELS[site] ?? `${site} Stack Exchange`,
-              url: q.link,
-              title: q.title,
-              body: q.body ?? '',
-              postedAt: (q.creation_date ?? Math.floor(now.getTime() / 1000)) * 1000,
-              collectedAt,
-            }),
-          );
-          if (results.length >= maxItems) break;
+          const postedMs =
+            (q.creation_date ?? Math.floor(now.getTime() / 1000)) * 1000;
+          if (!isWithinPostAge(postedMs, effectiveMaxAgeDays, now)) continue;
+          siteRawQuestions.push({ q, postedMs });
         }
       } else {
         const errorBody = await res.text().catch(() => '');
@@ -148,10 +159,7 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
           // ignore non-JSON error body
         }
 
-        if (
-          res.status === 429 ||
-          errorBody.includes('throttle_violation')
-        ) {
+        if (res.status === 429 || errorBody.includes('throttle_violation')) {
           throttledSites.add(site);
           console.warn(
             `[stackexchange] site=${site} throttled; stopping requests to this site for this run.`,
@@ -162,6 +170,90 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
       console.warn(
         `[stackexchange] site=${site} request error: ${sanitizeErrorBody(err.message)}`,
       );
+    }
+
+    // Optional single batched answer fetch per site for top answered questions
+    const answersByQuestionId = new Map();
+    const answeredIds = siteRawQuestions
+      .map(({ q }) => q)
+      .filter((q) => (q.answer_count ?? 0) > 0)
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
+      .slice(0, 10)
+      .map((q) => q.question_id);
+
+    if (
+      fetchTopAnswers &&
+      !throttledSites.has(site) &&
+      answeredIds.length > 0 &&
+      backoffSec === 0
+    ) {
+      if (delayMs > 0) {
+        await sleepImpl(delayMs);
+      }
+      const ansParams = new URLSearchParams({
+        order: 'desc',
+        sort: 'votes',
+        site,
+        pagesize: '30',
+        filter: 'withbody',
+      });
+      if (seKey) {
+        ansParams.set('key', seKey);
+      }
+      const ansUrl = `https://api.stackexchange.com/2.3/questions/${answeredIds.join(';')}/answers?${ansParams.toString()}`;
+      try {
+        const ansRes = await fetchImpl(ansUrl, {
+          headers: {
+            'User-Agent': userAgent,
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(15000),
+        });
+        if (ansRes.ok) {
+          const ansPayload = await ansRes.json();
+          if (typeof ansPayload?.backoff === 'number' && ansPayload.backoff > 0) {
+            backoffSec = Math.max(backoffSec, ansPayload.backoff);
+          }
+          for (const ans of ansPayload?.items ?? []) {
+            if (!ans?.question_id || !ans?.body) continue;
+            const list = answersByQuestionId.get(ans.question_id) ?? [];
+            if (list.length < 2) {
+              list.push(ans.body);
+              answersByQuestionId.set(ans.question_id, list);
+            }
+          }
+        } else {
+          const errBody = await ansRes.text().catch(() => '');
+          if (ansRes.status === 429 || errBody.includes('throttle_violation')) {
+            throttledSites.add(site);
+          }
+        }
+      } catch {
+        // Answer enrichment is best-effort
+      }
+    }
+
+    for (const { q, postedMs } of siteRawQuestions) {
+      results.push(
+        normalizeItem({
+          id: `se-${site}-${q.question_id}`,
+          source: 'stackexchange',
+          sourceDetail: SITE_LABELS[site] ?? `${site} Stack Exchange`,
+          url: q.link,
+          title: q.title,
+          body: q.body ?? '',
+          comments: answersByQuestionId.get(q.question_id) ?? [],
+          engagement: {
+            votes: q.score ?? 0,
+            comments: q.answer_count ?? 0,
+            isAnswered: Boolean(q.is_answered),
+            hasAcceptedAnswer: Boolean(q.accepted_answer_id),
+          },
+          postedAt: postedMs,
+          collectedAt,
+        }),
+      );
+      if (results.length >= maxItems) break;
     }
 
     if (i < sites.length - 1) {

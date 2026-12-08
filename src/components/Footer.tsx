@@ -17,10 +17,10 @@ export function Footer({ generatedAt, sourcesNote }: FooterProps) {
       <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-slate-400">
         <div className="space-y-1">
           <p className="font-medium text-slate-700 dark:text-slate-300">
-            Bizflaw · Data sources: Stack Exchange, Hacker News, and public GitHub Issues.
+            Bizflaw · Official public sources: Stack Exchange, Hacker News, GitHub Issues & Discussions, Lobste.rs, Dev.to, and Discourse.
           </p>
           <p>
-            Excerpts are shortened to 300 characters or fewer and link directly back to the original thread. All discussion content belongs to its respective authors.
+            Excerpts are shortened to 300 characters or fewer and link directly back to the original thread. Sources filter posts created within 14 days; items remain on the board 15–30 days by score. All discussion content belongs to its respective authors.
           </p>
           {sourcesNote && <p>{sourcesNote}</p>}
         </div>

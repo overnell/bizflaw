@@ -2,8 +2,15 @@
   "userAgent": "BizflawBot/1.0 (+https://github.com/bizflaw; public-api-research)",
   "maxNewItemsPerRun": 150,
   "maxTotalItems": 500,
+  "maxPostAgeDays": 14,
   "seenRetentionDays": 90,
   "recencyDecayHalfLifeDays": 45,
+  "retention": {
+    "below70Days": 15,
+    "between70And79Days": 21,
+    "score80PlusDays": 30,
+    "minRetainedItems": 10
+  },
   "maxUnscoredAttempts": 3,
   "totalTimeBudgetMinutes": 8,
   "preFilter": {
@@ -43,24 +50,24 @@
     "stackexchange": {
       "enabled": true,
       "sites": [
-        "serverfault",
-        "security",
+        "workplace",
         "pm",
-        "dba",
-        "softwareengineering",
-        "workplace"
+        "serverfault",
+        "security"
       ],
       "maxSitesPerRun": 2,
-      "lookbackDays": 7,
+      "lookbackDays": 14,
       "pageSize": 20,
-      "maxItems": 60,
+      "maxItems": 50,
+      "fetchTopAnswers": true,
       "delayBetweenRequestsMs": 2000
     },
     "hackernews": {
       "enabled": true,
-      "lookbackDays": 7,
+      "lookbackDays": 14,
       "hitsPerQuery": 25,
       "maxItems": 50,
+      "fetchTopCommentsForTopN": 10,
       "painPhrases": [
         "no good tool",
         "manually every",
@@ -76,14 +83,83 @@
       "enabled": true,
       "lookbackDays": 14,
       "perPage": 25,
-      "maxItems": 50,
+      "maxItems": 40,
+      "fetchTopCommentsForTopN": 8,
       "queries": [
-        "is:issue is:open (\"compliance\" OR \"audit\" OR \"SOC 2\") (\"manual\" OR \"spreadsheet\" OR \"workaround\")",
-        "is:issue is:open (\"multi-tenant\" OR \"enterprise\") (\"billing\" OR \"cost attribution\" OR \"RBAC\" OR \"SCIM\")",
-        "is:issue is:open (\"ERP\" OR \"NetSuite\" OR \"EDI\" OR \"Snowflake\") (\"sync\" OR \"drift\" OR \"reconcile\")"
+        "is:issue is:open -label:bug -label:typo -label:documentation -label:\"good first issue\" (\"compliance\" OR \"audit\" OR \"SOC 2\") (\"manual\" OR \"spreadsheet\" OR \"workaround\")",
+        "is:issue is:open -label:bug -label:typo -label:documentation (\"multi-tenant\" OR \"enterprise\") (\"billing\" OR \"cost attribution\" OR \"RBAC\" OR \"SCIM\")",
+        "is:issue is:open -label:bug -label:typo -label:documentation (\"ERP\" OR \"NetSuite\" OR \"EDI\" OR \"CRM\" OR \"Snowflake\") (\"sync\" OR \"drift\" OR \"reconcile\" OR \"workflow\")"
       ],
       "delayBetweenRequestsMs": 500
+    },
+    "github_discussions": {
+      "enabled": true,
+      "lookbackDays": 14,
+      "perPage": 15,
+      "maxItems": 30,
+      "queries": [
+        "(\"SOC 2\" OR \"compliance\" OR \"audit\") (\"manual\" OR \"spreadsheet\" OR \"workaround\")",
+        "(\"multi-tenant\" OR \"RBAC\" OR \"SCIM\" OR \"billing\") (\"missing\" OR \"manual\" OR \"pain\")",
+        "(\"ERP\" OR \"NetSuite\" OR \"Snowflake\" OR \"Terraform\") (\"sync\" OR \"drift\" OR \"reconcile\")"
+      ],
+      "delayBetweenRequestsMs": 500
+    },
+    "lobsters": {
+      "enabled": true,
+      "tags": [
+        "devops",
+        "practices",
+        "security",
+        "scaling",
+        "databases"
+      ],
+      "maxTagsPerRun": 3,
+      "lookbackDays": 14,
+      "maxItems": 30,
+      "fetchTopCommentsForTopN": 8,
+      "delayBetweenRequestsMs": 400
+    },
+    "devto": {
+      "enabled": true,
+      "tags": [
+        "devops",
+        "security",
+        "architecture",
+        "cloud",
+        "saas"
+      ],
+      "maxTagsPerRun": 3,
+      "lookbackDays": 14,
+      "perPage": 20,
+      "maxItems": 30,
+      "enrichTopN": 8,
+      "delayBetweenRequestsMs": 400
+    },
+    "discourse": {
+      "enabled": true,
+      "sites": [
+        {
+          "name": "HashiCorp Discuss",
+          "baseUrl": "https://discuss.hashicorp.com",
+          "query": "drift OR compliance OR RBAC OR manual OR workaround"
+        },
+        {
+          "name": "Cloudflare Community",
+          "baseUrl": "https://community.cloudflare.com",
+          "query": "Zero Trust OR audit OR manual OR billing OR automation"
+        },
+        {
+          "name": "Kubernetes Discuss",
+          "baseUrl": "https://discuss.kubernetes.io",
+          "query": "multi-tenant OR cost OR RBAC OR audit OR upgrade"
+        }
+      ],
+      "maxSitesPerRun": 2,
+      "lookbackDays": 14,
+      "maxItems": 30,
+      "enrichTopN": 6,
+      "delayBetweenRequestsMs": 800
     }
   },
-  "sourcesNote": "Public technical and operational discussions sampled via official Stack Exchange, Hacker News Algolia, and GitHub REST APIs."
+  "sourcesNote": "Public technical and operational discussions sampled via official APIs and public JSON feeds (Stack Exchange, Hacker News Algolia, GitHub Issues & Discussions, Lobste.rs, Dev.to, and Discourse)."
 }

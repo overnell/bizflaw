@@ -1,10 +1,20 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { passesCheapPreFilter, pruneAndDedupe, sanitizeErrorBody } from './normalize.js';
+import {
+  isWithinPostAge,
+  passesCheapPreFilter,
+  pruneAndDedupe,
+  sanitizeErrorBody,
+  stripEphemeralFields,
+} from './normalize.js';
 import { scoreCandidates } from './score.js';
+import { fetchCandidates as fetchDevto } from './sources/devto.js';
+import { fetchCandidates as fetchDiscourse } from './sources/discourse.js';
 import { fetchCandidates as fetchGithub } from './sources/github.js';
+import { fetchCandidates as fetchGithubDiscussions } from './sources/githubDiscussions.js';
 import { fetchCandidates as fetchHackerNews } from './sources/hackernews.js';
+import { fetchCandidates as fetchLobsters } from './sources/lobsters.js';
 import { fetchCandidates as fetchStackExchange } from './sources/stackexchange.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -14,6 +24,10 @@ const SOURCE_REGISTRY = [
   { name: 'stackexchange', fn: fetchStackExchange },
   { name: 'hackernews', fn: fetchHackerNews },
   { name: 'github', fn: fetchGithub },
+  { name: 'github_discussions', fn: fetchGithubDiscussions },
+  { name: 'lobsters', fn: fetchLobsters },
+  { name: 'devto', fn: fetchDevto },
+  { name: 'discourse', fn: fetchDiscourse },
 ];
 
 const STACKEXCHANGE_EXACT_HOSTS = new Set([
@@ -30,7 +44,36 @@ const STACKEXCHANGE_EXACT_HOSTS = new Set([
   'meta.mathoverflow.net',
 ]);
 
-export function isAllowedSourceUrl(rawUrl) {
+const DEFAULT_ALLOWED_HOSTS = new Set([
+  'news.ycombinator.com',
+  'github.com',
+  'www.github.com',
+  'lobste.rs',
+  'www.lobste.rs',
+  'dev.to',
+  'www.dev.to',
+  'discuss.hashicorp.com',
+  'community.cloudflare.com',
+  'discuss.kubernetes.io',
+]);
+
+export function getAllowedHostsFromConfig(config) {
+  const extra = new Set();
+  const discourseSites = config?.sources?.discourse?.sites;
+  if (Array.isArray(discourseSites)) {
+    for (const site of discourseSites) {
+      if (!site?.baseUrl) continue;
+      try {
+        extra.add(new URL(site.baseUrl).hostname.toLowerCase());
+      } catch {
+        // ignore invalid configured URL
+      }
+    }
+  }
+  return extra;
+}
+
+export function isAllowedSourceUrl(rawUrl, extraAllowedHosts = null) {
   if (typeof rawUrl !== 'string' || !rawUrl.trim()) return false;
   let parsed;
   try {
@@ -42,8 +85,8 @@ export function isAllowedSourceUrl(rawUrl) {
     return false;
   }
   const host = parsed.hostname.toLowerCase();
-  if (host === 'news.ycombinator.com') return true;
-  if (host === 'github.com' || host === 'www.github.com') return true;
+  if (DEFAULT_ALLOWED_HOSTS.has(host)) return true;
+  if (extraAllowedHosts && extraAllowedHosts.has(host)) return true;
   if (
     STACKEXCHANGE_EXACT_HOSTS.has(host) ||
     host.endsWith('.stackexchange.com') ||
@@ -63,27 +106,92 @@ export function computeRecencyRank(item, now = new Date(), halfLifeDays = 45) {
   return base * Math.exp(-ageDays / Math.max(1, halfLifeDays));
 }
 
+export function getRetentionDaysForItem(item, retentionConfig = {}) {
+  const below70Days = retentionConfig.below70Days ?? 15;
+  const between70And79Days = retentionConfig.between70And79Days ?? 21;
+  const score80PlusDays = retentionConfig.score80PlusDays ?? 30;
+
+  if (item?.status === 'scored') {
+    if (item.score >= 80) return score80PlusDays;
+    if (item.score >= 70) return between70And79Days;
+  }
+  return below70Days;
+}
+
+export function pruneExpiredItems(items, retentionConfig = {}, now = new Date()) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { kept: [], expiredCount: 0 };
+  }
+
+  const minRetainedItems = Math.max(0, retentionConfig.minRetainedItems ?? 10);
+  const kept = [];
+  const expired = [];
+
+  for (const item of items) {
+    const refMs = Date.parse(item?.postedAt || item?.collectedAt);
+    if (Number.isNaN(refMs)) {
+      expired.push(item);
+      continue;
+    }
+    const ageDays = (now.getTime() - refMs) / (1000 * 60 * 60 * 24);
+    const maxDays = getRetentionDaysForItem(item, retentionConfig);
+    if (ageDays <= maxDays) {
+      kept.push(item);
+    } else {
+      expired.push(item);
+    }
+  }
+
+  if (kept.length < minRetainedItems && expired.length > 0) {
+    const sortedExpired = [...expired].sort(
+      (a, b) =>
+        (b.score ?? 0) - (a.score ?? 0) ||
+        Date.parse(b.postedAt || 0) - Date.parse(a.postedAt || 0),
+    );
+    const needed = Math.min(minRetainedItems - kept.length, sortedExpired.length);
+    kept.push(...sortedExpired.slice(0, needed));
+    return { kept, expiredCount: Math.max(0, expired.length - needed) };
+  }
+
+  return { kept, expiredCount: expired.length };
+}
+
 export function mergeAndRankItems(
   previousItems,
   newItems,
-  { maxTotalItems = 500, halfLifeDays = 45, now = new Date() } = {},
+  {
+    maxTotalItems = 500,
+    halfLifeDays = 45,
+    now = new Date(),
+    extraAllowedHosts = null,
+  } = {},
 ) {
   const byId = new Map();
 
   for (const prev of previousItems ?? []) {
-    if (prev && typeof prev.id === 'string' && isAllowedSourceUrl(prev.url)) {
-      byId.set(prev.id, prev);
+    if (
+      prev &&
+      typeof prev.id === 'string' &&
+      isAllowedSourceUrl(prev.url, extraAllowedHosts)
+    ) {
+      byId.set(prev.id, stripEphemeralFields(prev));
     }
   }
 
   for (const next of newItems ?? []) {
-    if (!next || typeof next.id !== 'string' || !isAllowedSourceUrl(next.url)) continue;
+    if (
+      !next ||
+      typeof next.id !== 'string' ||
+      !isAllowedSourceUrl(next.url, extraAllowedHosts)
+    ) {
+      continue;
+    }
     const existing = byId.get(next.id);
     // Keep previously scored item rather than overwriting with an unscored failure
     if (existing && existing.status === 'scored' && next.status !== 'scored') {
       continue;
     }
-    byId.set(next.id, next);
+    byId.set(next.id, stripEphemeralFields(next));
   }
 
   const merged = Array.from(byId.values());
@@ -124,14 +232,16 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
   const now = new Date();
   const collectedAt = now.toISOString();
   const maxUnscoredAttempts = Math.max(1, config.maxUnscoredAttempts ?? 3);
+  const maxPostAgeDays = Math.max(1, config.maxPostAgeDays ?? 14);
+  const extraAllowedHosts = getAllowedHostsFromConfig(config);
 
-  // Load previous items early so we can drop disallowed hosts and retry unscored items first
+  // Load previous items early so we can drop disallowed hosts, apply tiered retention, and retry unscored items first
   const prevDataset = await readJsonSafe(outputPath, { items: [] });
   const rawPreviousItems = Array.isArray(prevDataset?.items)
     ? prevDataset.items
     : [];
   const previousAllowedItems = rawPreviousItems.filter((item) =>
-    isAllowedSourceUrl(item?.url),
+    isAllowedSourceUrl(item?.url, extraAllowedHosts),
   );
   const droppedDisallowedCount =
     rawPreviousItems.length - previousAllowedItems.length;
@@ -141,9 +251,17 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     );
   }
 
+  const { kept: retainedByAgeItems, expiredCount: droppedRetentionCount } =
+    pruneExpiredItems(previousAllowedItems, config.retention, now);
+  if (droppedRetentionCount > 0) {
+    console.log(
+      `[run] Expired ${droppedRetentionCount} aged items via tiered board retention.`,
+    );
+  }
+
   const expiredUnscoredIds = new Set();
   const unscoredRetries = [];
-  for (const item of previousAllowedItems) {
+  for (const item of retainedByAgeItems) {
     if (item?.status !== 'unscored') continue;
     const priorAttempts =
       typeof item.scoringAttempts === 'number' ? item.scoringAttempts : 1;
@@ -182,6 +300,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
         collectedAt,
         env: process.env,
         now,
+        maxPostAgeDays,
       });
       sourceStats[name] = { fetched: items.length, status: 'ok' };
       fetched.push(...items);
@@ -193,13 +312,21 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     }
   }
 
-  // Cap new items per run & ensure allowed host
-  const cappedFetched = fetched
-    .filter((item) => isAllowedSourceUrl(item?.url))
-    .slice(0, config.maxNewItemsPerRun ?? 150);
+  // Enforce allowed host & strict maxPostAgeDays post-fetch across all sources
+  const allowedFetched = fetched.filter((item) =>
+    isAllowedSourceUrl(item?.url, extraAllowedHosts),
+  );
+  const freshAgeFetched = allowedFetched.filter((item) =>
+    isWithinPostAge(item?.postedAt, maxPostAgeDays, now),
+  );
+  const droppedTooOldCount = allowedFetched.length - freshAgeFetched.length;
+  const cappedFetched = freshAgeFetched.slice(0, config.maxNewItemsPerRun ?? 150);
 
   // 2. Dedupe against seen.json and prune entries older than 90 days
-  const seenStore = await readJsonSafe(seenPath, { updatedAt: collectedAt, entries: {} });
+  const seenStore = await readJsonSafe(seenPath, {
+    updatedAt: collectedAt,
+    entries: {},
+  });
   const { fresh, nextSeenStore } = pruneAndDedupe(
     cappedFetched,
     seenStore,
@@ -242,7 +369,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     ...expiredUnscoredIds,
     ...(scoringResult.droppedIds ?? []),
   ]);
-  const retainedPreviousItems = previousAllowedItems.filter(
+  const retainedPreviousItems = retainedByAgeItems.filter(
     (item) => !droppedIdSet.has(item.id),
   );
 
@@ -253,15 +380,16 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
       maxTotalItems: config.maxTotalItems ?? 500,
       halfLifeDays: config.recencyDecayHalfLifeDays ?? 45,
       now,
+      extraAllowedHosts,
     },
-  ).filter((item) => isAllowedSourceUrl(item?.url));
+  ).filter((item) => isAllowedSourceUrl(item?.url, extraAllowedHosts));
 
   const nextDataset = {
     generatedAt: collectedAt,
     itemCount: mergedItems.length,
     sourcesNote:
       config.sourcesNote ||
-      'Public technical and operational discussions sampled from Stack Exchange, Hacker News, and public GitHub issues.',
+      'Public technical and operational discussions sampled from official public APIs and JSON feeds.',
     items: mergedItems,
   };
 
@@ -270,6 +398,8 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     sources: sourceStats,
     unscoredRetried: unscoredRetries.length,
     fetchedTotal: fetched.length,
+    droppedTooOld: droppedTooOldCount,
+    droppedRetention: droppedRetentionCount,
     afterDedupe: fresh.length,
     afterPreFilter: candidatesForLlm.length,
     llmCallsUsed: scoringResult.llmCallsUsed,
@@ -303,7 +433,11 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
   }
 
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
-  await fs.writeFile(outputPath, `${JSON.stringify(nextDataset, null, 2)}\n`, 'utf8');
+  await fs.writeFile(
+    outputPath,
+    `${JSON.stringify(nextDataset, null, 2)}\n`,
+    'utf8',
+  );
   await fs.writeFile(seenPath, `${JSON.stringify(nextSeenStore, null, 2)}\n`, 'utf8');
 
   console.log('=== Bizflaw Run Complete ===');

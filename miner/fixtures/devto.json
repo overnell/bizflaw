@@ -1,0 +1,17 @@
+{
+  "articles": [
+    {
+      "id": 990050,
+      "title": "How mid-market finance ops teams still reconcile Stripe payouts and ERP tax codes manually",
+      "url": "https://dev.to/example/reconciling-stripe-payouts-erp-tax-codes-990050",
+      "body_markdown": "Across four finance migrations this year, controllers spent 12+ hours weekly manually mapping multi-currency payout fees and VAT adjustments into NetSuite.",
+      "positive_reactions_count": 42,
+      "comments_count": 5,
+      "tag_list": ["saas", "architecture"],
+      "published_at": "2026-12-07T09:00:00Z",
+      "top_comments": [
+        "Our CFO approved $2,000/mo just to eliminate Friday CSV VAT reconciliations."
+      ]
+    }
+  ]
+}

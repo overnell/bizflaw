@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "short_id": "990040",
+      "title": "Why multi-region Terraform state drift reconciliation still breaks compliance audits",
+      "comments_url": "https://lobste.rs/s/990040/multi_region_terraform_state_drift",
+      "description_plain": "Platform teams managing 200+ AWS accounts struggle with out-of-band console changes causing silent Terraform state drift before quarterly compliance sign-off.",
+      "score": 31,
+      "comment_count": 7,
+      "tags": ["devops", "security"],
+      "created_at": "2026-12-06T18:00:00Z",
+      "top_comments": [
+        "We evaluated two commercial drift SaaS tools at $40k/yr but neither handles cross-account SCP exceptions properly."
+      ]
+    }
+  ]
+}
