@@ -93,7 +93,7 @@ export function countActiveFilters(filters: FilterState): number {
 }
 
 const FIELD_CLASS =
-  'h-10 w-full border border-[#E4E4E4] bg-[#FFFFFF] px-3 text-sm text-[#000000] placeholder:text-[#6B6B6B] focus:border-[#1F3BFF] focus:outline-2 focus:outline-offset-0 focus:outline-[#1F3BFF]';
+  'h-10 w-full border border-[#0E1438]/20 bg-[#FFFFFF] px-3 text-sm text-[#0E1438] placeholder:text-[#0E1438]/50 focus:border-[#1F3BFF] focus:outline-2 focus:outline-offset-0 focus:outline-[#1F3BFF]';
 
 export function FilterDrawer({
   open,
@@ -125,7 +125,7 @@ export function FilterDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-[#000000]/25"
+        className="fixed inset-0 bg-[#0E1438]/30 backdrop-blur-xs"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -134,27 +134,27 @@ export function FilterDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Filter and sort problems"
-        className="filter-drawer-panel relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#E4E4E4] bg-[#FFFFFF]"
+        className="drawer-enter relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#0E1438]/15 bg-[#FFFFFF]"
       >
-        <div className="flex items-center justify-between border-b border-[#E4E4E4] px-6 py-5">
-          <h2 className="text-base font-semibold text-[#000000]">
+        <div className="flex items-center justify-between border-b border-[#0E1438]/10 bg-[#F5F6FA] px-6 py-5">
+          <h2 className="text-base font-bold text-[#0E1438]">
             Filters & sorting
           </h2>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             {isDirty && (
               <button
                 type="button"
                 onClick={onReset}
-                className="text-xs font-medium text-[#1F3BFF] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F3BFF]"
+                className="text-xs font-semibold text-[#1F3BFF] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF]"
               >
-                Reset filters
+                Reset
               </button>
             )}
             <button
               ref={closeBtnRef}
               type="button"
               onClick={onClose}
-              className="h-9 border border-[#E4E4E4] px-3 text-xs font-medium text-[#000000] hover:border-[#000000] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF]"
+              className="h-8 border border-[#0E1438]/20 px-3 text-xs font-semibold text-[#0E1438] hover:border-[#0E1438] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF]"
             >
               Close
             </button>

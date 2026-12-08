@@ -1,35 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  StaleBanner,
-} from './components/BannerStates';
-import { CustomCursor } from './components/CustomCursor';
-import { DetailDrawer } from './components/DetailDrawer';
-import {
-  FilterDrawer,
-  countActiveFilters,
-  hasActiveFilters,
-} from './components/FilterDrawer';
-import { Footer } from './components/Footer';
-import { Header } from './components/Header';
-import { OpportunityBoard } from './components/OpportunityBoard';
-import { PinnedStory } from './components/PinnedStory';
-import { TopicView } from './components/TopicView';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   FilterState,
   LayoutMode,
   OpportunitiesDataset,
-  OpportunityItem,
   ViewTab,
 } from './types/opportunity';
 import {
   DEFAULT_FILTERS,
-  exportToCsv,
-  exportToJson,
-  filterAndSortItems,
-  getUniqueTopics,
   groupItemsByTopic,
   isDataStale,
   parseStateFromSearch,
@@ -38,50 +15,59 @@ import {
 } from './utils/radarLogic';
 import { loadShortlistIds, saveShortlistIds } from './utils/storage';
 import {
-  computeJaggedParallaxOffset,
-  getTopStoryProblems,
-} from './utils/storyLogic';
+  normalizeAndDedupeItems,
+  computeDatasetStats,
+  computePainHistogram,
+  NormalizedItem,
+} from './lib/normalize';
+import sampleJson from './dev/sample.json';
 
-function triggerDownload(content: string, filename: string, mimeType: string) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
+import { Header } from './components/Header';
+import { Hero } from './components/Hero';
+import { CrackDivider } from './components/CrackDivider';
+import { FilterBar } from './components/FilterBar';
+import { PainHistogram } from './components/PainHistogram';
+import { IndexTable } from './components/IndexTable';
+import { TopicView } from './components/TopicView';
+import { ShortlistView } from './components/ShortlistView';
+import { DetailDrawer } from './components/DetailDrawer';
+import { FilterDrawer, countActiveFilters, hasActiveFilters } from './components/FilterDrawer';
+import { Footer } from './components/Footer';
+import { LoadingState, ErrorState, StaleBanner } from './components/BannerStates';
 
 export default function App() {
-  const initialUrlState = useMemo(
-    () => parseStateFromSearch(window.location.search),
-    [],
-  );
+  const initialUrlState = useMemo(() => parseStateFromSearch(window.location.search), []);
 
   const [filters, setFilters] = useState<FilterState>(initialUrlState.filters);
   const [view, setView] = useState<ViewTab>(initialUrlState.view);
   const [layout, setLayout] = useState<LayoutMode>(initialUrlState.layout);
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
 
-  const [dataset, setDataset] = useState<OpportunitiesDataset | null>(null);
+  const [rawDataset, setRawDataset] = useState<OpportunitiesDataset | null>(null);
+  const [isSampleData, setIsSampleData] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [shortlistIds, setShortlistIds] = useState<Set<string>>(() =>
-    loadShortlistIds(),
-  );
-  const [selectedEntry, setSelectedEntry] = useState<{
-    item: OpportunityItem;
-    originRect: DOMRect | null;
-  } | null>(null);
+  const [shortlistIds, setShortlistIds] = useState<Set<string>>(() => loadShortlistIds());
+  const [selectedItem, setSelectedItem] = useState<NormalizedItem | null>(null);
+  const [triggerEl, setTriggerEl] = useState<HTMLElement | null>(null);
 
-  const [overBlueHeader, setOverBlueHeader] = useState<boolean>(
-    initialUrlState.view === 'board',
-  );
-  const handoffPanelRef = useRef<HTMLDivElement | null>(null);
+  // Additional in-bar filters
+  const [selectedBuyerRole, setSelectedBuyerRole] = useState<string>('all');
+  const [budgetFilter, setBudgetFilter] = useState<'all' | 'explicit' | 'implied' | 'none'>('all');
+  const [selectedPain, setSelectedPain] = useState<number | null>(null);
+  const [sortBy, setSortBy] = useState<'score' | 'newest' | 'pain'>('score');
 
+  const [overBlueHeader, setOverBlueHeader] = useState<boolean>(initialUrlState.view === 'board');
+
+  // Enforce light theme
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
+
+  // Fetch opportunities with fallback to sample.json
   const fetchOpportunities = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -90,20 +76,21 @@ export default function App() {
       const dataUrl = `${base.endsWith('/') ? base : `${base}/`}data/opportunities.json`;
       const response = await fetch(dataUrl);
       if (!response.ok) {
-        throw new Error(
-          `Could not fetch /data/opportunities.json (HTTP ${response.status}). Confirm the static data file exists in public/data/.`,
-        );
+        throw new Error(`HTTP ${response.status}`);
       }
       const json: unknown = await response.json();
       const validated = validateDataset(json);
-      setDataset(validated);
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : 'Failed to load opportunities dataset.';
-      setError(message);
-      setDataset(null);
+      setRawDataset(validated);
+      setIsSampleData(false);
+    } catch {
+      // Fallback to embedded sample.json
+      try {
+        const validated = validateDataset(sampleJson);
+        setRawDataset(validated);
+        setIsSampleData(true);
+      } catch (validationErr) {
+        setError('Failed to load dataset.');
+      }
     } finally {
       setLoading(false);
     }
@@ -113,6 +100,7 @@ export default function App() {
     fetchOpportunities();
   }, [fetchOpportunities]);
 
+  // Sync URL search params
   useEffect(() => {
     const query = serializeStateToSearch({ filters, view, layout });
     const nextUrl = `${window.location.pathname}${query}${window.location.hash}`;
@@ -130,25 +118,39 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const showStory = view === 'board';
+  // Normalized items and stats
+  const allNormalized = useMemo(() => {
+    if (!rawDataset?.items) return [];
+    return normalizeAndDedupeItems(rawDataset.items);
+  }, [rawDataset]);
 
-  // Keep header polarity synced when switching views or under reduced motion
+  const datasetStats = useMemo(() => {
+    if (!allNormalized.length || !rawDataset) {
+      return {
+        totalCount: 0,
+        sourceCount: 0,
+        sourcesListString: '',
+        relativeUpdated: '',
+        top6: [],
+      };
+    }
+    return computeDatasetStats(allNormalized, rawDataset.generatedAt);
+  }, [allNormalized, rawDataset]);
+
+  // Header polarity over hero section
   useEffect(() => {
-    if (!showStory) {
+    if (view !== 'board') {
       setOverBlueHeader(false);
-      if (handoffPanelRef.current) {
-        handoffPanelRef.current.style.transform = '';
-      }
       return;
     }
 
     const checkPolarity = () => {
-      const storyEl = document.querySelector<HTMLElement>('[data-story-section]');
-      if (!storyEl) {
+      const heroEl = document.getElementById('hero');
+      if (!heroEl) {
         setOverBlueHeader(false);
         return;
       }
-      const rect = storyEl.getBoundingClientRect();
+      const rect = heroEl.getBoundingClientRect();
       setOverBlueHeader(rect.bottom > 56);
     };
 
@@ -159,22 +161,9 @@ export default function App() {
       window.removeEventListener('scroll', checkPolarity);
       window.removeEventListener('resize', checkPolarity);
     };
-  }, [showStory, dataset, loading, error]);
+  }, [view, allNormalized.length]);
 
-  const handleStoryProgressFrame = useCallback(
-    (storyBottomPx: number, viewportHeight: number) => {
-      const nextOverBlue = storyBottomPx > 56;
-      setOverBlueHeader((prev) => (prev === nextOverBlue ? prev : nextOverBlue));
-
-      const panel = handoffPanelRef.current;
-      if (panel) {
-        const shift = computeJaggedParallaxOffset(storyBottomPx, viewportHeight, 48);
-        panel.style.transform = shift === 0 ? '' : `translate3d(0, ${shift}px, 0)`;
-      }
-    },
-    [],
-  );
-
+  // Save/remove from shortlist
   const handleToggleShortlist = useCallback((id: string) => {
     setShortlistIds((prev) => {
       const next = new Set(prev);
@@ -188,201 +177,290 @@ export default function App() {
     });
   }, []);
 
-  const handleResetFilters = useCallback(() => {
-    setFilters(DEFAULT_FILTERS);
-  }, []);
+  // Distinct primary buyer roles and sources for filter bar
+  const availableBuyerRoles = useMemo(() => {
+    const roleCounts = new Map<string, number>();
+    for (const item of allNormalized) {
+      const r = item.primaryBuyerRole;
+      if (r && r !== 'Unknown') {
+        roleCounts.set(r, (roleCounts.get(r) || 0) + 1);
+      }
+    }
+    return Array.from(roleCounts.keys()).sort(
+      (a, b) => (roleCounts.get(b) || 0) - (roleCounts.get(a) || 0),
+    ).slice(0, 7);
+  }, [allNormalized]);
 
+  const availableSources = useMemo(() => {
+    const s = new Set<string>();
+    for (const item of allNormalized) {
+      s.add(item.sourceName);
+    }
+    return Array.from(s).sort();
+  }, [allNormalized]);
+
+  // Combined filtered items for index
+  const filteredItems = useMemo(() => {
+    return allNormalized.filter((item) => {
+      // View check
+      if (view === 'shortlist' && !shortlistIds.has(item.id)) {
+        return false;
+      }
+
+      // Search
+      if (filters.search.trim()) {
+        const q = filters.search.toLowerCase().trim();
+        const haystack = `${item.title} ${item.analysis?.problemSummary || ''} ${item.analysis?.buyerRole || ''} ${item.analysis?.topic || ''} ${item.analysis?.productIdea || ''}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      // Topic filter from drawer or URL
+      if (filters.topic !== 'all' && item.analysis?.topic !== filters.topic) {
+        return false;
+      }
+
+      // Source filter
+      if (filters.source !== 'all' && item.source !== filters.source && item.sourceName !== filters.source) {
+        return false;
+      }
+
+      // Primary buyer role
+      if (selectedBuyerRole !== 'all' && item.primaryBuyerRole !== selectedBuyerRole) {
+        return false;
+      }
+
+      // Budget filter
+      if (budgetFilter !== 'all') {
+        if (budgetFilter === 'explicit' && item.analysis?.budgetSignal !== 'explicit') return false;
+        if (budgetFilter === 'implied' && item.analysis?.budgetSignal !== 'implied') return false;
+        if (budgetFilter === 'none' && item.analysis?.budgetSignal !== 'none') return false;
+      }
+
+      // Pain filter from histogram
+      if (selectedPain !== null) {
+        const p = Math.max(1, Math.min(5, Math.round(item.analysis?.painSeverity || 3)));
+        if (p !== selectedPain) return false;
+      }
+
+      // Org size filter from drawer
+      if (filters.orgSize !== 'all' && item.analysis?.orgSizeSignal !== filters.orgSize) {
+        return false;
+      }
+
+      // Min score filter from drawer
+      if (filters.minScore > 0 && item.score < filters.minScore) {
+        return false;
+      }
+
+      // Whitespace filter from drawer
+      if (filters.whitespace !== 'all') {
+        if (filters.whitespace === 'checked' && !item.marketRealityCheck) return false;
+        if (filters.whitespace === 'whitespace' && item.marketRealityCheck?.whitespaceVerdict !== 'whitespace') return false;
+        if (filters.whitespace === 'underserved' && item.marketRealityCheck?.whitespaceVerdict !== 'underserved') return false;
+        if (filters.whitespace === 'crowded' && item.marketRealityCheck?.whitespaceVerdict !== 'crowded') return false;
+      }
+
+      return true;
+    }).sort((a, b) => {
+      if (sortBy === 'newest') {
+        return Date.parse(b.postedAt) - Date.parse(a.postedAt);
+      }
+      if (sortBy === 'pain') {
+        return (b.analysis?.painSeverity || 0) - (a.analysis?.painSeverity || 0);
+      }
+      return b.score - a.score;
+    });
+  }, [allNormalized, view, shortlistIds, filters, selectedBuyerRole, budgetFilter, selectedPain, sortBy]);
+
+  // Topic summaries
+  const topicSummaries = useMemo(() => {
+    return groupItemsByTopic(allNormalized);
+  }, [allNormalized]);
+
+  // Pain histogram data for currently filtered items
+  const histogram = useMemo(() => {
+    return computePainHistogram(allNormalized);
+  }, [allNormalized]);
+
+  // Shortlist items
+  const shortlistedItems = useMemo(() => {
+    return allNormalized.filter((item) => shortlistIds.has(item.id));
+  }, [allNormalized, shortlistIds]);
+
+  // Drilldown handler from Topic view
   const handleDrillDownTopic = useCallback((topic: string) => {
     setFilters((prev) => ({ ...prev, topic }));
     setView('board');
     window.requestAnimationFrame(() => {
-      document.getElementById('main-content')?.scrollIntoView({ behavior: 'auto' });
+      document.getElementById('index')?.scrollIntoView({ behavior: 'smooth' });
     });
   }, []);
 
-  const handleSelectItem = useCallback(
-    (item: OpportunityItem, originRect?: DOMRect | null) => {
-      setSelectedEntry({ item, originRect: originRect ?? null });
-    },
-    [],
-  );
+  const handleOpenBrief = useCallback((item: NormalizedItem) => {
+    setTriggerEl(document.activeElement as HTMLElement | null);
+    setSelectedItem(item);
+  }, []);
 
-  const topStoryItems = useMemo(
-    () => (dataset ? getTopStoryProblems(dataset.items, 6) : []),
-    [dataset],
-  );
+  const handleScrollToIndex = useCallback(() => {
+    document.getElementById('index')?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
 
-  const topics = useMemo(
-    () => (dataset ? getUniqueTopics(dataset.items) : []),
-    [dataset],
-  );
+  const handleResetFilters = useCallback(() => {
+    setFilters(DEFAULT_FILTERS);
+    setSelectedBuyerRole('all');
+    setBudgetFilter('all');
+    setSelectedPain(null);
+    setSortBy('score');
+  }, []);
 
-  const filteredItems = useMemo(() => {
-    if (!dataset) return [];
-    return filterAndSortItems(dataset.items, filters, {
-      shortlistOnlyIds: view === 'shortlist' ? shortlistIds : undefined,
-    });
-  }, [dataset, filters, view, shortlistIds]);
-
-  const topicSummaries = useMemo(
-    () => groupItemsByTopic(filteredItems),
-    [filteredItems],
-  );
+  const activeFiltersCount = useMemo(() => {
+    let count = countActiveFilters(filters);
+    if (selectedBuyerRole !== 'all') count++;
+    if (budgetFilter !== 'all') count++;
+    if (selectedPain !== null) count++;
+    if (sortBy !== 'score') count++;
+    return count;
+  }, [filters, selectedBuyerRole, budgetFilter, selectedPain, sortBy]);
 
   const freshness = useMemo(() => {
-    if (!dataset) return null;
-    return isDataStale(dataset.generatedAt);
-  }, [dataset]);
-
-  const activeFilterCount = useMemo(() => countActiveFilters(filters), [filters]);
-
-  const handleExportCsv = useCallback(() => {
-    if (filteredItems.length === 0) return;
-    const csv = exportToCsv(filteredItems);
-    const stamp = new Date().toISOString().slice(0, 10);
-    triggerDownload(csv, `bizflaw-${view}-${stamp}.csv`, 'text/csv;charset=utf-8;');
-  }, [filteredItems, view]);
-
-  const handleExportJson = useCallback(() => {
-    if (filteredItems.length === 0) return;
-    const json = exportToJson(filteredItems);
-    const stamp = new Date().toISOString().slice(0, 10);
-    triggerDownload(json, `bizflaw-${view}-${stamp}.json`, 'application/json');
-  }, [filteredItems, view]);
+    if (!rawDataset) return null;
+    return isDataStale(rawDataset.generatedAt);
+  }, [rawDataset]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000]">
+    <div className="flex min-h-screen flex-col bg-[#F5F6FA] text-[#0E1438]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-4 focus:z-50 focus:bg-[#000000] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#FFFFFF]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-4 focus:z-50 focus:bg-[#0E1438] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
-      <CustomCursor />
-
+      {/* Header */}
       <Header
         activeView={view}
         onSelectView={setView}
         shortlistCount={shortlistIds.size}
-        activeFilterCount={activeFilterCount}
+        activeFilterCount={activeFiltersCount}
         filtersOpen={filtersOpen}
         onOpenFilters={() => setFiltersOpen(true)}
         overBlue={overBlueHeader}
+        isSampleData={isSampleData}
       />
 
-      {showStory && (
-        <PinnedStory
-          items={topStoryItems}
-          generatedAt={dataset?.generatedAt}
-          onSelectItem={handleSelectItem}
-          onProgressFrame={handleStoryProgressFrame}
-        />
+      {/* Hero Section & Crack Divider (Only on 'board' view) */}
+      {view === 'board' && allNormalized.length > 0 && (
+        <div id="hero" className="w-full">
+          <Hero
+            stats={datasetStats}
+            allItems={allNormalized}
+            onOpenBrief={handleOpenBrief}
+            onScrollToIndex={handleScrollToIndex}
+          />
+          <CrackDivider />
+        </div>
       )}
 
-      <div
-        ref={handoffPanelRef}
-        className={
-          showStory
-            ? 'jagged-handoff-panel relative z-10 -mt-10 flex flex-1 flex-col bg-[#FFFFFF] pt-14'
-            : 'flex flex-1 flex-col bg-[#FFFFFF] pt-16'
-        }
-      >
-        {freshness?.stale && dataset && (
-          <StaleBanner generatedAt={dataset.generatedAt} ageDays={freshness.ageDays} />
+      {/* Main Content Area */}
+      <main id="main-content" className="flex-1 w-full pt-4">
+        {freshness?.stale && rawDataset && (
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 mb-4">
+            <StaleBanner generatedAt={rawDataset.generatedAt} ageDays={freshness.ageDays} />
+          </div>
         )}
 
-        <main
-          id="main-content"
-          className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-10 sm:px-10 lg:px-14"
-        >
-          {loading ? (
+        {loading ? (
+          <div className="py-24">
             <LoadingState />
-          ) : error ? (
+          </div>
+        ) : error && !allNormalized.length ? (
+          <div className="py-24 max-w-xl mx-auto px-4">
             <ErrorState message={error} onRetry={fetchOpportunities} />
-          ) : dataset ? (
-            view === 'topics' ? (
-              filteredItems.length === 0 ? (
-                <EmptyState
-                  title="No topics match the active filters"
-                  description="Adjust or clear your filters to inspect recurring problem clusters across all discussions."
-                  actionLabel="Reset filters"
-                  onAction={handleResetFilters}
+          </div>
+        ) : (
+          <>
+            {/* Board View */}
+            {view === 'board' && (
+              <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-16">
+                {/* Sticky Glass Filter Bar */}
+                <FilterBar
+                  buyerRoles={availableBuyerRoles}
+                  selectedBuyerRole={selectedBuyerRole}
+                  onSelectBuyerRole={setSelectedBuyerRole}
+                  budgetFilter={budgetFilter}
+                  onSelectBudgetFilter={setBudgetFilter}
+                  selectedSource={filters.source}
+                  availableSources={availableSources}
+                  onSelectSource={(src) => setFilters((prev) => ({ ...prev, source: src as any }))}
+                  sortBy={sortBy}
+                  onSelectSortBy={setSortBy}
+                  searchQuery={filters.search}
+                  onSearchChange={(q) => setFilters((prev) => ({ ...prev, search: q }))}
+                  onOpenFilters={() => setFiltersOpen(true)}
+                  activeFilterCount={activeFiltersCount}
                 />
-              ) : (
-                <TopicView
-                  topics={topicSummaries}
-                  onDrillDownTopic={handleDrillDownTopic}
+
+                {/* Clickable Pain Histogram Strip */}
+                <div className="mt-4 mb-4">
+                  <PainHistogram
+                    histogram={histogram}
+                    selectedPain={selectedPain}
+                    onSelectPain={setSelectedPain}
+                  />
+                </div>
+
+                {/* Dense Ledger Index Table */}
+                <IndexTable
+                  items={filteredItems}
+                  shortlistIds={shortlistIds}
+                  onToggleShortlist={handleToggleShortlist}
+                  onOpenBrief={handleOpenBrief}
+                  onResetFilters={handleResetFilters}
                 />
-              )
-            ) : view === 'shortlist' && shortlistIds.size === 0 ? (
-              <EmptyState
-                title="Your shortlist is empty"
-                description="Save high-potential problems on the Index or in the detail panel to store them locally in this browser."
-                actionLabel="Browse Problems"
-                onAction={() => setView('board')}
-              />
-            ) : filteredItems.length === 0 ? (
-              <EmptyState
-                title="No problems match these filters"
-                description={
-                  hasActiveFilters(filters)
-                    ? 'Try lowering the minimum score, clearing your search query, or switching back to all sources.'
-                    : 'No problems are currently available in this dataset.'
-                }
-                actionLabel={
-                  hasActiveFilters(filters) ? 'Reset filters' : undefined
-                }
-                onAction={
-                  hasActiveFilters(filters) ? handleResetFilters : undefined
-                }
-              />
-            ) : (
-              <OpportunityBoard
-                items={filteredItems}
-                totalCount={
-                  view === 'shortlist' ? shortlistIds.size : dataset.items.length
-                }
-                layout={layout}
-                onChangeLayout={setLayout}
-                shortlistIds={shortlistIds}
-                onToggleShortlist={handleToggleShortlist}
-                onSelectItem={handleSelectItem}
-                onExportCsv={handleExportCsv}
-                onExportJson={handleExportJson}
-                headingLabel={
-                  view === 'shortlist'
-                    ? 'Shortlisted problems'
-                    : 'Problem index'
-                }
-              />
-            )
-          ) : null}
-        </main>
+              </div>
+            )}
 
-        <Footer
-          generatedAt={dataset?.generatedAt}
-          sourcesNote={dataset?.sourcesNote}
-        />
-      </div>
+            {/* Topics View */}
+            {view === 'topics' && (
+              <TopicView topics={topicSummaries} onDrillDownTopic={handleDrillDownTopic} />
+            )}
 
+            {/* Shortlist View */}
+            {view === 'shortlist' && (
+              <ShortlistView
+                items={shortlistedItems}
+                onRemoveFromShortlist={handleToggleShortlist}
+                onOpenBrief={handleOpenBrief}
+                onReturnToBoard={() => setView('board')}
+              />
+            )}
+          </>
+        )}
+      </main>
+
+      {/* Footer */}
+      <Footer
+        generatedAt={rawDataset?.generatedAt}
+        sourcesNote={rawDataset?.sourcesNote}
+      />
+
+      {/* Extended Filters Drawer */}
       <FilterDrawer
         open={filtersOpen}
         filters={filters}
-        topics={topics}
+        topics={availableSources}
         onChange={setFilters}
         onReset={handleResetFilters}
         onClose={() => setFiltersOpen(false)}
       />
 
+      {/* 2-Column Brief Detail Sheet */}
       <DetailDrawer
-        item={selectedEntry?.item ?? null}
-        originRect={selectedEntry?.originRect ?? null}
-        isStarred={
-          selectedEntry ? shortlistIds.has(selectedEntry.item.id) : false
-        }
+        item={selectedItem}
+        isStarred={selectedItem ? shortlistIds.has(selectedItem.id) : false}
         onToggleShortlist={handleToggleShortlist}
-        onClose={() => setSelectedEntry(null)}
+        onClose={() => setSelectedItem(null)}
+        triggerElement={triggerEl}
       />
     </div>
   );

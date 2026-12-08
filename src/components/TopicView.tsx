@@ -1,17 +1,13 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import type { TopicSummary } from '../types/opportunity';
+import { formatSentenceCaseWithAcronyms } from '../lib/normalize';
 
 interface TopicViewProps {
   topics: TopicSummary[];
   onDrillDownTopic: (topic: string) => void;
 }
 
-function capitalizeFirst(str: string): string {
-  if (!str) return '';
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-export function TopicView({ topics, onDrillDownTopic }: TopicViewProps) {
+export const TopicView: React.FC<TopicViewProps> = ({ topics, onDrillDownTopic }) => {
   const [sortBy, setSortBy] = useState<'avgScore' | 'itemCount'>('avgScore');
 
   const sorted = [...topics].sort((a, b) =>
@@ -21,30 +17,29 @@ export function TopicView({ topics, onDrillDownTopic }: TopicViewProps) {
   );
 
   return (
-    <section aria-label="Recurring problem topics" className="w-full">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4 pb-3">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 className="text-lg font-semibold tracking-[-0.015em] text-[#000000]">
-            Topics
+    <section aria-label="Recurring problem topics" className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 border-b border-[#0E1438]/10 pb-4">
+        <div>
+          <h2
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0E1438]"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Problem Topics
           </h2>
-          <p className="text-xs text-[#6B6B6B] tabular-nums">
-            {topics.length} recurring problem clusters
+          <p className="text-xs text-[#0E1438]/60 mt-1 tabular-nums">
+            {topics.length} recurring problem clusters identified from organizational discussions
           </p>
         </div>
 
-        <div
-          role="group"
-          aria-label="Sort topics by"
-          className="flex items-center gap-4 text-xs"
-        >
+        <div role="group" aria-label="Sort topics by" className="flex items-center gap-4 text-xs">
           <button
             type="button"
             onClick={() => setSortBy('avgScore')}
             aria-pressed={sortBy === 'avgScore'}
-            className={`py-1 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F3BFF] ${
+            className={`py-1 transition-colors cursor-pointer ${
               sortBy === 'avgScore'
-                ? 'font-semibold text-[#000000] underline decoration-[#1F3BFF] decoration-2 underline-offset-4'
-                : 'text-[#6B6B6B] hover:text-[#000000]'
+                ? 'font-bold text-[#1F3BFF] underline decoration-[#1F3BFF] underline-offset-4'
+                : 'text-[#0E1438]/60 hover:text-[#0E1438]'
             }`}
           >
             Average score
@@ -53,55 +48,67 @@ export function TopicView({ topics, onDrillDownTopic }: TopicViewProps) {
             type="button"
             onClick={() => setSortBy('itemCount')}
             aria-pressed={sortBy === 'itemCount'}
-            className={`py-1 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F3BFF] ${
+            className={`py-1 transition-colors cursor-pointer ${
               sortBy === 'itemCount'
-                ? 'font-semibold text-[#000000] underline decoration-[#1F3BFF] decoration-2 underline-offset-4'
-                : 'text-[#6B6B6B] hover:text-[#000000]'
+                ? 'font-bold text-[#1F3BFF] underline decoration-[#1F3BFF] underline-offset-4'
+                : 'text-[#0E1438]/60 hover:text-[#0E1438]'
             }`}
           >
-            Volume
+            Problem volume
           </button>
         </div>
       </div>
 
-      <ul className="index-list border-t border-b border-[#E4E4E4] divide-y divide-[#E4E4E4]">
+      <div className="divide-y divide-[#0E1438]/10 bg-white border border-[#0E1438]/10">
         {sorted.map((group) => {
-          const isHighAvg = group.avgScore >= 85;
           return (
-            <li
+            <div
               key={group.topic}
-              className="index-row grid grid-cols-12 items-baseline gap-x-3 gap-y-2 py-6 sm:gap-x-6 sm:py-8"
+              onClick={() => onDrillDownTopic(group.topic)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onDrillDownTopic(group.topic)}
+              }}
+              className="group p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-[#ECEEF6] transition-colors focus:outline-none"
             >
-              <div className="col-span-12 min-w-0 lg:col-span-8">
-                <button
-                  type="button"
-                  onClick={() => onDrillDownTopic(group.topic)}
-                  className="max-w-full break-words text-left text-[clamp(1.65rem,3.3vw,3.1rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[#000000] transition-colors duration-150 hover:text-[#1F3BFF] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F3BFF]"
-                >
-                  {capitalizeFirst(group.topic)}
-                </button>
-              </div>
-
-              <div className="col-span-6 text-sm tabular-nums text-[#000000] lg:col-span-2">
-                {group.itemCount} {group.itemCount === 1 ? 'problem' : 'problems'}
-              </div>
-
-              <div className="col-span-6 text-right text-sm tabular-nums lg:col-span-2">
-                <span
-                  className={`font-semibold ${
-                    isHighAvg ? 'text-[#1F3BFF]' : 'text-[#000000]'
-                  }`}
-                >
-                  Avg {group.avgScore.toFixed(1)}
+              <div className="flex-1 min-w-0">
+                <span className="text-lg sm:text-2xl font-bold tracking-tight text-[#0E1438] group-hover:text-[#1F3BFF] transition-colors block">
+                  {formatSentenceCaseWithAcronyms(group.topic)}
                 </span>
-                <span className="ml-3 text-xs text-[#6B6B6B]">
-                  Peak {group.maxScore}
+                <span className="text-xs text-[#0E1438]/60 mt-1 block">
+                  Filter index by this topic
                 </span>
               </div>
-            </li>
+
+              <div className="flex items-center gap-6 sm:gap-10 shrink-0 text-sm">
+                <div className="text-right">
+                  <span className="text-xs text-[#0E1438]/50 block">Volume</span>
+                  <span className="font-bold tabular-nums text-[#0E1438]">
+                    {group.itemCount} {group.itemCount === 1 ? 'problem' : 'problems'}
+                  </span>
+                </div>
+
+                <div className="text-right">
+                  <span className="text-xs text-[#0E1438]/50 block">Avg Score</span>
+                  <span className="font-extrabold tabular-nums text-[#1F3BFF]">
+                    {group.avgScore.toFixed(1)}
+                  </span>
+                </div>
+
+                <div className="text-right">
+                  <span className="text-xs text-[#0E1438]/50 block">Peak</span>
+                  <span className="font-extrabold tabular-nums text-[#0E1438]">
+                    {group.maxScore}
+                  </span>
+                </div>
+              </div>
+            </div>
           );
         })}
-      </ul>
+      </div>
     </section>
   );
-}
+};

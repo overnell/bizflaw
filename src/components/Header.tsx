@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import type { ViewTab } from '../types/opportunity';
 import { JaggedMark } from './JaggedMark';
 
@@ -10,9 +10,10 @@ interface HeaderProps {
   filtersOpen: boolean;
   onOpenFilters: () => void;
   overBlue: boolean;
+  isSampleData?: boolean;
 }
 
-export function Header({
+export const Header: React.FC<HeaderProps> = ({
   activeView,
   onSelectView,
   shortlistCount,
@@ -20,39 +21,8 @@ export function Header({
   filtersOpen,
   onOpenFilters,
   overBlue,
-}: HeaderProps) {
-  const [hidden, setHidden] = useState(false);
-  const lastYRef = useRef(0);
-
-  useEffect(() => {
-    lastYRef.current = window.scrollY;
-    let rafId = 0;
-
-    const handleScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        const y = window.scrollY;
-        const delta = y - lastYRef.current;
-
-        if (y < 48) {
-          setHidden(false);
-        } else if (delta > 6 && y > 88) {
-          setHidden(true);
-        } else if (delta < -6) {
-          setHidden(false);
-        }
-        lastYRef.current = y;
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
+  isSampleData = false,
+}) => {
   const navItems: { id: ViewTab; label: string }[] = [
     { id: 'board', label: 'Problems' },
     { id: 'topics', label: 'Topics' },
@@ -60,54 +30,66 @@ export function Header({
   ];
 
   const surfaceClass = overBlue
-    ? 'border-b border-[#FFFFFF]/20 bg-[#1F3BFF] text-[#FFFFFF]'
-    : 'border-b border-[#E4E4E4] bg-[#FFFFFF] text-[#000000]';
+    ? 'border-b border-white/20 bg-[#1F3BFF] text-white'
+    : 'border-b border-[#0E1438]/10 bg-[#F5F6FA]/90 backdrop-blur-md text-[#0E1438]';
 
   const focusClass = overBlue
-    ? 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF]'
-    : 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F3BFF]';
+    ? 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+    : 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF]';
 
   return (
     <header
-      onFocus={() => setHidden(false)}
-      data-surface={overBlue ? 'blue' : 'white'}
-      className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-200 ease-out ${surfaceClass} ${
-        hidden ? '-translate-y-full' : 'translate-y-0'
-      }`}
+      data-surface={overBlue ? 'blue' : 'paper'}
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${surfaceClass}`}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-2.5 sm:gap-6 sm:px-10 sm:py-3 lg:px-14">
-        <a
-          href="?"
-          data-cursor="Home"
-          onClick={(e) => {
-            e.preventDefault();
-            onSelectView('board');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-base font-bold tracking-[-0.02em] sm:text-lg ${focusClass}`}
-        >
-          <JaggedMark className={overBlue ? 'text-[#FFFFFF]' : 'text-[#1F3BFF]'} />
-          <span>Bizflaw</span>
-        </a>
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-3.5 lg:px-12">
+        {/* Brand Zone */}
+        <div className="flex items-center gap-3">
+          <a
+            href="?"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectView('board');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-lg sm:text-xl font-extrabold tracking-tight ${focusClass}`}
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            <JaggedMark className={overBlue ? 'text-white' : 'text-[#1F3BFF]'} />
+            <span>Bizflaw</span>
+          </a>
 
+          {isSampleData && (
+            <span
+              className={`text-[11px] font-mono tracking-tight px-1.5 py-0.5 border ${
+                overBlue
+                  ? 'border-white/30 text-[#CBD3FF] bg-white/10'
+                  : 'border-[#0E1438]/20 text-[#0E1438]/70 bg-white'
+              }`}
+            >
+              Sample data
+            </span>
+          )}
+        </div>
+
+        {/* Navigation Zone */}
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-2.5 sm:gap-8"
+          className="flex items-center gap-3 sm:gap-7"
         >
           {navItems.map((item) => {
             const isActive = activeView === item.id;
             const activeClass = overBlue
-              ? 'font-semibold text-[#FFFFFF] underline decoration-[#FFFFFF] decoration-2 underline-offset-6'
-              : 'font-semibold text-[#000000] underline decoration-[#1F3BFF] decoration-2 underline-offset-6';
+              ? 'font-bold text-white underline decoration-white decoration-2 underline-offset-8'
+              : 'font-bold text-[#0E1438] underline decoration-[#1F3BFF] decoration-2 underline-offset-8';
             const idleClass = overBlue
-              ? 'font-normal text-[#E6EAFF] hover:text-[#FFFFFF]'
-              : 'font-normal text-[#6B6B6B] hover:text-[#000000]';
+              ? 'font-medium text-[#CBD3FF] hover:text-white'
+              : 'font-medium text-[#0E1438]/70 hover:text-[#0E1438]';
 
             return (
               <button
                 key={item.id}
                 type="button"
-                data-cursor="View"
                 onClick={() => {
                   onSelectView(item.id);
                   if (item.id !== 'board') {
@@ -115,7 +97,7 @@ export function Header({
                   }
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`shrink-0 whitespace-nowrap py-1 text-[13px] transition-colors duration-150 cursor-pointer sm:text-sm ${focusClass} ${
+                className={`shrink-0 whitespace-nowrap py-1 text-xs sm:text-sm transition-colors cursor-pointer ${focusClass} ${
                   isActive ? activeClass : idleClass
                 }`}
               >
@@ -126,17 +108,16 @@ export function Header({
 
           <button
             type="button"
-            data-cursor="Filter"
             onClick={onOpenFilters}
             aria-expanded={filtersOpen}
-            className={`shrink-0 whitespace-nowrap py-1 text-[13px] transition-colors duration-150 cursor-pointer sm:text-sm ${focusClass} ${
+            className={`shrink-0 whitespace-nowrap py-1 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${focusClass} ${
               filtersOpen || activeFilterCount > 0
                 ? overBlue
-                  ? 'font-semibold text-[#FFFFFF]'
-                  : 'font-semibold text-[#000000]'
+                  ? 'font-bold text-white'
+                  : 'font-bold text-[#1F3BFF]'
                 : overBlue
-                  ? 'font-normal text-[#E6EAFF] hover:text-[#FFFFFF]'
-                  : 'font-normal text-[#6B6B6B] hover:text-[#000000]'
+                  ? 'text-[#CBD3FF] hover:text-white'
+                  : 'text-[#0E1438]/70 hover:text-[#0E1438]'
             }`}
           >
             <span className="tabular-nums">
@@ -147,4 +128,4 @@ export function Header({
       </div>
     </header>
   );
-}
+};

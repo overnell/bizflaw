@@ -1,357 +1,384 @@
-import { useEffect, useRef, useState } from 'react';
-import type { OpportunityItem } from '../types/opportunity';
-import {
-  buildBriefSeed,
-  formatSourceLabel,
-  formatWhitespaceLabel,
-} from '../utils/radarLogic';
+import React, { useEffect, useRef, useState } from 'react';
+import type { NormalizedItem } from '../lib/normalize';
+import { buildBriefClipboardText } from '../lib/normalize';
 
 interface DetailDrawerProps {
-  item: OpportunityItem | null;
-  originRect: DOMRect | null;
+  item: NormalizedItem | null;
   isStarred: boolean;
   onToggleShortlist: (id: string) => void;
   onClose: () => void;
+  triggerElement?: HTMLElement | null;
 }
 
-function formatIsoDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-}
-
-function capitalizeWord(str: string): string {
-  if (!str) return '';
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-export function DetailDrawer({
+export const DetailDrawer: React.FC<DetailDrawerProps> = ({
   item,
-  originRect,
   isStarred,
   onToggleShortlist,
   onClose,
-}: DetailDrawerProps) {
-  const panelRef = useRef<HTMLDivElement | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  triggerElement,
+}) => {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setCopied(false);
     if (!item) return;
 
+    // Focus initial element
     closeBtnRef.current?.focus();
 
-    const panel = panelRef.current;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (panel && !reducedMotion && typeof panel.animate === 'function') {
-      const panelRect = panel.getBoundingClientRect();
-      let startClip = 'inset(0px 0px 0px 100%)';
-      if (originRect) {
-        const top = Math.max(0, Math.round(originRect.top - panelRect.top));
-        const bottom = Math.max(0, Math.round(panelRect.bottom - originRect.bottom));
-        const left = Math.max(0, Math.round(originRect.left - panelRect.left));
-        startClip = `inset(${top}px 0px ${bottom}px ${left}px)`;
-      }
-      panel.animate(
-        [
-          { clipPath: startClip },
-          { clipPath: 'inset(0px 0px 0px 0px)' },
-        ],
-        {
-          duration: 220,
-          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        },
-      );
-    }
-
-    function handleKeyDown(e: KeyboardEvent) {
+    // Trap focus and handle Escape
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         onClose();
+        return;
       }
-    }
+
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [item, originRect, onClose]);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      // Restore focus to triggering row
+      if (triggerElement) {
+        triggerElement.focus();
+      }
+    };
+  }, [item, onClose, triggerElement]);
 
   if (!item) return null;
 
-  const sourceLabel = formatSourceLabel(item.source);
-  const isHighScore = item.status === 'scored' && item.score >= 85;
-
-  async function handleCopy() {
-    if (!item) return;
+  const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(buildBriefSeed(item));
+      await navigator.clipboard.writeText(buildBriefClipboardText(item));
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // ignore
+      // Fallback
     }
-  }
+  };
+
+  const pain = Math.max(1, Math.min(5, Math.round(item.analysis?.painSeverity || 3)));
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
+      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#000000]/25"
+        className="fixed inset-0 bg-[#0E1438]/40 backdrop-blur-xs transition-opacity"
         aria-hidden="true"
         onClick={onClose}
       />
 
+      {/* Drawer Panel */}
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="drawer-title"
-        className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[#E4E4E4] bg-[#FFFFFF]"
+        aria-labelledby="brief-title"
+        className="drawer-enter relative z-10 flex h-full w-full max-w-4xl flex-col bg-white text-[#0E1438] border-l border-[#0E1438]/15 shadow-2xl overflow-hidden"
       >
-        <div className="flex items-start justify-between gap-6 border-b border-[#E4E4E4] px-6 py-6 sm:px-8">
+        {/* Top Bar Header */}
+        <div className="flex items-start justify-between gap-4 border-b border-[#0E1438]/10 bg-[#F5F6FA] p-5 sm:p-6">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-[#6B6B6B]">
-              <span className="font-medium text-[#000000]">
-                {capitalizeWord(item.analysis.topic)}
-              </span>
-              <span>{item.sourceDetail.replace(/\s*·\s*/g, ' / ')}</span>
-              <span>{formatIsoDate(item.postedAt)}</span>
+            <div className="flex items-center flex-wrap gap-2 text-xs text-[#0E1438]/60 mb-1.5 font-medium">
+              <span className="font-bold text-[#1F3BFF]">{item.formattedTopic}</span>
+              <span>·</span>
+              <span>{item.sourceName}</span>
+              <span>·</span>
+              <span className="font-mono">{item.ageShort} ago</span>
+              {item.duplicateCount > 1 && (
+                <span className="text-[11px] font-semibold text-[#1F3BFF] bg-[#1F3BFF]/10 px-1.5 py-0.2">
+                  Seen {item.duplicateCount} times
+                </span>
+              )}
             </div>
             <h2
-              id="drawer-title"
-              className="mt-2 max-w-[60ch] text-xl font-semibold leading-snug tracking-[-0.02em] text-[#000000] sm:text-2xl"
+              id="brief-title"
+              className="text-lg sm:text-2xl font-bold tracking-tight text-[#0E1438] leading-snug"
+              style={{ fontFamily: 'var(--font-display)' }}
             >
               {item.title}
             </h2>
           </div>
 
-          <div className="flex shrink-0 items-start gap-5">
-            <span
-              className={`text-4xl font-bold leading-none tracking-[-0.03em] tabular-nums sm:text-5xl ${
-                isHighScore ? 'text-[#1F3BFF]' : 'text-[#000000]'
-              }`}
-            >
-              {item.score}
-            </span>
+          <div className="flex items-center gap-4 shrink-0">
+            {/* Score */}
+            <div className="flex flex-col items-end">
+              <span
+                className="text-3xl sm:text-4xl font-black tabular-nums text-[#0E1438] leading-none"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                {item.score}
+              </span>
+              <span className="text-[10px] uppercase font-semibold text-[#0E1438]/50 mt-1">
+                Score
+              </span>
+            </div>
 
+            {/* Close button */}
             <button
               ref={closeBtnRef}
               type="button"
               onClick={onClose}
-              aria-label="Close detail panel"
-              className="h-9 border border-[#E4E4E4] bg-[#FFFFFF] px-3 text-xs font-medium text-[#000000] transition-colors duration-150 hover:border-[#000000] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF]"
+              aria-label="Close brief"
+              className="w-9 h-9 border border-[#0E1438]/20 hover:border-[#0E1438] flex items-center justify-center text-sm font-semibold text-[#0E1438] hover:bg-white transition-colors cursor-pointer"
             >
-              Close
+              ✕
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 border-b border-[#E4E4E4] px-6 py-3.5 sm:px-8">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="h-9 bg-[#000000] px-4 text-xs font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#1F3BFF] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF]"
-          >
-            {copied ? 'Copied brief seed' : 'Copy brief seed'}
-          </button>
+        {/* Action Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0E1438]/10 bg-white px-5 py-3 sm:px-6">
+          <div className="flex items-center gap-2">
+            {/* Copy brief */}
+            <button
+              type="button"
+              onClick={handleCopy}
+              className={`h-9 px-4 text-xs font-semibold cursor-pointer transition-colors ${
+                copied
+                  ? 'bg-[#1F3BFF] text-white'
+                  : 'bg-[#0E1438] text-white hover:bg-[#1F3BFF]'
+              }`}
+            >
+              {copied ? 'Brief copied' : 'Copy brief'}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => onToggleShortlist(item.id)}
-            aria-pressed={isStarred}
-            className={`h-9 border px-4 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF] ${
-              isStarred
-                ? 'border-[#1F3BFF] text-[#1F3BFF]'
-                : 'border-[#E4E4E4] text-[#000000] hover:border-[#000000]'
-            }`}
-          >
-            {isStarred ? 'Shortlisted' : 'Add to Shortlist'}
-          </button>
+            {/* Save to shortlist */}
+            <button
+              type="button"
+              onClick={() => onToggleShortlist(item.id)}
+              aria-pressed={isStarred}
+              className={`h-9 px-4 text-xs font-semibold border cursor-pointer transition-colors ${
+                isStarred
+                  ? 'bg-[#FF3D2E] border-[#FF3D2E] text-white'
+                  : 'border-[#0E1438]/20 bg-white text-[#0E1438] hover:border-[#0E1438]'
+              }`}
+            >
+              {isStarred ? 'Saved in shortlist' : 'Save to shortlist'}
+            </button>
+          </div>
 
+          {/* Read original outbound link */}
           <a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center border border-[#E4E4E4] px-4 text-xs font-medium text-[#000000] transition-colors duration-150 hover:border-[#000000] whitespace-nowrap shrink-0 sm:ml-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3BFF]"
+            className="h-9 px-3.5 border border-[#0E1438]/20 hover:border-[#0E1438] bg-white text-xs font-semibold text-[#0E1438] flex items-center gap-1.5 transition-colors"
           >
-            Open on {sourceLabel}
+            <span>Read original on {item.sourceName}</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <div className="flex-1 space-y-7 overflow-y-auto px-6 py-7 sm:px-8">
-          <section>
-            <h3 className="text-xs font-medium text-[#6B6B6B]">
-              Problem summary
-            </h3>
-            <p className="mt-2 max-w-[65ch] text-[15px] leading-relaxed text-[#000000]">
-              {item.analysis.problemSummary}
-            </p>
-          </section>
-
-          {item.marketRealityCheck && (
-            <section className="border-t border-[#E4E4E4] pt-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-xs font-medium text-[#6B6B6B]">
-                  Market reality check
+        {/* 2-Column Content Area */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 lg:p-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+            {/* Left Column: What people said */}
+            <div className="md:col-span-5 space-y-6 md:border-r md:border-[#0E1438]/10 md:pr-6">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0E1438]/50 mb-3">
+                  What people said
                 </h3>
-                <span className="text-sm font-semibold text-[#1F3BFF]">
-                  {formatWhitespaceLabel(
-                    item.marketRealityCheck.whitespaceVerdict,
-                  )}
-                </span>
+                <blockquote className="font-newsreader text-base sm:text-lg text-[#0E1438] leading-relaxed bg-[#F5F6FA] p-4 border-l-2 border-[#1F3BFF] italic">
+                  "{item.excerpt}"
+                </blockquote>
               </div>
-              <dl className="mt-4 space-y-4 text-sm">
+
+              <div className="text-xs space-y-1.5 text-[#0E1438]/70">
+                <p>
+                  <strong className="text-[#0E1438]">Source:</strong> {item.sourceDetail}
+                </p>
+                <p>
+                  <strong className="text-[#0E1438]">Posted:</strong> {item.postedAt}
+                </p>
+                <p>
+                  <strong className="text-[#0E1438]">Collected:</strong> {item.collectedAt}
+                </p>
+              </div>
+
+              {/* Workaround */}
+              {item.analysis?.existingWorkaround && (
+                <div className="pt-4 border-t border-[#0E1438]/10">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E1438]/50 mb-2">
+                    Current Workaround
+                  </h4>
+                  <p className="text-sm text-[#0E1438] leading-relaxed">
+                    {item.analysis.existingWorkaround}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Right Column: Commercial Analysis & Market Reality Check */}
+            <div className="md:col-span-7 space-y-6">
+              {/* Problem Summary */}
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0E1438]/50 mb-2">
+                  Problem Analysis
+                </h3>
+                <p className="font-newsreader text-lg sm:text-xl text-[#0E1438] leading-snug">
+                  {item.analysis?.problemSummary || item.title}
+                </p>
+              </div>
+
+              {/* Commercial Signals Grid */}
+              <div className="grid grid-cols-2 gap-3 p-4 bg-[#F5F6FA] text-xs">
                 <div>
-                  <dt className="text-xs text-[#6B6B6B]">
-                    Existing competitors & pricing
-                  </dt>
-                  <dd className="mt-1 max-w-[65ch] leading-relaxed text-[#000000]">
-                    {item.marketRealityCheck.existingCompetitors}
-                  </dd>
+                  <span className="text-[#0E1438]/60 block">Primary Buyer</span>
+                  <strong className="text-sm text-[#0E1438]">{item.primaryBuyerRole}</strong>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#6B6B6B]">
-                    Pricing cliff or feature gap
-                  </dt>
-                  <dd className="mt-1 max-w-[65ch] leading-relaxed text-[#000000]">
-                    {item.marketRealityCheck.pricingCliffGap}
-                  </dd>
+                  <span className="text-[#0E1438]/60 block">Full Buyer Role</span>
+                  <span className="text-xs font-medium text-[#0E1438]">{item.formattedBuyerRole}</span>
                 </div>
-              </dl>
-              {item.marketRealityCheck.sourceUrls &&
-                item.marketRealityCheck.sourceUrls.length > 0 && (
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6B6B6B]">
-                    <span>Sources:</span>
-                    {item.marketRealityCheck.sourceUrls.map((sourceUrl, idx) => (
-                      <a
-                        key={sourceUrl}
-                        href={sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#000000] underline decoration-[#E4E4E4] underline-offset-4 hover:decoration-[#000000]"
-                      >
-                        Source {idx + 1}
-                      </a>
-                    ))}
-                    <span className="tabular-nums">
-                      checked {formatIsoDate(item.marketRealityCheck.checkedAt)}
+                <div>
+                  <span className="text-[#0E1438]/60 block">Affected Operator</span>
+                  <span className="text-xs font-medium text-[#0E1438]">{item.analysis?.affectedRole || 'Operator'}</span>
+                </div>
+                <div>
+                  <span className="text-[#0E1438]/60 block">Target Organization</span>
+                  <span className="text-xs font-medium text-[#0E1438] capitalize">{item.analysis?.orgSizeSignal || 'All sizes'}</span>
+                </div>
+                <div>
+                  <span className="text-[#0E1438]/60 block">Budget Signal</span>
+                  <span className="text-xs font-semibold text-[#0E1438]">{item.budgetLabel}</span>
+                </div>
+                <div>
+                  <span className="text-[#0E1438]/60 block">Pain Severity</span>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <span className="text-sm font-bold text-[#FF3D2E]">{pain}/5</span>
+                    <div className="flex gap-0.5">
+                      {[1, 2, 3, 4, 5].map((lvl) => (
+                        <span
+                          key={lvl}
+                          className={`w-1 h-2.5 ${lvl <= pain ? 'bg-[#FF3D2E]' : 'bg-[#0E1438]/15'}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="col-span-2 pt-2 border-t border-[#0E1438]/10 flex items-center justify-between text-[11px] text-[#0E1438]/60">
+                  <span>Confidence: {Math.round((item.analysis?.confidence || 0) * 100)}%</span>
+                  {item.duplicateCount > 1 && (
+                    <span className="font-semibold text-[#1F3BFF]">
+                      Seen {item.duplicateCount} times across discussions
                     </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Product Spec & Idea */}
+              {item.analysis?.productIdea && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E1438]/50 mb-1.5">
+                    Product Specification
+                  </h4>
+                  <p className="text-sm text-[#0E1438] leading-relaxed">
+                    {item.analysis.productIdea}
+                  </p>
+                  {item.analysis.targetPrice && (
+                    <p className="text-xs font-semibold text-[#1F3BFF] mt-1">
+                      Target pricing: {item.analysis.targetPrice}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Consulting Angle */}
+              {item.analysis?.consultingAngle && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E1438]/50 mb-1.5">
+                    Consulting Angle
+                  </h4>
+                  <p className="text-sm text-[#0E1438] leading-relaxed">
+                    {item.analysis.consultingAngle}
+                  </p>
+                </div>
+              )}
+
+              {/* Market Reality Check */}
+              <div className="pt-4 border-t border-[#0E1438]/10">
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E1438]/50">
+                    Market Reality Check
+                  </h4>
+                  {item.marketRealityCheck && (
+                    <span
+                      className={`text-xs font-bold px-2 py-0.5 ${
+                        item.marketRealityCheck.whitespaceVerdict === 'underserved'
+                          ? 'bg-[#FF3D2E]/10 text-[#FF3D2E]'
+                          : 'bg-[#1F3BFF]/10 text-[#1F3BFF]'
+                      }`}
+                    >
+                      {item.marketRealityCheck.whitespaceVerdict === 'underserved'
+                        ? 'Underserved gap'
+                        : item.marketRealityCheck.whitespaceVerdict}
+                    </span>
+                  )}
+                </div>
+
+                {item.marketRealityCheck ? (
+                  <div className="space-y-3 bg-[#F5F6FA] p-4 text-xs">
+                    <div>
+                      <strong className="text-[#0E1438] block mb-0.5">Existing Competitors</strong>
+                      <p className="text-[#0E1438]/80 leading-relaxed">
+                        {item.marketRealityCheck.existingCompetitors}
+                      </p>
+                    </div>
+                    <div>
+                      <strong className="text-[#0E1438] block mb-0.5">Pricing & Feature Cliff</strong>
+                      <p className="text-[#0E1438]/80 leading-relaxed">
+                        {item.marketRealityCheck.pricingCliffGap}
+                      </p>
+                    </div>
+                    {item.marketRealityCheck.sourceUrls && item.marketRealityCheck.sourceUrls.length > 0 && (
+                      <div className="pt-2 border-t border-[#0E1438]/10 text-[11px] text-[#0E1438]/60 flex flex-wrap gap-2">
+                        <span>Verified sources:</span>
+                        {item.marketRealityCheck.sourceUrls.map((u, i) => (
+                          <a
+                            key={u}
+                            href={u}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#1F3BFF] underline"
+                          >
+                            [{i + 1}]
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
+                ) : (
+                  <p className="text-xs text-[#0E1438]/50 italic">
+                    Market not checked yet.
+                  </p>
                 )}
-            </section>
-          )}
-
-          <section className="border-t border-[#E4E4E4] pt-6">
-            <h3 className="text-xs font-medium text-[#6B6B6B]">
-              Buyer & commercial signals
-            </h3>
-            <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-              <div className="border-b border-[#E4E4E4] pb-2.5">
-                <dt className="text-xs text-[#6B6B6B]">Economic buyer role</dt>
-                <dd className="mt-0.5 font-medium text-[#000000]">
-                  {item.analysis.buyerRole}
-                </dd>
               </div>
-              <div className="border-b border-[#E4E4E4] pb-2.5">
-                <dt className="text-xs text-[#6B6B6B]">Affected operator role</dt>
-                <dd className="mt-0.5 font-medium text-[#000000]">
-                  {item.analysis.affectedRole}
-                </dd>
-              </div>
-              <div className="border-b border-[#E4E4E4] pb-2.5">
-                <dt className="text-xs text-[#6B6B6B]">Organization size signal</dt>
-                <dd className="mt-0.5 font-medium text-[#000000]">
-                  {capitalizeWord(item.analysis.orgSizeSignal)}
-                </dd>
-              </div>
-              <div className="border-b border-[#E4E4E4] pb-2.5">
-                <dt className="text-xs text-[#6B6B6B]">Budget signal</dt>
-                <dd className="mt-0.5 font-medium text-[#000000]">
-                  {capitalizeWord(item.analysis.budgetSignal)}
-                </dd>
-              </div>
-              <div className="border-b border-[#E4E4E4] pb-2.5">
-                <dt className="text-xs text-[#6B6B6B]">Pain severity</dt>
-                <dd className="mt-0.5 font-medium tabular-nums text-[#000000]">
-                  {item.analysis.painSeverity} / 5
-                </dd>
-              </div>
-              <div className="border-b border-[#E4E4E4] pb-2.5">
-                <dt className="text-xs text-[#6B6B6B]">Confidence & status</dt>
-                <dd className="mt-0.5 font-medium tabular-nums text-[#000000]">
-                  {Math.round(item.analysis.confidence * 100)}% ({item.status}
-                  {item.scoredBy ? `, ${item.scoredBy}` : ''})
-                </dd>
-              </div>
-            </dl>
-          </section>
-
-          <section className="border-t border-[#E4E4E4] pt-6">
-            <h3 className="text-xs font-medium text-[#6B6B6B]">
-              Existing workaround
-            </h3>
-            <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#000000]">
-              {item.analysis.existingWorkaround}
-            </p>
-          </section>
-
-          <section className="border-t border-[#E4E4E4] pt-6">
-            <h3 className="text-xs font-medium text-[#6B6B6B]">
-              Consulting & product angle
-            </h3>
-            <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#000000]">
-              {item.analysis.consultingAngle}
-            </p>
-            {(item.analysis.productIdea || item.analysis.targetPrice) && (
-              <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-[#E4E4E4] pt-4 text-sm sm:grid-cols-3">
-                {item.analysis.productIdea && (
-                  <div className="sm:col-span-2">
-                    <dt className="text-xs text-[#6B6B6B]">
-                      Standalone product idea
-                    </dt>
-                    <dd className="mt-0.5 font-medium text-[#000000]">
-                      {item.analysis.productIdea}
-                    </dd>
-                  </div>
-                )}
-                {item.analysis.targetPrice && (
-                  <div>
-                    <dt className="text-xs text-[#6B6B6B]">
-                      Target price band
-                    </dt>
-                    <dd className="mt-0.5 font-medium tabular-nums text-[#000000]">
-                      {item.analysis.targetPrice}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-            )}
-          </section>
-
-          <section className="border-t border-[#E4E4E4] pt-6">
-            <h3 className="text-xs font-medium text-[#6B6B6B]">
-              Shortened source excerpt
-            </h3>
-            <blockquote className="mt-2 max-w-[65ch] border-t border-b border-[#E4E4E4] py-4 text-sm leading-relaxed text-[#000000]">
-              “{item.excerpt}”
-            </blockquote>
-            <p className="mt-2.5 max-w-[65ch] text-xs text-[#6B6B6B]">
-              Shortened excerpt from{' '}
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#000000] underline decoration-[#E4E4E4] underline-offset-4 hover:decoration-[#000000]"
-              >
-                {item.sourceDetail.replace(/\s*·\s*/g, ' / ')}
-              </a>{' '}
-              (posted {formatIsoDate(item.postedAt)}, collected{' '}
-              {formatIsoDate(item.collectedAt)}). Original discussion content belongs to its authors.
-            </p>
-          </section>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
-}
+};
