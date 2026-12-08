@@ -34,7 +34,7 @@ Problem Radar is a static dashboard and nightly data-mining pipeline that surfac
 2. In the left sidebar, click **Problem Radar Nightly Miner**.
 3. Click the **Run workflow** dropdown on the right → click the green **Run workflow** button.
 4. Wait ~1–2 minutes for the job to finish. When new items are found, the workflow commits updated `/public/data/opportunities.json` and `/miner/seen.json` files back to your repository automatically.
-5. After this first manual run, the workflow also runs automatically every night via cron (`17 3 * * *` UTC).
+5. After this first manual run, the workflow also runs automatically twice daily via cron (`7 6,18 * * *` UTC).
 
 ### 4. Deploy the Static Dashboard on Cloudflare Pages
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and open **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.

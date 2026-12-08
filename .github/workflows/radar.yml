@@ -2,7 +2,7 @@ name: Problem Radar Nightly Miner
 
 on:
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '7 6,18 * * *'
   workflow_dispatch:
 
 permissions:
