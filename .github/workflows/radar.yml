@@ -1,4 +1,4 @@
-name: Problem Radar Nightly Miner
+name: DailySync Nightly Miner
 
 on:
   schedule:
@@ -9,13 +9,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: problem-radar-miner
+  group: dailysync-miner
   cancel-in-progress: false
 
 jobs:
   mine-and-update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,9 +28,10 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Run Problem Radar miner
+      - name: Run DailySync miner
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run miner
 
@@ -40,7 +41,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add public/data/opportunities.json miner/seen.json
-            git commit -m "chore(data): update problem radar opportunities"
+            git commit -m "chore(data): update dailysync opportunities"
             git push
           else
             echo "No changes to opportunities.json or seen.json; skipping commit."

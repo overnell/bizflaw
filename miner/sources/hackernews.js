@@ -6,9 +6,13 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function summarizeErrorBody(bodyText) {
+  return String(bodyText ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
+}
+
 export async function fetchCandidates(sourceConfig = {}, context = {}) {
   const {
-    userAgent = 'ProblemRadarBot/1.0',
+    userAgent = 'DailySyncBot/1.0',
     dryRun = false,
     fixturesDir,
     collectedAt = new Date().toISOString(),
@@ -88,7 +92,10 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
       if (results.length >= maxItems) return results;
     }
   } else {
-    console.warn(`[hackernews] ask_hn HTTP ${askRes.status}`);
+    const errorBody = await askRes.text().catch(() => '');
+    console.warn(
+      `[hackernews] ask_hn HTTP ${askRes.status} body=${summarizeErrorBody(errorBody)}`,
+    );
   }
 
   // 2. Pain-phrase matching stories & comments
@@ -111,7 +118,10 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
     );
 
     if (!res.ok) {
-      console.warn(`[hackernews] query="${phrase}" HTTP ${res.status}`);
+      const errorBody = await res.text().catch(() => '');
+      console.warn(
+        `[hackernews] query="${phrase}" HTTP ${res.status} body=${summarizeErrorBody(errorBody)}`,
+      );
       continue;
     }
 

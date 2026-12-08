@@ -1,24 +1,42 @@
 {
-  "userAgent": "ProblemRadarBot/1.0 (+https://github.com/problem-radar; public-api-research)",
+  "userAgent": "DailySyncBot/1.0 (+https://github.com/dailysync; public-api-research)",
   "maxNewItemsPerRun": 150,
   "maxTotalItems": 500,
   "seenRetentionDays": 90,
   "recencyDecayHalfLifeDays": 45,
+  "totalTimeBudgetMinutes": 8,
   "preFilter": {
     "minTextLength": 90,
     "minTitleLength": 18
   },
   "llm": {
-    "model": "gemini-4-hydrogen",
-    "fallbackModels": [
-      "gemini-3.1-flash-lite"
+    "providers": [
+      {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "thinkingLevel": "LOW"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "thinkingLevel": "LOW"
+      },
+      {
+        "provider": "groq",
+        "model": "llama-3.3-70b-versatile"
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      }
     ],
-    "maxLlmCallsPerRun": 12,
+    "maxLlmCallsPerRun": 6,
     "itemsPerCall": 8,
     "delayBetweenCallsMs": 2500,
     "maxRetries": 3,
     "baseRetryDelayMs": 2000,
-    "timeoutMs": 30000
+    "requestTimeoutMs": 60000,
+    "circuitBreakerThreshold": 3
   },
   "sources": {
     "stackexchange": {
@@ -34,7 +52,8 @@
       "lookbackDays": 7,
       "pageSize": 20,
       "maxItems": 60,
-      "delayBetweenRequestsMs": 400
+      "delayBetweenRequestsMs": 2000,
+      "maxRetries": 2
     },
     "hackernews": {
       "enabled": true,

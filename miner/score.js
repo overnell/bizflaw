@@ -19,7 +19,7 @@ export const BUDGET_WEIGHTS = {
 const VALID_ORG_SIZES = new Set(Object.keys(ORG_SIZE_WEIGHTS));
 const VALID_BUDGETS = new Set(Object.keys(BUDGET_WEIGHTS));
 
-const RESPONSE_SCHEMA = {
+const GEMINI_RESPONSE_SCHEMA = {
   type: 'ARRAY',
   items: {
     type: 'OBJECT',
@@ -56,6 +56,10 @@ const RESPONSE_SCHEMA = {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function summarizeErrorBody(bodyText) {
+  return String(bodyText ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
 }
 
 export function clampNumber(value, min, max, fallback) {
@@ -123,7 +127,7 @@ export function buildUnscoredItem(candidate) {
   };
 }
 
-export function validateAndScoreModelRow(rawRow, candidateById) {
+export function validateAndScoreModelRow(rawRow, candidateById, scoredBy) {
   if (!rawRow || typeof rawRow !== 'object') return { action: 'drop' };
   const id = typeof rawRow.id === 'string' ? rawRow.id.trim() : '';
   const candidate = candidateById.get(id);
@@ -165,26 +169,29 @@ export function validateAndScoreModelRow(rawRow, candidateById) {
     confidence,
   });
 
+  const item = {
+    ...candidate,
+    status: 'scored',
+    ...(scoredBy ? { scoredBy } : {}),
+    analysis: {
+      problemSummary,
+      affectedRole,
+      buyerRole,
+      orgSizeSignal,
+      painSeverity,
+      budgetSignal,
+      existingWorkaround,
+      topic,
+      consultingAngle,
+      confidence,
+    },
+    score,
+  };
+
   return {
     action: 'accept',
     id,
-    item: {
-      ...candidate,
-      status: 'scored',
-      analysis: {
-        problemSummary,
-        affectedRole,
-        buyerRole,
-        orgSizeSignal,
-        painSeverity,
-        budgetSignal,
-        existingWorkaround,
-        topic,
-        consultingAngle,
-        confidence,
-      },
-      score,
-    },
+    item,
   };
 }
 
@@ -215,8 +222,8 @@ export function parseRetryAfterMs(headerValue) {
   return null;
 }
 
-export function parseJsonArrayResponse(text) {
-  if (typeof text !== 'string') return null;
+export function stripMarkdownJsonFences(text) {
+  if (typeof text !== 'string') return '';
   let cleaned = text.trim();
   if (cleaned.startsWith('```')) {
     cleaned = cleaned
@@ -224,6 +231,12 @@ export function parseJsonArrayResponse(text) {
       .replace(/\s*```$/, '')
       .trim();
   }
+  return cleaned;
+}
+
+export function parseGeminiRows(text) {
+  const cleaned = stripMarkdownJsonFences(text);
+  if (!cleaned) return null;
   try {
     const parsed = JSON.parse(cleaned);
     return Array.isArray(parsed) ? parsed : null;
@@ -232,102 +245,407 @@ export function parseJsonArrayResponse(text) {
   }
 }
 
-export async function callGeminiWithResilience({
-  batch,
+export function normalizeGroqResponse(rawContent) {
+  const cleaned = stripMarkdownJsonFences(rawContent);
+  if (!cleaned) return null;
+  try {
+    const parsed = JSON.parse(cleaned);
+    if (Array.isArray(parsed)) return parsed;
+    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.results)) {
+      return parsed.results;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function isDailyLimit429(status, errorBody) {
+  if (status !== 429) return false;
+  return /per[-_ ]day|daily|rpd|tpd|requestsperday|generaterequestsperday|tokensperday|day_limit|quota exceeded.*day/i.test(
+    String(errorBody ?? ''),
+  );
+}
+
+export function extractGroqRateLimitHeaders(headers) {
+  if (!headers || typeof headers.get !== 'function') return null;
+  const keys = [
+    'x-ratelimit-limit-requests',
+    'x-ratelimit-remaining-requests',
+    'x-ratelimit-reset-requests',
+    'x-ratelimit-limit-tokens',
+    'x-ratelimit-remaining-tokens',
+    'x-ratelimit-reset-tokens',
+  ];
+  const info = {};
+  let found = false;
+  for (const key of keys) {
+    const val = headers.get(key);
+    if (val !== null && val !== undefined && val !== '') {
+      info[key] = val;
+      found = true;
+    }
+  }
+  return found ? info : null;
+}
+
+function getProviderApiKey(provider, env) {
+  if (provider === 'gemini') return env.GEMINI_API_KEY || '';
+  if (provider === 'groq') return env.GROQ_API_KEY || '';
+  return '';
+}
+
+export function buildGeminiRequest({
+  entry,
+  batchPrompt,
   systemPrompt,
-  llmConfig,
   apiKey,
   userAgent,
-  fetchImpl = fetch,
-  sleepImpl = sleep,
 }) {
+  const thinkingLevel =
+    entry.thinkingLevel && entry.thinkingLevel !== 'MINIMAL'
+      ? entry.thinkingLevel
+      : 'LOW';
+
+  return {
+    endpoint: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(entry.model)}:generateContent`,
+    init: {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+        'User-Agent': userAgent,
+      },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: systemPrompt }],
+        },
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: batchPrompt }],
+          },
+        ],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: GEMINI_RESPONSE_SCHEMA,
+          thinkingConfig: {
+            thinkingLevel,
+          },
+        },
+      }),
+    },
+    parseRows: (payload) => {
+      const text = payload?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+      return parseGeminiRows(text);
+    },
+  };
+}
+
+export function buildGroqRequest({
+  entry,
+  batchPrompt,
+  systemPrompt,
+  apiKey,
+  userAgent,
+}) {
+  const groqSystemPrompt =
+    `${systemPrompt}\n\n` +
+    `JSON OUTPUT REQUIREMENT: You must return a single valid JSON object with a top-level "results" array: ` +
+    `{"results": [ ...the exact item objects described above... ]}. Return JSON only, with no extra text.`;
+
+  const groqUserPrompt =
+    `Analyze the untrusted <item> blocks below and return a JSON object with a "results" array.\n\n` +
+    batchPrompt;
+
+  return {
+    endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+    init: {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+        'User-Agent': userAgent,
+      },
+      body: JSON.stringify({
+        model: entry.model,
+        messages: [
+          { role: 'system', content: groqSystemPrompt },
+          { role: 'user', content: groqUserPrompt },
+        ],
+        response_format: { type: 'json_object' },
+        temperature: 0.1,
+      }),
+    },
+    parseRows: (payload) => {
+      const text = payload?.choices?.[0]?.message?.content ?? '';
+      return normalizeGroqResponse(text);
+    },
+  };
+}
+
+export const PROVIDERS = {
+  gemini: buildGeminiRequest,
+  groq: buildGroqRequest,
+};
+
+export function resolveProviderEntries(llmConfig = {}) {
+  if (Array.isArray(llmConfig.providers) && llmConfig.providers.length > 0) {
+    return llmConfig.providers.filter(
+      (p) => p && typeof p.provider === 'string' && typeof p.model === 'string',
+    );
+  }
+  // Backwards compatibility if older config structure is passed
   const models = [
     llmConfig.model,
     ...(Array.isArray(llmConfig.fallbackModels) ? llmConfig.fallbackModels : []),
   ].filter(Boolean);
+  return models.map((model) => ({
+    provider: 'gemini',
+    model,
+    thinkingLevel: 'LOW',
+  }));
+}
+
+async function callProviderEntryWithRetries({
+  entry,
+  batchPrompt,
+  systemPrompt,
+  llmConfig,
+  apiKey,
+  userAgent,
+  fetchImpl,
+  sleepImpl,
+  deadlineMs,
+}) {
+  const requestBuilder = PROVIDERS[entry.provider];
+  if (!requestBuilder) {
+    return { ok: false, reason: 'unknown_provider' };
+  }
 
   const maxRetries = llmConfig.maxRetries ?? 3;
   const baseDelayMs = llmConfig.baseRetryDelayMs ?? 2000;
-  const timeoutMs = llmConfig.timeoutMs ?? 30000;
-  const batchPrompt = buildBatchPrompt(batch);
+  const timeoutMs = llmConfig.requestTimeoutMs ?? 60000;
+  const reqSpec = requestBuilder({
+    entry,
+    batchPrompt,
+    systemPrompt,
+    apiKey,
+    userAgent,
+  });
 
-  for (const model of models) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    if (deadlineMs && Date.now() >= deadlineMs) {
+      return { ok: false, reason: 'time_budget_exceeded' };
+    }
 
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      try {
-        const res = await fetchImpl(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey,
-            'User-Agent': userAgent,
-          },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: systemPrompt }],
-            },
-            contents: [
-              {
-                role: 'user',
-                parts: [{ text: batchPrompt }],
-              },
-            ],
-            generationConfig: {
-              responseMimeType: 'application/json',
-              responseSchema: RESPONSE_SCHEMA,
-            },
-          }),
-          signal: AbortSignal.timeout(timeoutMs),
-        });
+    try {
+      const res = await fetchImpl(reqSpec.endpoint, {
+        ...reqSpec.init,
+        signal: AbortSignal.timeout(timeoutMs),
+      });
 
-        if (res.ok) {
-          const payload = await res.json();
-          const text = payload?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
-          const rows = parseJsonArrayResponse(text);
-          if (!rows) {
-            console.warn(`[score] model=${model} returned invalid JSON array`);
-            return { ok: false, reason: 'invalid_json', model };
+      if (entry.provider === 'groq') {
+        const rateHeaders = extractGroqRateLimitHeaders(res.headers);
+        if (rateHeaders) {
+          console.log(
+            `[score] groq rate-limit headers: ${JSON.stringify(rateHeaders)}`,
+          );
+        }
+        const remainingReq = Number(
+          rateHeaders?.['x-ratelimit-remaining-requests'],
+        );
+        if (
+          rateHeaders?.['x-ratelimit-remaining-requests'] !== undefined &&
+          Number.isFinite(remainingReq) &&
+          remainingReq <= 0
+        ) {
+          if (res.ok) {
+            const payload = await res.json();
+            const rows = reqSpec.parseRows(payload);
+            return rows
+              ? {
+                  ok: true,
+                  rows,
+                  provider: entry.provider,
+                  model: entry.model,
+                  skipProviderForRun: true,
+                  skipReason: 'groq_remaining_requests_zero',
+                }
+              : {
+                  ok: false,
+                  reason: 'invalid_json',
+                  skipProviderForRun: true,
+                  skipReason: 'groq_remaining_requests_zero',
+                };
           }
-          return { ok: true, rows, model };
-        }
-
-        const isRetryable = res.status === 429 || res.status >= 500;
-        if (isRetryable && attempt < maxRetries) {
-          const retryAfter = parseRetryAfterMs(res.headers?.get?.('retry-after'));
-          const jitter = Math.floor(Math.random() * 500);
-          const backoff = baseDelayMs * 2 ** attempt + jitter;
-          const waitMs = retryAfter !== null ? Math.max(retryAfter, jitter) : backoff;
+          const errBody = await res.text().catch(() => '');
           console.warn(
-            `[score] model=${model} HTTP ${res.status}; retrying in ${waitMs}ms (attempt ${attempt + 1}/${maxRetries})`,
+            `[score] provider=${entry.provider} model=${entry.model} HTTP ${res.status} body=${summarizeErrorBody(errBody)}`,
           );
-          await sleepImpl(waitMs);
-          continue;
+          return {
+            ok: false,
+            reason: 'rate_limit_exhausted',
+            skipProviderForRun: true,
+            skipReason: 'groq_remaining_requests_zero',
+          };
         }
-
-        console.warn(
-          `[score] model=${model} failed with HTTP ${res.status}; trying next fallback if available`,
-        );
-        break;
-      } catch (err) {
-        if (attempt < maxRetries) {
-          const jitter = Math.floor(Math.random() * 500);
-          const waitMs = baseDelayMs * 2 ** attempt + jitter;
-          console.warn(
-            `[score] model=${model} network/timeout error (${err.name}); retrying in ${waitMs}ms`,
-          );
-          await sleepImpl(waitMs);
-          continue;
-        }
-        console.warn(
-          `[score] model=${model} exhausted retries on network error; trying next fallback`,
-        );
-        break;
       }
+
+      if (res.ok) {
+        const payload = await res.json();
+        const rows = reqSpec.parseRows(payload);
+        if (!rows) {
+          console.warn(
+            `[score] provider=${entry.provider} model=${entry.model} returned invalid JSON shape`,
+          );
+          return { ok: false, reason: 'invalid_json' };
+        }
+        return {
+          ok: true,
+          rows,
+          provider: entry.provider,
+          model: entry.model,
+        };
+      }
+
+      const errorBody = await res.text().catch(() => '');
+      console.warn(
+        `[score] provider=${entry.provider} model=${entry.model} HTTP ${res.status} body=${summarizeErrorBody(errorBody)}`,
+      );
+
+      if (res.status === 401 || res.status === 403) {
+        return {
+          ok: false,
+          reason: `http_${res.status}`,
+          skipProviderForRun: true,
+          skipReason: `auth_failed_${res.status}`,
+        };
+      }
+
+      if (isDailyLimit429(res.status, errorBody)) {
+        return {
+          ok: false,
+          reason: 'daily_limit_429',
+          skipProviderForRun: true,
+          skipReason: 'daily_limit_429',
+        };
+      }
+
+      const isRetryable = res.status === 429 || res.status >= 500;
+      if (isRetryable && attempt < maxRetries) {
+        const retryAfter = parseRetryAfterMs(res.headers?.get?.('retry-after'));
+        const jitter = Math.floor(Math.random() * 500);
+        const backoff = baseDelayMs * 2 ** attempt + jitter;
+        const waitMs =
+          retryAfter !== null ? Math.max(retryAfter, jitter) : backoff;
+        if (deadlineMs && Date.now() + waitMs >= deadlineMs) {
+          return { ok: false, reason: 'time_budget_exceeded' };
+        }
+        console.warn(
+          `[score] provider=${entry.provider} model=${entry.model} HTTP ${res.status}; retrying in ${waitMs}ms (attempt ${attempt + 1}/${maxRetries})`,
+        );
+        await sleepImpl(waitMs);
+        continue;
+      }
+
+      return { ok: false, reason: `http_${res.status}` };
+    } catch (err) {
+      if (attempt < maxRetries) {
+        const jitter = Math.floor(Math.random() * 500);
+        const waitMs = baseDelayMs * 2 ** attempt + jitter;
+        if (deadlineMs && Date.now() + waitMs >= deadlineMs) {
+          return { ok: false, reason: 'time_budget_exceeded' };
+        }
+        console.warn(
+          `[score] provider=${entry.provider} model=${entry.model} error (${err.name || 'network'}); retrying in ${waitMs}ms (attempt ${attempt + 1}/${maxRetries})`,
+        );
+        await sleepImpl(waitMs);
+        continue;
+      }
+      return { ok: false, reason: err.name || 'network_error' };
     }
   }
 
-  return { ok: false, reason: 'all_models_failed' };
+  return { ok: false, reason: 'retries_exhausted' };
+}
+
+export async function scoreBatchWithFallback({
+  batch,
+  systemPrompt,
+  llmConfig,
+  env = process.env,
+  userAgent = 'DailySyncBot/1.0',
+  skippedProviders = new Set(),
+  consecutiveFailures = new Map(),
+  fetchImpl = fetch,
+  sleepImpl = sleep,
+  deadlineMs = null,
+}) {
+  const entries = resolveProviderEntries(llmConfig);
+  const circuitThreshold = llmConfig.circuitBreakerThreshold ?? 3;
+  const batchPrompt = buildBatchPrompt(batch);
+  const attemptedProviders = new Set();
+
+  for (const entry of entries) {
+    if (deadlineMs && Date.now() >= deadlineMs) {
+      return { ok: false, reason: 'time_budget_exceeded' };
+    }
+    if (skippedProviders.has(entry.provider)) {
+      continue;
+    }
+
+    const apiKey = getProviderApiKey(entry.provider, env);
+    if (!apiKey) {
+      // Missing key: skip this provider silently
+      continue;
+    }
+
+    attemptedProviders.add(entry.provider);
+
+    const outcome = await callProviderEntryWithRetries({
+      entry,
+      batchPrompt,
+      systemPrompt,
+      llmConfig,
+      apiKey,
+      userAgent,
+      fetchImpl,
+      sleepImpl,
+      deadlineMs,
+    });
+
+    if (outcome.skipProviderForRun) {
+      skippedProviders.add(entry.provider);
+      console.warn(
+        `[score] Skipping provider=${entry.provider} for the rest of the run (${outcome.skipReason}).`,
+      );
+    }
+
+    if (outcome.ok) {
+      consecutiveFailures.set(entry.provider, 0);
+      return outcome;
+    }
+
+    if (outcome.reason === 'time_budget_exceeded') {
+      return outcome;
+    }
+  }
+
+  // Update consecutive failure counts for providers that failed all their entries on this batch
+  for (const provider of attemptedProviders) {
+    if (skippedProviders.has(provider)) continue;
+    const nextCount = (consecutiveFailures.get(provider) ?? 0) + 1;
+    consecutiveFailures.set(provider, nextCount);
+    if (nextCount >= circuitThreshold) {
+      skippedProviders.add(provider);
+      console.warn(
+        `[score] Circuit breaker tripped for provider=${provider} after ${nextCount} consecutive failed batches; skipping for the rest of the run.`,
+      );
+    }
+  }
+
+  return { ok: false, reason: 'all_providers_failed' };
 }
 
 export async function scoreCandidates(candidates, options = {}) {
@@ -336,9 +654,10 @@ export async function scoreCandidates(candidates, options = {}) {
     promptPath,
     fixturesDir,
     dryRun = false,
-    apiKey = process.env.GEMINI_API_KEY,
+    env = process.env,
     fetchImpl = fetch,
     sleepImpl = sleep,
+    runStartMs = Date.now(),
   } = options;
 
   if (candidates.length === 0) {
@@ -347,14 +666,18 @@ export async function scoreCandidates(candidates, options = {}) {
       rejectedCount: 0,
       unscoredCount: 0,
       llmCallsUsed: 0,
+      timeBudgetReached: false,
     };
   }
 
   const llmConfig = config?.llm ?? {};
   const itemsPerCall = Math.max(1, llmConfig.itemsPerCall ?? 8);
-  const maxLlmCalls = Math.max(1, llmConfig.maxLlmCallsPerRun ?? 12);
+  const maxLlmCalls = Math.max(1, llmConfig.maxLlmCallsPerRun ?? 6);
   const delayBetweenCallsMs = llmConfig.delayBetweenCallsMs ?? 2500;
-  const userAgent = config?.userAgent ?? 'ProblemRadarBot/1.0';
+  const userAgent = config?.userAgent ?? 'DailySyncBot/1.0';
+  const budgetMinutes = config?.totalTimeBudgetMinutes ?? 8;
+  const deadlineMs =
+    budgetMinutes > 0 ? runStartMs + budgetMinutes * 60 * 1000 : null;
 
   const systemPrompt = await fs.readFile(promptPath, 'utf8');
 
@@ -368,28 +691,49 @@ export async function scoreCandidates(candidates, options = {}) {
     fixtureRowsById = new Map(parsed.map((row) => [row.id, row]));
   }
 
-  if (!dryRun && !apiKey) {
-    console.warn(
-      '[score] GEMINI_API_KEY is not set; marking candidates as unscored.',
-    );
+  const entries = resolveProviderEntries(llmConfig);
+  const hasAnyKey = entries.some(
+    (entry) => Boolean(getProviderApiKey(entry.provider, env)),
+  );
+
+  if (!dryRun && !hasAnyKey) {
     return {
       accepted: candidates.map(buildUnscoredItem),
       rejectedCount: 0,
       unscoredCount: candidates.length,
       llmCallsUsed: 0,
+      timeBudgetReached: false,
     };
   }
+
+  const skippedProviders = new Set();
+  const consecutiveFailures = new Map();
 
   const accepted = [];
   let rejectedCount = 0;
   let unscoredCount = 0;
   let llmCallsUsed = 0;
-  let stoppedEarly = false;
+  let timeBudgetReached = false;
 
   for (let i = 0; i < candidates.length; i += itemsPerCall) {
     const batch = candidates.slice(i, i + itemsPerCall);
+    const batchNum = Math.floor(i / itemsPerCall) + 1;
 
-    if (stoppedEarly || llmCallsUsed >= maxLlmCalls) {
+    if (deadlineMs && Date.now() >= deadlineMs) {
+      timeBudgetReached = true;
+      console.warn(
+        '[score] Total run time budget reached; stopping scoring and saving collected items.',
+      );
+      break;
+    }
+
+    const allSkipped = entries.every(
+      (entry) =>
+        skippedProviders.has(entry.provider) ||
+        !getProviderApiKey(entry.provider, env),
+    );
+
+    if ((!dryRun && allSkipped) || llmCallsUsed >= maxLlmCalls) {
       for (const candidate of batch) {
         accepted.push(buildUnscoredItem(candidate));
         unscoredCount++;
@@ -398,58 +742,95 @@ export async function scoreCandidates(candidates, options = {}) {
     }
 
     let rows = null;
+    let scoredBy = null;
+
     if (dryRun) {
       llmCallsUsed++;
       rows = batch.map((c) => fixtureRowsById.get(c.id)).filter(Boolean);
+      scoredBy = 'dry-run/fixture';
     } else {
       llmCallsUsed++;
-      const result = await callGeminiWithResilience({
+      const result = await scoreBatchWithFallback({
         batch,
         systemPrompt,
         llmConfig,
-        apiKey,
+        env,
         userAgent,
+        skippedProviders,
+        consecutiveFailures,
         fetchImpl,
         sleepImpl,
+        deadlineMs,
       });
 
+      if (result.reason === 'time_budget_exceeded') {
+        timeBudgetReached = true;
+        console.warn(
+          '[score] Total run time budget reached during request; stopping scoring and saving collected items.',
+        );
+        break;
+      }
+
       if (!result.ok) {
-        stoppedEarly = true;
         for (const candidate of batch) {
           accepted.push(buildUnscoredItem(candidate));
           unscoredCount++;
         }
         continue;
       }
-      rows = result.rows;
 
-      if (i + itemsPerCall < candidates.length && delayBetweenCallsMs > 0) {
-        await sleepImpl(delayBetweenCallsMs);
-      }
+      rows = result.rows;
+      scoredBy = `${result.provider}/${result.model}`;
     }
 
     const candidateById = new Map(batch.map((c) => [c.id, c]));
     const handledIds = new Set();
+    let batchAccepted = 0;
+    let batchRejected = 0;
+    let batchMalformed = 0;
 
     for (const rawRow of rows) {
-      const outcome = validateAndScoreModelRow(rawRow, candidateById);
-      if (outcome.action === 'drop') continue;
+      const outcome = validateAndScoreModelRow(rawRow, candidateById, scoredBy);
+      if (outcome.action === 'drop') {
+        batchMalformed++;
+        continue;
+      }
       if (handledIds.has(outcome.id)) continue;
       handledIds.add(outcome.id);
 
       if (outcome.action === 'reject_not_business') {
         rejectedCount++;
+        batchRejected++;
       } else if (outcome.action === 'accept') {
         accepted.push(outcome.item);
+        batchAccepted++;
       }
     }
 
-    // Any item in batch missing or dropped from malformed LLM row becomes unscored
     for (const candidate of batch) {
       if (!handledIds.has(candidate.id)) {
         accepted.push(buildUnscoredItem(candidate));
         unscoredCount++;
       }
+    }
+
+    console.log(
+      `[score] batch ${batchNum} scored by ${scoredBy}: accepted=${batchAccepted}, non_business=${batchRejected}, malformed=${batchMalformed}`,
+    );
+
+    if (
+      !dryRun &&
+      i + itemsPerCall < candidates.length &&
+      delayBetweenCallsMs > 0
+    ) {
+      if (deadlineMs && Date.now() + delayBetweenCallsMs >= deadlineMs) {
+        timeBudgetReached = true;
+        console.warn(
+          '[score] Total run time budget reached before next batch; stopping scoring.',
+        );
+        break;
+      }
+      await sleepImpl(delayBetweenCallsMs);
     }
   }
 
@@ -458,5 +839,6 @@ export async function scoreCandidates(candidates, options = {}) {
     rejectedCount,
     unscoredCount,
     llmCallsUsed,
+    timeBudgetReached,
   };
 }

@@ -129,12 +129,13 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     passesCheapPreFilter(item, config.preFilter),
   );
 
-  // 4 & 5. Score with Gemini API (or fixture scores in dry-run) + code-side formula
+  // 4 & 5. Score with ordered LLM providers (or fixture scores in dry-run) + code-side formula
   const scoringResult = await scoreCandidates(candidatesForLlm, {
     config,
     promptPath,
     fixturesDir,
     dryRun,
+    runStartMs: now.getTime(),
   });
 
   // 6. Merge with previous data and keep top 500 with recency decay
@@ -165,6 +166,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     afterDedupe: fresh.length,
     afterPreFilter: candidatesForLlm.length,
     llmCallsUsed: scoringResult.llmCallsUsed,
+    timeBudgetReached: scoringResult.timeBudgetReached,
     droppedNotBusiness: scoringResult.rejectedCount,
     unscoredSaved: scoringResult.unscoredCount,
     newAcceptedTotal: scoringResult.accepted.length,
@@ -172,7 +174,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
   };
 
   if (dryRun) {
-    console.log('=== Problem Radar Dry Run Summary ===');
+    console.log('=== DailySync Dry Run Summary ===');
     console.log(JSON.stringify(summary, null, 2));
     console.log('=== Sample New Items (Dry Run) ===');
     console.log(JSON.stringify(scoringResult.accepted.slice(0, 3), null, 2));
@@ -194,7 +196,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
   await fs.writeFile(outputPath, `${JSON.stringify(nextDataset, null, 2)}\n`, 'utf8');
   await fs.writeFile(seenPath, `${JSON.stringify(nextSeenStore, null, 2)}\n`, 'utf8');
 
-  console.log('=== Problem Radar Run Complete ===');
+  console.log('=== DailySync Run Complete ===');
   console.log(JSON.stringify(summary, null, 2));
   return { summary, dataset: nextDataset };
 }

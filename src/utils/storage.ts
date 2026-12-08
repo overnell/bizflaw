@@ -1,11 +1,15 @@
-const SHORTLIST_KEY = 'problem-radar:shortlist:v1';
-const THEME_KEY = 'problem-radar:theme';
+const SHORTLIST_KEY = 'dailysync:shortlist:v1';
+const LEGACY_SHORTLIST_KEY = 'problem-radar:shortlist:v1';
+const THEME_KEY = 'dailysync:theme';
+const LEGACY_THEME_KEY = 'problem-radar:theme';
 
 export type ThemeMode = 'light' | 'dark';
 
 export function loadShortlistIds(): Set<string> {
   try {
-    const raw = window.localStorage.getItem(SHORTLIST_KEY);
+    const raw =
+      window.localStorage.getItem(SHORTLIST_KEY) ??
+      window.localStorage.getItem(LEGACY_SHORTLIST_KEY);
     if (!raw) return new Set();
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return new Set();
@@ -25,7 +29,9 @@ export function saveShortlistIds(ids: Set<string>): void {
 
 export function loadThemeMode(): ThemeMode {
   try {
-    const saved = window.localStorage.getItem(THEME_KEY);
+    const saved =
+      window.localStorage.getItem(THEME_KEY) ??
+      window.localStorage.getItem(LEGACY_THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     // ignore

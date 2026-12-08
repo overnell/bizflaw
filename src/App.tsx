@@ -174,14 +174,14 @@ export default function App() {
     if (filteredItems.length === 0) return;
     const csv = exportToCsv(filteredItems);
     const stamp = new Date().toISOString().slice(0, 10);
-    triggerDownload(csv, `problem-radar-${view}-${stamp}.csv`, 'text/csv;charset=utf-8;');
+    triggerDownload(csv, `dailysync-${view}-${stamp}.csv`, 'text/csv;charset=utf-8;');
   }, [filteredItems, view]);
 
   const handleExportJson = useCallback(() => {
     if (filteredItems.length === 0) return;
     const json = exportToJson(filteredItems);
     const stamp = new Date().toISOString().slice(0, 10);
-    triggerDownload(json, `problem-radar-${view}-${stamp}.json`, 'application/json');
+    triggerDownload(json, `dailysync-${view}-${stamp}.json`, 'application/json');
   }, [filteredItems, view]);
 
   return (

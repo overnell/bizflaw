@@ -34,6 +34,7 @@ export interface OpportunityItem {
   postedAt: string;
   collectedAt: string;
   status: OpportunityStatus;
+  scoredBy?: string;
   analysis: OpportunityAnalysis;
   score: number;
 }

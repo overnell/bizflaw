@@ -217,7 +217,8 @@ export function DetailDrawer({
                   Analysis confidence & status
                 </dt>
                 <dd className="mt-0.5 font-mono font-medium tabular-nums text-slate-900 dark:text-slate-100">
-                  {Math.round(item.analysis.confidence * 100)}% ({item.status})
+                  {Math.round(item.analysis.confidence * 100)}% ({item.status}
+                  {item.scoredBy ? ` · ${item.scoredBy}` : ''})
                 </dd>
               </div>
             </dl>

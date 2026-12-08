@@ -6,6 +6,10 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function summarizeErrorBody(bodyText) {
+  return String(bodyText ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
+}
+
 function repoSlugFromUrl(repositoryUrl) {
   if (typeof repositoryUrl !== 'string') return 'github.com';
   const match = repositoryUrl.match(/\/repos\/([^/]+\/[^/]+)$/);
@@ -14,7 +18,7 @@ function repoSlugFromUrl(repositoryUrl) {
 
 export async function fetchCandidates(sourceConfig = {}, context = {}) {
   const {
-    userAgent = 'ProblemRadarBot/1.0',
+    userAgent = 'DailySyncBot/1.0',
     dryRun = false,
     fixturesDir,
     collectedAt = new Date().toISOString(),
@@ -83,7 +87,10 @@ export async function fetchCandidates(sourceConfig = {}, context = {}) {
     );
 
     if (!res.ok) {
-      console.warn(`[github] query[${i}] HTTP ${res.status}`);
+      const errorBody = await res.text().catch(() => '');
+      console.warn(
+        `[github] query[${i}] HTTP ${res.status} body=${summarizeErrorBody(errorBody)}`,
+      );
       continue;
     }
 
