@@ -7,11 +7,12 @@ import {
   Star,
   Table as TableIcon,
 } from 'lucide-react';
-import type { LayoutMode, OpportunityItem } from '../types/opportunity';
+import type { LayoutMode, OpportunityItem, WhitespaceVerdict } from '../types/opportunity';
 import {
   buildBriefSeed,
   formatRelativeAge,
   formatSourceLabel,
+  formatWhitespaceLabel,
 } from '../utils/radarLogic';
 
 interface OpportunityBoardProps {
@@ -43,6 +44,17 @@ function getScoreTextClass(score: number, status: OpportunityItem['status']): st
 function capitalizeWord(str: string): string {
   if (!str) return '';
   return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function getVerdictTextClass(verdict: WhitespaceVerdict): string {
+  switch (verdict) {
+    case 'whitespace':
+      return 'text-emerald-700 dark:text-emerald-400';
+    case 'underserved':
+      return 'text-blue-700 dark:text-blue-400';
+    case 'crowded':
+      return 'text-amber-700 dark:text-amber-400';
+  }
 }
 
 export function OpportunityBoard({
@@ -194,6 +206,15 @@ export function OpportunityBoard({
                     <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {item.analysis.problemSummary}
                     </p>
+
+                    {item.analysis.productIdea && (
+                      <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-medium text-slate-700 dark:text-slate-300">
+                          Build:
+                        </span>{' '}
+                        {item.analysis.productIdea}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex shrink-0 flex-col items-end gap-2">
@@ -227,6 +248,28 @@ export function OpportunityBoard({
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>Budget: {capitalizeWord(item.analysis.budgetSignal)}</span>
+                    {item.analysis.targetPrice && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                          {item.analysis.targetPrice}
+                        </span>
+                      </>
+                    )}
+                    {item.marketRealityCheck && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span
+                          className={`font-medium ${getVerdictTextClass(
+                            item.marketRealityCheck.whitespaceVerdict,
+                          )}`}
+                        >
+                          {formatWhitespaceLabel(
+                            item.marketRealityCheck.whitespaceVerdict,
+                          )}
+                        </span>
+                      </>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -342,10 +385,32 @@ export function OpportunityBoard({
                       >
                         {item.analysis.problemSummary}
                       </button>
-                      <div className="mt-1 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
                         <span className="text-blue-700 dark:text-blue-400 font-medium">
                           {item.analysis.topic}
                         </span>
+                        {item.analysis.targetPrice && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono tabular-nums">
+                              {item.analysis.targetPrice}
+                            </span>
+                          </>
+                        )}
+                        {item.marketRealityCheck && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span
+                              className={`font-medium ${getVerdictTextClass(
+                                item.marketRealityCheck.whitespaceVerdict,
+                              )}`}
+                            >
+                              {formatWhitespaceLabel(
+                                item.marketRealityCheck.whitespaceVerdict,
+                              )}
+                            </span>
+                          </>
+                        )}
                         {item.status === 'unscored' && (
                           <>
                             <span aria-hidden="true">·</span>

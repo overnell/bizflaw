@@ -1,0 +1,47 @@
+[
+  {
+    "id": "proc-ukcf-990101",
+    "existing_competitors": "Basware, Coupa ($2,500+/mo enterprise suites), and Tipalti ($1,200+/mo) dominate three-way PO matching.",
+    "pricing_cliff_gap": "Mid-market UK trusts and SMB wholesalers cannot justify $15k+/yr implementation fees just for Oracle/ERPNext PDF-to-EDI matching.",
+    "whitespace_verdict": "underserved",
+    "sourceUrls": [
+      "https://www.contractsfinder.service.gov.uk/Notice/990101-supplier-edi-portal"
+    ]
+  },
+  {
+    "id": "reg-fr-2026-990201",
+    "existing_competitors": "Vanta ($10k+/yr) and Splunk/Datadog log archives cover generic SOC 2, not EHR-specific breach attestation exports.",
+    "pricing_cliff_gap": "Small clinics and billing vendors lack a turnkey $199/mo HIPAA audit-trail verifier without buying full enterprise SIEM suites.",
+    "whitespace_verdict": "whitespace",
+    "sourceUrls": [
+      "https://www.federalregister.gov/documents/2026/12/05/2026-990201/hipaa-audit-log-retention"
+    ]
+  },
+  {
+    "id": "eco-discuss-frappe-io-990301",
+    "existing_competitors": "A2X ($79-$249/mo for Xero/QBO) and Webgility ($99-$499/mo) exist for Xero/QBO, while ERPNext multi-entity VAT sync lacks native connectors.",
+    "pricing_cliff_gap": "Existing SaaS bridges drop multi-currency partial refund VAT credit memos or lock multi-entity support behind $1,800/mo tiers.",
+    "whitespace_verdict": "underserved",
+    "sourceUrls": [
+      "https://discuss.frappe.io/t/multi-entity-vat-reconciliation-xero-shopify/990301"
+    ]
+  },
+  {
+    "id": "ghd-D_kwDO990030",
+    "existing_competitors": "Okta Lifecycle Management ($6/user/mo enterprise add-on) and SailPoint ($25k+/yr) handle full IGA.",
+    "pricing_cliff_gap": "Mid-market engineering teams lack lightweight contractor SCIM drift alerts and SOC 2 revocation proof without buying full enterprise IGA.",
+    "whitespace_verdict": "underserved",
+    "sourceUrls": [
+      "https://github.com/example-org/iam-sync/discussions/990030"
+    ]
+  },
+  {
+    "id": "se-security-990001",
+    "existing_competitors": "Drata and Vanta ($10k-$18k/yr) bundle broad compliance checklists with multi-month onboarding.",
+    "pricing_cliff_gap": "Security teams needing only automated Okta-to-Jira offboarding evidence are forced into full annual GRC platform contracts.",
+    "whitespace_verdict": "underserved",
+    "sourceUrls": [
+      "https://security.stackexchange.com/questions/990001"
+    ]
+  }
+]

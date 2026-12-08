@@ -6,6 +6,7 @@ import type {
   OpportunitySource,
   OrgSizeSignal,
   SortOption,
+  WhitespaceFilter,
 } from '../types/opportunity';
 import { DEFAULT_FILTERS } from '../utils/radarLogic';
 
@@ -18,6 +19,9 @@ interface FilterSidebarProps {
 
 const SOURCE_OPTIONS: { value: 'all' | OpportunitySource; label: string }[] = [
   { value: 'all', label: 'All sources' },
+  { value: 'procurement', label: 'RFP & Procurement' },
+  { value: 'regulatory', label: 'Compliance & Mandates' },
+  { value: 'ecosystems', label: 'Paid Ecosystems' },
   { value: 'hackernews', label: 'Hacker News' },
   { value: 'stackexchange', label: 'Stack Exchange' },
   { value: 'github', label: 'GitHub Issues' },
@@ -34,6 +38,14 @@ const ORG_SIZE_OPTIONS: { value: 'all' | OrgSizeSignal; label: string }[] = [
   { value: 'team', label: 'Team' },
   { value: 'individual', label: 'Individual' },
   { value: 'unknown', label: 'Unknown' },
+];
+
+const WHITESPACE_OPTIONS: { value: WhitespaceFilter; label: string }[] = [
+  { value: 'all', label: 'All market checks' },
+  { value: 'checked', label: 'Reality-checked only' },
+  { value: 'whitespace', label: 'Whitespace' },
+  { value: 'underserved', label: 'Underserved gap' },
+  { value: 'crowded', label: 'Crowded market' },
 ];
 
 const DATE_RANGE_OPTIONS: { value: DateRangeFilter; label: string }[] = [
@@ -57,6 +69,7 @@ export function hasActiveFilters(filters: FilterState): boolean {
     filters.source !== DEFAULT_FILTERS.source ||
     filters.topic !== DEFAULT_FILTERS.topic ||
     filters.orgSize !== DEFAULT_FILTERS.orgSize ||
+    filters.whitespace !== DEFAULT_FILTERS.whitespace ||
     filters.minScore !== DEFAULT_FILTERS.minScore ||
     filters.dateRange !== DEFAULT_FILTERS.dateRange ||
     filters.scoredOnly !== DEFAULT_FILTERS.scoredOnly ||
@@ -76,6 +89,7 @@ export function FilterSidebar({
     filters.source !== 'all',
     filters.topic !== 'all',
     filters.orgSize !== 'all',
+    filters.whitespace !== 'all',
     filters.minScore > 0,
     filters.dateRange !== 'all',
     filters.scoredOnly !== DEFAULT_FILTERS.scoredOnly,
@@ -224,6 +238,32 @@ export function FilterSidebar({
           className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         >
           {ORG_SIZE_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label
+          htmlFor="radar-whitespace"
+          className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300"
+        >
+          Market reality check
+        </label>
+        <select
+          id="radar-whitespace"
+          value={filters.whitespace}
+          onChange={(e) =>
+            onChange({
+              ...filters,
+              whitespace: e.target.value as WhitespaceFilter,
+            })
+          }
+          className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+        >
+          {WHITESPACE_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
             </option>

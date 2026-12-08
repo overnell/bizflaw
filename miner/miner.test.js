@@ -38,6 +38,15 @@ import { fetchCandidates as fetchGithubDiscussions } from './sources/githubDiscu
 import { fetchCandidates as fetchLobsters } from './sources/lobsters.js';
 import { fetchCandidates as fetchDevto } from './sources/devto.js';
 import { fetchCandidates as fetchDiscourse } from './sources/discourse.js';
+import { fetchCandidates as fetchProcurement } from './sources/procurement.js';
+import { fetchCandidates as fetchRegulatory } from './sources/regulatory.js';
+import { fetchCandidates as fetchEcosystems } from './sources/ecosystems.js';
+import {
+  extractGroundingUrls,
+  extractJsonObjectFromText,
+  runRealityChecks,
+  selectTopItemsForRealityCheck,
+} from './realityCheck.js';
 import {
   getAllowedHostsFromConfig,
   isAllowedSourceUrl,
@@ -218,7 +227,7 @@ test('pruneAndDedupe removes entries older than 90 days and skips seen items', (
   assert.ok(nextSeenStore.entries['id:brand-new']);
 });
 
-test('passesCheapPreFilter drops noise/short posts and keeps organizational pain', () => {
+test('passesCheapPreFilter drops noise/CLI/solo posts and keeps organizational pain & RFPs', () => {
   const good = normalizeItem({
     id: 'se-1',
     source: 'stackexchange',
@@ -237,9 +246,29 @@ test('passesCheapPreFilter drops noise/short posts and keeps organizational pain
     body: 'Please post job listings for remote roles and internships here.',
     postedAt: Date.now(),
   });
+  const cliTrap = normalizeItem({
+    id: 'se-cli-1',
+    source: 'stackexchange',
+    sourceDetail: 'Server Fault',
+    url: 'https://serverfault.com/questions/2',
+    title: 'How do I fix sshd_config permission denied after systemctl restart?',
+    body: 'Trying to allow SSH on port 22 after running chmod 777 on my VPS folder and restarting sshd.',
+    postedAt: Date.now(),
+  });
+  const procurementItem = normalizeItem({
+    id: 'proc-1',
+    source: 'procurement',
+    sourceDetail: 'UK Contracts Finder · Software RFP',
+    url: 'https://www.contractsfinder.service.gov.uk/Notice/123',
+    title: 'Automated supplier EDI invoice three-way match portal (GBP 140k)',
+    body: 'Public trust seeking software platform to automate supplier EDI matching.',
+    postedAt: Date.now(),
+  });
 
   assert.equal(passesCheapPreFilter(good), true);
   assert.equal(passesCheapPreFilter(noise), false);
+  assert.equal(passesCheapPreFilter(cliTrap), false);
+  assert.equal(passesCheapPreFilter(procurementItem), true);
 });
 
 test('escapeXmlTagText prevents untrusted text from breaking out of <item> tags', () => {
@@ -316,6 +345,8 @@ test('computeScore follows exact formula and validateAndScoreModelRow sets score
       pain_severity: 99,
       confidence: 1.5,
       topic: 'Compliance Audit Automation Extra',
+      product_idea: 'Automated SOC 2 Okta and Jira evidence reconciler',
+      target_price: '$199-$399/mo',
     },
     map,
     'groq/openai/gpt-oss-120b',
@@ -326,6 +357,11 @@ test('computeScore follows exact formula and validateAndScoreModelRow sets score
   assert.equal(accepted.item.analysis.painSeverity, 5);
   assert.equal(accepted.item.analysis.confidence, 1);
   assert.equal(accepted.item.analysis.topic, 'compliance audit automation');
+  assert.equal(
+    accepted.item.analysis.productIdea,
+    'Automated SOC 2 Okta and Jira evidence reconciler',
+  );
+  assert.equal(accepted.item.analysis.targetPrice, '$199-$399/mo');
   assert.equal(accepted.item.score, 100);
   assert.equal(normalizeTopic('FinOps'), 'finops operations');
 });
@@ -980,11 +1016,310 @@ test('unscored items are retried up to 3 attempts and dropped after 3rd failure,
   assert.equal(out.droppedMaxAttemptsCount, 1);
 });
 
+test('procurement, regulatory, and ecosystems official JSON sources fetch and normalize cleanly', async () => {
+  const now = new Date('2026-12-08T00:00:00Z');
+  const freshIso = '2026-12-06T10:00:00Z';
+  const freshDate = '2026-12-06';
+  const staleDate = '2026-10-01';
+
+  // 1. Procurement: UK Contracts Finder (zero key) + SAM.gov (optional key)
+  const procNoSam = await fetchProcurement(
+    { pageSize: 10 },
+    {
+      now,
+      maxPostAgeDays: 14,
+      env: {},
+      sleepImpl: async () => {},
+      fetchImpl: async (url) => {
+        assert.ok(url.includes('contractsfinder.service.gov.uk'));
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            releases: [
+              {
+                ocid: 'ocds-b5fd17-101',
+                date: freshIso,
+                buyer: { name: 'Department for Transport' },
+                tender: {
+                  id: '11111111-1111-1111-1111-111111111111',
+                  title: 'Automated Freight EDI Reconciliation SaaS Platform',
+                  description: 'Need automated EDI invoice matching and VAT audit reporting.',
+                  value: { amount: 180000, currency: 'GBP' },
+                  classification: { id: '48000000' },
+                  tenderPeriod: { endDate: '2026-12-28T12:00:00Z' },
+                },
+              },
+              {
+                ocid: 'ocds-b5fd17-102',
+                date: freshIso,
+                buyer: { name: 'Local Council' },
+                tender: {
+                  id: '22222222-2222-2222-2222-222222222222',
+                  title: 'Highway Asphalt Resurfacing Contract',
+                  description: 'Road paving services across district B.',
+                  value: { amount: 500000, currency: 'GBP' },
+                  classification: { id: '45233220' },
+                },
+              },
+            ],
+          }),
+        };
+      },
+    },
+  );
+  assert.equal(procNoSam.length, 1);
+  assert.equal(procNoSam[0].source, 'procurement');
+  assert.ok(procNoSam[0].title.includes('GBP 180k'));
+  assert.ok(procNoSam[0]._llmContext.includes('180,000'));
+
+  // With SAM_GOV_API_KEY provided
+  const samHeaders = [];
+  const procWithSam = await fetchProcurement(
+    { ukContractsFinder: false, samGov: true },
+    {
+      now,
+      maxPostAgeDays: 14,
+      env: { SAM_GOV_API_KEY: 'sam_secret_123' },
+      sleepImpl: async () => {},
+      fetchImpl: async (url, init) => {
+        samHeaders.push(init.headers['X-Api-Key']);
+        assert.ok(url.includes('api.sam.gov/opportunities/v2/search'));
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            opportunitiesData: [
+              {
+                noticeId: 'sam-opp-77',
+                title: 'Federal Grant Compliance & Audit Workflow Automation Software',
+                fullParentPathName: 'DEPT OF HEALTH AND HUMAN SERVICES',
+                postedDate: freshDate,
+                responseDeadLine: '2026-12-30',
+                naicsCode: '541511',
+                type: 'Solicitation',
+                uiLink: 'https://sam.gov/opp/sam-opp-77/view',
+              },
+            ],
+          }),
+        };
+      },
+    },
+  );
+  assert.equal(samHeaders[0], 'sam_secret_123');
+  assert.equal(procWithSam.length, 1);
+  assert.equal(procWithSam[0].id, 'proc-sam-sam-opp-77');
+
+  // 2. Regulatory: Federal Register API + CISA KEV JSON
+  const regItems = await fetchRegulatory(
+    { maxItems: 10 },
+    {
+      now,
+      maxPostAgeDays: 14,
+      sleepImpl: async () => {},
+      fetchImpl: async (url) => {
+        if (url.includes('federalregister.gov')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              results: [
+                {
+                  document_number: '2026-24001',
+                  title: 'Mandatory Cybersecurity Incident Reporting for Financial Institutions',
+                  type: 'Rule',
+                  abstract: 'Firms must export machine-readable audit reports within 72 hours.',
+                  html_url: 'https://www.federalregister.gov/documents/2026/12/06/2026-24001/cyber-reporting',
+                  publication_date: freshDate,
+                  effective_on: '2027-02-01',
+                  agencies: [{ name: 'Securities and Exchange Commission' }],
+                },
+                {
+                  document_number: '2026-00001',
+                  title: 'Old expired rule',
+                  html_url: 'https://www.federalregister.gov/documents/old',
+                  publication_date: staleDate,
+                },
+              ],
+            }),
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            vulnerabilities: [
+              {
+                cveID: 'CVE-2026-9999',
+                vendorProject: 'Ivanti',
+                product: 'Connect Secure',
+                vulnerabilityName: 'Auth Bypass Vulnerability',
+                dateAdded: freshDate,
+                shortDescription: 'Remote auth bypass in gateway appliance.',
+                requiredAction: 'Apply vendor patch and rotate tokens.',
+                dueDate: '2026-12-20',
+                knownRansomwareCampaignUse: 'Known',
+              },
+              {
+                cveID: 'CVE-2024-0001',
+                vendorProject: 'Old',
+                product: 'Legacy',
+                dateAdded: staleDate,
+                dueDate: '2024-11-01',
+              },
+            ],
+          }),
+        };
+      },
+    },
+  );
+  assert.equal(regItems.length, 2);
+  assert.equal(regItems[0].source, 'regulatory');
+  assert.equal(regItems[1].id, 'reg-kev-CVE-2026-9999');
+  assert.ok(regItems[1].title.includes('2026-12-20'));
+
+  // 3. Ecosystems: Discourse JSON endpoints (ERPNext / n8n / dbt)
+  const ecoItems = await fetchEcosystems(
+    {
+      sites: [{ name: 'Frappe / ERPNext', baseUrl: 'https://discuss.frappe.io', query: 'VAT' }],
+      maxSitesPerRun: 1,
+      enrichTopN: 1,
+    },
+    {
+      now,
+      maxPostAgeDays: 14,
+      sleepImpl: async () => {},
+      fetchImpl: async (url) => {
+        if (url.includes('/search.json')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              topics: [
+                {
+                  id: 8801,
+                  title: 'Shopify partial refund VAT mismatch in ERPNext multi-company ledger',
+                  slug: 'shopify-vat-mismatch',
+                  posts_count: 2,
+                  like_count: 14,
+                  has_accepted_answer: false,
+                  created_at: freshIso,
+                },
+              ],
+              posts: [{ topic_id: 8801, blurb: 'VAT sync broken', like_count: 14, created_at: freshIso }],
+            }),
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            post_stream: {
+              posts: [
+                { cooked: '<p>We spend 12 hours a month fixing VAT credit memos.</p>' },
+                { cooked: '<p>Would gladly pay $200/mo for a clean connector.</p>' },
+              ],
+            },
+          }),
+        };
+      },
+    },
+  );
+  assert.equal(ecoItems.length, 1);
+  assert.equal(ecoItems[0].source, 'ecosystems');
+  assert.ok(ecoItems[0]._llmContext.includes('$200/mo'));
+});
+
+test('runRealityChecks selects top 3-5 items >= 75, extracts grounded JSON & URLs, and handles errors cleanly', async () => {
+  assert.deepEqual(
+    extractJsonObjectFromText('Here is the check:\n```json\n{"existing_competitors":"A2X ($79/mo)","pricing_cliff_gap":"Drops ERPNext refunds","whitespace_verdict":"underserved"}\n```'),
+    {
+      existing_competitors: 'A2X ($79/mo)',
+      pricing_cliff_gap: 'Drops ERPNext refunds',
+      whitespace_verdict: 'underserved',
+    },
+  );
+
+  assert.deepEqual(
+    extractGroundingUrls({
+      candidates: [
+        {
+          groundingMetadata: {
+            groundingChunks: [
+              { web: { uri: 'https://www.a2xaccounting.com/pricing' } },
+              { web: { uri: 'https://www.a2xaccounting.com/pricing' } },
+              { web: { uri: 'https://webgility.com/pricing' } },
+            ],
+          },
+        },
+      ],
+    }),
+    ['https://www.a2xaccounting.com/pricing', 'https://webgility.com/pricing'],
+  );
+
+  const items = [
+    { id: 's-95', status: 'scored', score: 95, postedAt: '2026-12-06T00:00:00Z', analysis: { topic: 'vat sync', problemSummary: 'P1' } },
+    { id: 's-88', status: 'scored', score: 88, postedAt: '2026-12-06T00:00:00Z', analysis: { topic: 'edi portal', problemSummary: 'P2' } },
+    { id: 's-80', status: 'scored', score: 80, postedAt: '2026-12-06T00:00:00Z', analysis: { topic: 'hipaa logs', problemSummary: 'P3' } },
+    { id: 's-76', status: 'scored', score: 76, postedAt: '2026-12-06T00:00:00Z', analysis: { topic: 'scim audit', problemSummary: 'P4' } },
+    { id: 's-70', status: 'scored', score: 70, postedAt: '2026-12-06T00:00:00Z', analysis: { topic: 'below min', problemSummary: 'P5' } },
+  ];
+
+  const selected = selectTopItemsForRealityCheck(items, { topN: 3, minScore: 75 });
+  assert.deepEqual(selected.map((i) => i.id), ['s-95', 's-88', 's-80']);
+
+  // Missing key skips gracefully
+  const noKey = await runRealityChecks(items, {
+    config: { realityCheck: { enabled: true, topN: 3, minScore: 75 } },
+    env: {},
+  });
+  assert.equal(noKey.checkedCount, 0);
+  assert.equal(noKey.skippedReason, 'missing_gemini_key');
+
+  // Grounded calls run only on top 3, populate marketRealityCheck, and handle partial errors cleanly
+  let callCount = 0;
+  const out = await runRealityChecks(items, {
+    config: { realityCheck: { enabled: true, topN: 3, minScore: 75, delayBetweenCallsMs: 0, maxRetries: 0 } },
+    env: { GEMINI_API_KEY: 'g-key' },
+    sleepImpl: async () => {},
+    generateGroundedImpl: async (_prompt, target) => {
+      callCount++;
+      if (target.id === 's-80') {
+        throw new Error('Transient grounding quota error');
+      }
+      return {
+        text: JSON.stringify({
+          existing_competitors: 'Coupa ($2,500/mo) and Tipalti ($1,200/mo)',
+          pricing_cliff_gap: 'Mid-market ERPs priced out under $500/mo',
+          whitespace_verdict: 'underserved',
+        }),
+        candidates: [
+          {
+            groundingMetadata: {
+              groundingChunks: [{ web: { uri: 'https://tipalti.com/pricing' } }],
+            },
+          },
+        ],
+      };
+    },
+  });
+
+  assert.equal(callCount, 3);
+  assert.equal(out.checkedCount, 2);
+  assert.equal(out.items[0].marketRealityCheck.whitespaceVerdict, 'underserved');
+  assert.deepEqual(out.items[0].marketRealityCheck.sourceUrls, ['https://tipalti.com/pricing']);
+  assert.equal(out.items[2].marketRealityCheck, undefined);
+  assert.equal(out.items[4].marketRealityCheck, undefined);
+});
+
 test('isAllowedSourceUrl and mergeAndRankItems accept new official sources and drop disallowed URL hosts', () => {
   const extraHosts = getAllowedHostsFromConfig({
     sources: {
       discourse: {
         sites: [{ baseUrl: 'https://discuss.elastic.co' }],
+      },
+      ecosystems: {
+        sites: [{ baseUrl: 'https://discuss.frappe.io' }],
       },
     },
   });
@@ -997,6 +1332,11 @@ test('isAllowedSourceUrl and mergeAndRankItems accept new official sources and d
   assert.equal(isAllowedSourceUrl('https://lobste.rs/s/abc123/topic'), true);
   assert.equal(isAllowedSourceUrl('https://dev.to/acme/post-1'), true);
   assert.equal(isAllowedSourceUrl('https://discuss.hashicorp.com/t/topic/1'), true);
+  assert.equal(isAllowedSourceUrl('https://www.contractsfinder.service.gov.uk/Notice/123'), true);
+  assert.equal(isAllowedSourceUrl('https://sam.gov/opp/123/view'), true);
+  assert.equal(isAllowedSourceUrl('https://www.federalregister.gov/documents/2026/12/05/123'), true);
+  assert.equal(isAllowedSourceUrl('https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-1'), true);
+  assert.equal(isAllowedSourceUrl('https://discuss.frappe.io/t/topic/1', extraHosts), true);
   assert.equal(isAllowedSourceUrl('https://discuss.elastic.co/t/topic/1', extraHosts), true);
   assert.equal(isAllowedSourceUrl('https://reddit.com/r/sysadmin/1'), false);
   assert.equal(isAllowedSourceUrl('https://example.com/fake'), false);
@@ -1156,7 +1496,7 @@ test('total time budget stops scoring cleanly when elapsed time exceeds budget',
   assert.equal(out.accepted.length, 0);
 });
 
-test('runPipeline dryRun runs offline from all 7 fixtures without mutating opportunities.json or seen.json', async () => {
+test('runPipeline dryRun runs offline from all 10 fixtures without mutating opportunities.json or seen.json', async () => {
   const oppPath = path.resolve(process.cwd(), 'public/data/opportunities.json');
   const seenPath = path.resolve(process.cwd(), 'miner/seen.json');
   const beforeOpp = await fs.readFile(oppPath, 'utf8');
@@ -1164,8 +1504,12 @@ test('runPipeline dryRun runs offline from all 7 fixtures without mutating oppor
 
   const { summary, dataset } = await runPipeline({ dryRun: true });
   assert.equal(summary.dryRun, true);
-  assert.ok(summary.fetchedTotal >= 8);
-  assert.ok(summary.newAcceptedTotal >= 7);
+  assert.ok(summary.fetchedTotal >= 11);
+  assert.ok(summary.newAcceptedTotal >= 10);
+  assert.ok(summary.realityChecked >= 1);
+  assert.equal(summary.sources.procurement.status, 'ok');
+  assert.equal(summary.sources.regulatory.status, 'ok');
+  assert.equal(summary.sources.ecosystems.status, 'ok');
   assert.equal(summary.sources.github_discussions.status, 'ok');
   assert.equal(summary.sources.lobsters.status, 'ok');
   assert.equal(summary.sources.devto.status, 'ok');
@@ -1183,7 +1527,7 @@ test('runPipeline dryRun runs offline from all 7 fixtures without mutating oppor
   assert.equal(afterSeen, beforeSeen);
 });
 
-test('config.json enforces 14-day fetch cutoff, tiered retention, BizflawBot User-Agent, and tightened sources', async () => {
+test('config.json enforces 14-day fetch cutoff, tiered retention, realityCheck topN 3-5, and new commercial sources', async () => {
   const configPath = path.resolve(process.cwd(), 'miner/config.json');
   const cfg = JSON.parse(await fs.readFile(configPath, 'utf8'));
   assert.match(cfg.userAgent, /^BizflawBot\/1\.0/);
@@ -1191,6 +1535,11 @@ test('config.json enforces 14-day fetch cutoff, tiered retention, BizflawBot Use
   assert.equal(cfg.maxPostAgeDays <= 30 && cfg.maxPostAgeDays > 0, true);
   assert.equal(cfg.retention.below70Days, 15);
   assert.equal(cfg.retention.score80PlusDays, 30);
+  assert.equal(cfg.realityCheck.enabled, true);
+  assert.ok(cfg.realityCheck.topN >= 3 && cfg.realityCheck.topN <= 5);
+  assert.equal(cfg.sources.procurement.enabled, true);
+  assert.equal(cfg.sources.regulatory.enabled, true);
+  assert.equal(cfg.sources.ecosystems.enabled, true);
   assert.deepEqual(cfg.sources.stackexchange.sites, ['workplace', 'pm', 'serverfault', 'security']);
   assert.equal(cfg.sources.stackexchange.maxSitesPerRun, 2);
   assert.equal(cfg.sources.github_discussions.enabled, true);

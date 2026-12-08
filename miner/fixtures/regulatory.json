@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": "reg-fr-2026-990201",
+      "sourceDetail": "Federal Register · Department of Health and Human Services",
+      "url": "https://www.federalregister.gov/documents/2026/12/05/2026-990201/hipaa-audit-log-retention",
+      "title": "Mandatory Continuous Audit Log Verification and Breach Attestation Rule for Healthcare Entities",
+      "body": "Issuing agency: Department of Health and Human Services. Rule stage: Rule. Effective date: 2027-03-01. Covered entities and business associates must maintain tamper-evident API access audit trails across EHR and third-party billing vendors with automated quarterly compliance attestation exports.",
+      "signals": [
+        "Agency: HHS",
+        "Effective date: 2027-03-01"
+      ],
+      "engagement": {
+        "votes": 24,
+        "comments": 1,
+        "isAnswered": false
+      },
+      "postedAt": "2026-12-05T09:00:00Z"
+    }
+  ]
+}

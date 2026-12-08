@@ -154,10 +154,16 @@ export function normalizeItem({
 }
 
 const PAIN_SIGNAL_REGEX =
-  /\b(manual|manually|every week|every month|every day|audit|compliance|soc ?2|hipaa|pci|gdpr|billing|invoice|cost|spend|overage|reconcil\w*|sync\w*|drift|broken|workaround|spreadsheet|excel|csv|export|edi|erp|netsuite|snowflake|procurement|vendor|contractor|offboard\w*|onboard\w*|sso|saml|scim|rbac|latency|timeout|outage|alert fatigue|no good tool|how do (?:you|teams|companies|orgs)|anyone else|struggling|wasting|hours a week)\b/i;
+  /\b(manual|manually|every week|every month|every day|audit|compliance|soc ?2|hipaa|pci|gdpr|finra|sec|cisa|mandate|deadline|effective date|rfp|tender|procurement|contract value|billing|invoice|invoic\w*|vat|tax|cost|spend|overage|reconcil\w*|sync\w*|drift|broken|workaround|spreadsheet|excel|csv|export|edi|erp|netsuite|quickbooks|xero|shopify|hubspot|erpnext|frappe|snowflake|vendor|contractor|offboard\w*|onboard\w*|sso|saml|scim|rbac|multi-entity|multi-tenant|no good tool|how do (?:you|teams|companies|orgs)|anyone else|struggling|wasting|hours a week)\b/i;
 
 const NOISE_REGEX =
-  /\b(who is hiring|looking for work|seeking employment|job posting|for hire|hiring remote|homework|leetcode|hello world|my personal blog|book recommendation|favorite ide|dark mode theme)\b/i;
+  /\b(who is hiring|looking for work|seeking employment|job posting|for hire|hiring remote|homework|leetcode|hello world|my personal blog|hobby project|side project for fun|portfolio website|resume template|student assignment|book recommendation|favorite ide|dark mode theme|dark mode css)\b/i;
+
+const CLI_CONFIG_TRAP_REGEX =
+  /\b(sshd_config|iptables|ufw status|chmod 777|chown -R|apt-get update|systemctl restart|journalctl|\/etc\/fstab|sudoers|mx record|cname record|spf record|dkim|dns propagation|localhost:\d+|segmentation fault|syntaxerror|typeerror: cannot read|uncaught referenceerror)\b/i;
+
+const COMMERCIAL_ANCHOR_REGEX =
+  /\b(compliance|audit|soc ?2|hipaa|pci|gdpr|billing|invoice|reconcil\w*|erp|edi|rfp|tender|procurement|mandate|cisa|multi-entity|multi-tenant|quickbooks|xero|netsuite|shopify|hubspot)\b/i;
 
 export function passesCheapPreFilter(item, preFilterConfig = {}) {
   const minTextLength = preFilterConfig.minTextLength ?? 90;
@@ -171,6 +177,17 @@ export function passesCheapPreFilter(item, preFilterConfig = {}) {
 
   const richCombined = `${item.title} ${item._llmContext || item.excerpt}`;
   if (NOISE_REGEX.test(richCombined)) return false;
+
+  if (
+    CLI_CONFIG_TRAP_REGEX.test(richCombined) &&
+    !COMMERCIAL_ANCHOR_REGEX.test(richCombined)
+  ) {
+    return false;
+  }
+
+  if (item.source === 'procurement' || item.source === 'regulatory') {
+    return true;
+  }
 
   const hasQuestion =
     item.title.includes('?') ||

@@ -46,7 +46,60 @@
     "requestTimeoutMs": 60000,
     "circuitBreakerThreshold": 3
   },
+  "realityCheck": {
+    "enabled": true,
+    "topN": 4,
+    "minScore": 75,
+    "model": "gemini-4-hydrogen",
+    "delayBetweenCallsMs": 1500,
+    "maxRetries": 1
+  },
   "sources": {
+    "procurement": {
+      "enabled": true,
+      "ukContractsFinder": true,
+      "samGov": true,
+      "lookbackDays": 14,
+      "pageSize": 25,
+      "maxItems": 30,
+      "delayBetweenRequestsMs": 500
+    },
+    "regulatory": {
+      "enabled": true,
+      "federalRegister": true,
+      "cisaKev": true,
+      "federalRegisterTerm": "compliance OR reporting OR cybersecurity OR healthcare OR privacy OR audit",
+      "federalRegisterPerPage": 15,
+      "maxKevItems": 10,
+      "lookbackDays": 14,
+      "maxItems": 25,
+      "delayBetweenRequestsMs": 400
+    },
+    "ecosystems": {
+      "enabled": true,
+      "sites": [
+        {
+          "name": "Frappe / ERPNext",
+          "baseUrl": "https://discuss.frappe.io",
+          "query": "VAT OR reconcile OR EDI OR payroll OR multi-company OR QuickBooks"
+        },
+        {
+          "name": "n8n Community",
+          "baseUrl": "https://community.n8n.io",
+          "query": "QuickBooks OR Xero OR Shopify OR HubSpot OR NetSuite OR sync OR audit"
+        },
+        {
+          "name": "dbt Community",
+          "baseUrl": "https://discourse.getdbt.com",
+          "query": "Snowflake cost OR multi-tenant OR governance OR audit OR compliance"
+        }
+      ],
+      "maxSitesPerRun": 2,
+      "lookbackDays": 14,
+      "maxItems": 30,
+      "enrichTopN": 6,
+      "delayBetweenRequestsMs": 800
+    },
     "stackexchange": {
       "enabled": true,
       "sites": [
@@ -161,5 +214,5 @@
       "delayBetweenRequestsMs": 800
     }
   },
-  "sourcesNote": "Public technical and operational discussions sampled via official APIs and public JSON feeds (Stack Exchange, Hacker News Algolia, GitHub Issues & Discussions, Lobste.rs, Dev.to, and Discourse)."
+  "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse."
 }

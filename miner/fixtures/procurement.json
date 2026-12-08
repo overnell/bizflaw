@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": "proc-ukcf-990101",
+      "sourceDetail": "UK Contracts Finder · Software RFP",
+      "url": "https://www.contractsfinder.service.gov.uk/Notice/990101-supplier-edi-portal",
+      "title": "Automated Supplier EDI & Invoice Three-Way Match Portal (GBP 145k)",
+      "body": "Buyer organization: NHS Midlands Procurement Trust. Estimated contract value: GBP 145,000. Submission deadline: 2026-12-22. Seeking a standalone software platform to ingest supplier PDF/EDI invoices, match against purchase orders in Oracle ERP, and flag VAT discrepancies before payment runs.",
+      "signals": [
+        "Estimated contract value: GBP 145,000",
+        "Active procurement tender with budget approved"
+      ],
+      "engagement": {
+        "votes": 25,
+        "comments": 2,
+        "isAnswered": false
+      },
+      "postedAt": "2026-12-06T10:00:00Z"
+    }
+  ]
+}

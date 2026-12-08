@@ -1,5 +1,53 @@
 [
   {
+    "id": "proc-ukcf-990101",
+    "is_business_problem": true,
+    "problem_summary": "Public sector and wholesale finance teams manually match supplier PDF and EDI invoices against ERP purchase orders to catch VAT errors.",
+    "affected_role": "Accounts Payable Manager",
+    "buyer_role": "Finance Director / Head of Procurement",
+    "org_size_signal": "enterprise",
+    "pain_severity": 5,
+    "budget_signal": "explicit",
+    "existing_workaround": "Manual PDF and spreadsheet three-way matching before payment runs",
+    "topic": "supplier invoice automation",
+    "consulting_angle": "Implement automated OCR/EDI invoice three-way matching middleware for ERP payables.",
+    "product_idea": "Standalone PDF/EDI three-way PO matching and VAT discrepancy guard for mid-market ERPs",
+    "target_price": "$249-$499/mo",
+    "confidence": 0.94
+  },
+  {
+    "id": "reg-fr-2026-990201",
+    "is_business_problem": true,
+    "problem_summary": "Healthcare entities and billing vendors must maintain tamper-evident API access logs and quarterly HIPAA breach attestations before the deadline.",
+    "affected_role": "Healthcare Compliance Officer",
+    "buyer_role": "VP Compliance / CIO",
+    "org_size_signal": "enterprise",
+    "pain_severity": 5,
+    "budget_signal": "explicit",
+    "existing_workaround": "Ad-hoc database log exports and manual quarterly spreadsheets",
+    "topic": "healthcare audit compliance",
+    "consulting_angle": "Deploy immutable EHR API audit logging and automated quarterly attestation packs.",
+    "product_idea": "Turnkey HIPAA EHR API audit-trail collector and quarterly attestation exporter",
+    "target_price": "$199-$499/mo",
+    "confidence": 0.92
+  },
+  {
+    "id": "eco-discuss-frappe-io-990301",
+    "is_business_problem": true,
+    "problem_summary": "Multi-entity e-commerce finance teams spend 14 hours monthly fixing Shopify refund VAT journals inside ERP accounting ledgers.",
+    "affected_role": "Multi-Entity Bookkeeper",
+    "buyer_role": "Head of Finance / Controller",
+    "org_size_signal": "department",
+    "pain_severity": 5,
+    "budget_signal": "explicit",
+    "existing_workaround": "Monthly manual CSV exports and Zapier scripts that break on partial refunds",
+    "topic": "multi-entity vat sync",
+    "consulting_angle": "Deploy automated Shopify-to-ERP partial refund and reverse-charge VAT reconciliation.",
+    "product_idea": "Multi-entity Shopify payout, credit-memo, and reverse-charge VAT sync bridge for ERPs",
+    "target_price": "$149-$299/mo",
+    "confidence": 0.91
+  },
+  {
     "id": "se-security-990001",
     "is_business_problem": true,
     "problem_summary": "Security teams spend 25 hours quarterly manually cross-checking Okta offboarding logs against Jira tickets for audit compliance.",
@@ -11,6 +59,8 @@
     "existing_workaround": "Manual quarterly Okta CSV exports matched against Jira tickets",
     "topic": "compliance audit automation",
     "consulting_angle": "Deploy automated Okta-to-Jira access revocation evidence collectors.",
+    "product_idea": "Continuous Okta-to-Jira offboarding evidence reconciler for SOC 2 auditors",
+    "target_price": "$149-$349/mo",
     "confidence": 0.9
   },
   {
@@ -25,6 +75,8 @@
     "existing_workaround": "Weekly manual CSV variance spreadsheets",
     "topic": "erp supply sync",
     "consulting_angle": "Build automated 3PL-to-NetSuite exception reconciliation middleware.",
+    "product_idea": "Automated 3PL shipment-to-NetSuite invoice variance detector and journal poster",
+    "target_price": "$199-$449/mo",
     "confidence": 0.85
   },
   {
@@ -39,6 +91,8 @@
     "existing_workaround": "none",
     "topic": "cloud warehouse billing",
     "consulting_angle": "Implement per-tenant Snowflake query cost caps and routing alerts.",
+    "product_idea": "Per-tenant Snowflake query cost governor and noisy-neighbor circuit breaker",
+    "target_price": "$249-$499/mo",
     "confidence": 0.88
   },
   {
@@ -53,6 +107,8 @@
     "existing_workaround": "Friday Python export scripts plus an $18k/yr governance add-on",
     "topic": "identity offboarding audit",
     "consulting_angle": "Build automated cross-IdP contractor revocation and SOC 2 reconciliation.",
+    "product_idea": "Automated cross-IdP contractor revocation verifier and stale-seat alert engine",
+    "target_price": "$149-$399/mo",
     "confidence": 0.91
   },
   {
@@ -67,6 +123,8 @@
     "existing_workaround": "Manual drift triage after commercial tools failed cross-account SCPs",
     "topic": "infrastructure drift compliance",
     "consulting_angle": "Implement cross-account AWS SCP-aware drift detection and remediation.",
+    "product_idea": "SCP-aware multi-account AWS infrastructure drift scanner and audit reporter",
+    "target_price": "$199-$499/mo",
     "confidence": 0.86
   },
   {
@@ -81,6 +139,8 @@
     "existing_workaround": "Friday CSV VAT reconciliation spreadsheets",
     "topic": "payment erp reconciliation",
     "consulting_angle": "Automate Stripe multi-currency payout and VAT journal sync to NetSuite.",
+    "product_idea": "Stripe multi-currency fee and VAT payout-to-NetSuite automated journal bridge",
+    "target_price": "$149-$349/mo",
     "confidence": 0.89
   },
   {
@@ -95,6 +155,8 @@
     "existing_workaround": "Monthly manual JSON exports and screenshots rejected by auditors",
     "topic": "workspace rbac governance",
     "consulting_angle": "Deploy automated workspace RBAC entitlement snapshots for compliance.",
+    "product_idea": "Scheduled Terraform workspace RBAC permission snapshot and auditor evidence exporter",
+    "target_price": "$99-$299/mo",
     "confidence": 0.87
   },
   {
@@ -109,6 +171,8 @@
     "existing_workaround": "none",
     "topic": "editor themes",
     "consulting_angle": "none",
+    "product_idea": "none",
+    "target_price": "none",
     "confidence": 0.1
   }
 ]

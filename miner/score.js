@@ -39,6 +39,8 @@ const GEMINI_RESPONSE_SCHEMA = {
       existing_workaround: { type: 'STRING' },
       topic: { type: 'STRING' },
       consulting_angle: { type: 'STRING' },
+      product_idea: { type: 'STRING' },
+      target_price: { type: 'STRING' },
       confidence: { type: 'NUMBER' },
     },
     required: [
@@ -53,6 +55,8 @@ const GEMINI_RESPONSE_SCHEMA = {
       'existing_workaround',
       'topic',
       'consulting_angle',
+      'product_idea',
+      'target_price',
       'confidence',
     ],
   },
@@ -149,6 +153,11 @@ export function validateAndScoreModelRow(rawRow, candidateById, scoredBy) {
 
   const problemSummary = capWords(rawRow.problem_summary, 25);
   const consultingAngle = capWords(rawRow.consulting_angle, 20);
+  const productIdea = capWords(rawRow.product_idea, 18);
+  const targetPrice = String(rawRow.target_price ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60);
   const affectedRole = String(rawRow.affected_role ?? '').trim() || 'Unknown';
   const buyerRole = String(rawRow.buyer_role ?? '').trim() || 'Unknown';
   const existingWorkaround =
@@ -193,6 +202,8 @@ export function validateAndScoreModelRow(rawRow, candidateById, scoredBy) {
       existingWorkaround,
       topic,
       consultingAngle,
+      ...(productIdea ? { productIdea } : {}),
+      ...(targetPrice ? { targetPrice } : {}),
       confidence,
     },
     score,

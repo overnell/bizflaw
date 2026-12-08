@@ -43,17 +43,25 @@ Used automatically whenever Gemini hits rate limits, daily quotas, or transient 
 
 #### A. Zero-Key Official JSON Sources (Work Out of the Box!)
 These sources require **no API key and no registration**:
-- **Hacker News Algolia API** (`https://hn.algolia.com/api/v1`): Searches recent Ask HN posts & comments plus top child replies via `/items/:id`.
-- **Lobste.rs JSON Feeds** (`https://lobste.rs/t/<tag>.json` + `<thread>.json`): Samples high-signal engineering/operations tags (`devops`, `practices`, `security`, `scaling`, `databases`) and top thread replies.
-- **Dev.to / Forem API** (`https://dev.to/api/articles` + `/api/comments`): Pulls recent articles & comments across `devops`, `security`, `architecture`, `cloud`, and `saas`.
-- **Discourse Community JSON APIs** (`/search.json` + `/t/<id>.json`): Queries public enterprise infrastructure/workflow Discourse forums (`discuss.hashicorp.com`, `community.cloudflare.com`, `discuss.kubernetes.io`).
+- **UK Contracts Finder OCDS API** (`https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search`): Active public-sector software, EDI, portal, and automation RFPs with buyer names and real contract values.
+- **Federal Register API** (`https://www.federalregister.gov/api/v1/documents.json`): New healthcare, privacy, security, and reporting rules/mandates creating compliance deadlines.
+- **CISA KEV Catalog JSON** (`https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`): Newly added exploited vulnerabilities with mandatory federal remediation due dates.
+- **Paid Software Ecosystems** (`discuss.frappe.io`, `community.n8n.io`, `discourse.getdbt.com`): Public Discourse JSON endpoints capturing VAT, multi-entity accounting, EDI, QuickBooks/Xero/Shopify/HubSpot sync, and warehouse billing gaps.
+- **Hacker News Algolia API** (`https://hn.algolia.com/api/v1`), **Lobste.rs JSON Feeds**, **Dev.to / Forem API**, and **Discourse Infrastructure Forums** (`discuss.hashicorp.com`, `community.cloudflare.com`, `discuss.kubernetes.io`).
 
-#### B. GitHub Issues REST + GitHub Discussions GraphQL (`GITHUB_TOKEN` — Automatic)
+#### B. SAM.gov Federal Procurement API (`SAM_GOV_API_KEY` — Optional, Free)
+Without a key, `procurement` still fetches UK Contracts Finder RFPs automatically and skips SAM.gov cleanly. To include US Federal IT/software RFPs:
+1. Create a free account at [SAM.gov](https://sam.gov) (via Login.gov).
+2. Open your **Profile** → **Account Details** → click **Generate API Key** (under Public API Key).
+3. In your GitHub repository, open **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+   - Name: `SAM_GOV_API_KEY` · Value: paste your key.
+
+#### C. GitHub Issues REST + GitHub Discussions GraphQL (`GITHUB_TOKEN` — Automatic)
 - Inside GitHub Actions, `GITHUB_TOKEN` is **created automatically by GitHub** and passed in `.github/workflows/radar.yml`—no setup needed.
 - It powers both **GitHub Issues** (`/search/issues` + issue comments) and **GitHub Discussions GraphQL** (`https://api.github.com/graphql`, pulling OP + upvote counts + answered status + top 3 comments in one query).
 - **Running locally**: Create a free fine-grained or classic read-only Personal Access Token (`public_repo` / read-only public access) at **GitHub → Settings → Developer settings → Personal access tokens**, and pass `GITHUB_TOKEN=ghp_... npm run miner`.
 
-#### C. Stack Exchange API (`STACKEXCHANGE_KEY` — Optional, Free Quota Boost)
+#### D. Stack Exchange API (`STACKEXCHANGE_KEY` — Optional, Free Quota Boost)
 Without a key, Stack Exchange allows ~300 requests/day shared across GitHub Actions IPs (which can trigger `throttle_violation`). Registering a free app key raises your quota to **10,000 requests/day**:
 1. Open [Stack Apps — Register For An App Key](https://stackapps.com/apps/oauth/register) and sign in with your Stack Exchange account.
 2. Fill in:
@@ -66,20 +74,10 @@ Without a key, Stack Exchange allows ~300 requests/day shared across GitHub Acti
 
 ---
 
-### 4. High-Value Sources You Can Add to `miner/config.json` (No HTML Scraping)
+### 4. Productizability Gate & Automated Market Reality Check
 
-To find even stronger B2B/productizable pain points (vendor failures, billing bugs, compliance bottlenecks, manual spreadsheet workarounds), add these clean official JSON/API targets in `miner/config.json`:
-
-1. **Add High-Signal Discourse Forums** under `sources.discourse.sites` (any Discourse forum supports `/search.json` + `/t/<id>.json` with zero API keys):
-   - **Frappe / ERPNext** (`https://discuss.frappe.io`) — Accounting, inventory, EDI, payroll, and ERP migration gaps (`query: "reconcile OR payroll OR invoice OR manual OR compliance"`).
-   - **Elastic Community** (`https://discuss.elastic.co`) — Log retention cost, SIEM alert fatigue, RBAC/audit exports (`query: "cost OR RBAC OR audit OR manual OR billing"`).
-   - **dbt Community** (`https://discourse.getdbt.com`) — Warehouse spend, Snowflake/BigQuery cost attribution, governance (`query: "Snowflake OR cost OR governance OR manual"`).
-   - **Nextcloud Help** (`https://help.nextcloud.com`) — Enterprise SSO/SAML, compliance retention, file-sync pain (`query: "SAML OR SCIM OR compliance OR audit"`).
-2. **Target Specific B2B SaaS / Infra GitHub Repos** in `sources.github_discussions.queries` or `sources.github.queries` using `repo:owner/name` (e.g., `repo:airbytehq/airbyte`, `repo:PostHog/posthog`, `repo:n8n-io/n8n`, `repo:metabase/metabase`, `repo:supabase/supabase`, `repo:langfuse/langfuse`).
-3. **Public Regulatory / Procurement / Security Feeds (Future Zero-Key JSON Extensions)**:
-   - **CISA Known Exploited Vulnerabilities (KEV) JSON** (`https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`) — compliance & patch automation urgency.
-   - **Federal Register API** (`https://www.federalregister.gov/api/v1/documents.json`) — new HIPAA/SEC/FINRA/privacy compliance rules creating immediate enterprise software demand.
-   - **SAM.gov / Municipal Procurement Feeds** — recurring agency/enterprise workflow gaps with explicit budgets.
+- **Strict B2B Filter**: Pre-filters drop server/CLI config troubleshooting and solo-creator/hobbyist posts. The LLM scorer only accepts opportunities that pass: *"Could 100+ companies pay $50–$500/mo for a standalone tool or integration that eliminates this exact workflow?"* and generates a `productIdea` and `targetPrice`.
+- **Competitor & Pricing Reality Check (Top 3–5 Items/Run)**: Uses your existing `GEMINI_API_KEY` with **Gemini Google Search Grounding** (`gemini-4-hydrogen` + `googleSearch`) on the top newly scored items (`score >= 75`) to check live competitors, real pricing, pricing cliffs/feature gaps, and classify each as `Whitespace`, `Underserved Gap`, or `Crowded Market`.
 
 ---
 
@@ -94,7 +92,7 @@ To find even stronger B2B/productizable pain points (vendor failures, billing bu
 
 ## Freshness, Context & Retention Policy (`/miner/config.json`)
 
-- **Strict 14-Day Fetch Cutoff (`maxPostAgeDays: 14`)**: Every source filters by original creation date (`sort: 'creation'` on Stack Exchange, `created_at` post-fetch guard across all 7 sources) so years-old bumped threads never burn LLM quota.
+- **Strict 14-Day Fetch Cutoff (`maxPostAgeDays: 14`)**: Every source filters by original creation date (`sort: 'creation'` on Stack Exchange, `created_at` post-fetch guard across all 10 sources) so years-old bumped threads never burn LLM quota.
 - **Richer Ephemeral LLM Context + Engagement Signals**: Up to ~1,200 characters of post body + top 2–3 replies plus vote count, comment count, and solved/accepted-answer status are sent to the LLM during scoring (while stored records in `/public/data/opportunities.json` strip ephemeral fields and keep only `<= 300`-character plain-text excerpts with zero author names).
 - **Tiered Board Retention (`retention`)**:
   - Score `< 70` (or `unscored`): retained for **15 days**.
@@ -109,7 +107,7 @@ To find even stronger B2B/productizable pain points (vendor failures, billing bu
 npm install
 npm run dev                  # Static dashboard on http://localhost:3000
 npm run build                # Build static site into /dist
-npm run miner:dry            # Offline dry-run across all 7 source fixtures
+npm run miner:dry            # Offline dry-run across all 10 source fixtures
 GEMINI_API_KEY=... npm run miner
 node --test miner/miner.test.js
 npx tsx --test src/utils/radarLogic.test.ts

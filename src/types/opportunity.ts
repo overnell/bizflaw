@@ -5,7 +5,10 @@ export type OpportunitySource =
   | 'github_discussions'
   | 'lobsters'
   | 'devto'
-  | 'discourse';
+  | 'discourse'
+  | 'procurement'
+  | 'regulatory'
+  | 'ecosystems';
 
 export type OpportunityStatus = 'scored' | 'unscored';
 
@@ -18,6 +21,18 @@ export type OrgSizeSignal =
 
 export type BudgetSignal = 'none' | 'implied' | 'explicit';
 
+export type WhitespaceVerdict = 'whitespace' | 'underserved' | 'crowded';
+
+export type WhitespaceFilter = 'all' | 'checked' | WhitespaceVerdict;
+
+export interface MarketRealityCheck {
+  existingCompetitors: string;
+  pricingCliffGap: string;
+  whitespaceVerdict: WhitespaceVerdict;
+  checkedAt: string;
+  sourceUrls?: string[];
+}
+
 export interface OpportunityAnalysis {
   problemSummary: string;
   affectedRole: string;
@@ -28,6 +43,8 @@ export interface OpportunityAnalysis {
   existingWorkaround: string;
   topic: string;
   consultingAngle: string;
+  productIdea?: string;
+  targetPrice?: string;
   confidence: number;
 }
 
@@ -44,6 +61,7 @@ export interface OpportunityItem {
   scoredBy?: string;
   scoringAttempts?: number;
   analysis: OpportunityAnalysis;
+  marketRealityCheck?: MarketRealityCheck;
   score: number;
 }
 
@@ -69,6 +87,7 @@ export interface FilterState {
   source: 'all' | OpportunitySource;
   topic: string;
   orgSize: 'all' | OrgSizeSignal;
+  whitespace: WhitespaceFilter;
   minScore: number;
   dateRange: DateRangeFilter;
   scoredOnly: boolean;

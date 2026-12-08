@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, Star, X } from 'lucide-react';
-import type { OpportunityItem } from '../types/opportunity';
-import { buildBriefSeed, formatSourceLabel } from '../utils/radarLogic';
+import type { OpportunityItem, WhitespaceVerdict } from '../types/opportunity';
+import {
+  buildBriefSeed,
+  formatSourceLabel,
+  formatWhitespaceLabel,
+} from '../utils/radarLogic';
 
 interface DetailDrawerProps {
   item: OpportunityItem | null;
@@ -23,6 +27,17 @@ function formatIsoDate(iso: string): string {
 function capitalizeWord(str: string): string {
   if (!str) return '';
   return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function getVerdictColorClass(verdict: WhitespaceVerdict): string {
+  switch (verdict) {
+    case 'whitespace':
+      return 'text-emerald-700 dark:text-emerald-400';
+    case 'underserved':
+      return 'text-blue-700 dark:text-blue-400';
+    case 'crowded':
+      return 'text-amber-700 dark:text-amber-400';
+  }
 }
 
 export function DetailDrawer({
@@ -235,12 +250,93 @@ export function DetailDrawer({
 
           <section className="border-t border-slate-200 pt-5 dark:border-slate-800">
             <h3 className="font-display text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-              Consulting angle
+              Consulting & build angle
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-900 dark:text-slate-100">
               {item.analysis.consultingAngle}
             </p>
+            {(item.analysis.productIdea || item.analysis.targetPrice) && (
+              <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 rounded-md border border-slate-200 bg-slate-50 p-3.5 text-sm sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-950">
+                {item.analysis.productIdea && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs text-slate-500 dark:text-slate-400">
+                      Standalone product idea
+                    </dt>
+                    <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
+                      {item.analysis.productIdea}
+                    </dd>
+                  </div>
+                )}
+                {item.analysis.targetPrice && (
+                  <div>
+                    <dt className="text-xs text-slate-500 dark:text-slate-400">
+                      Target price band
+                    </dt>
+                    <dd className="mt-0.5 font-mono font-medium tabular-nums text-slate-900 dark:text-slate-100">
+                      {item.analysis.targetPrice}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            )}
           </section>
+
+          {item.marketRealityCheck && (
+            <section className="border-t border-slate-200 pt-5 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                  Competitor & pricing reality check
+                </h3>
+                <span
+                  className={`text-xs font-semibold ${getVerdictColorClass(
+                    item.marketRealityCheck.whitespaceVerdict,
+                  )}`}
+                >
+                  {formatWhitespaceLabel(item.marketRealityCheck.whitespaceVerdict)}
+                </span>
+              </div>
+              <dl className="mt-3 space-y-3 text-sm">
+                <div>
+                  <dt className="text-xs text-slate-500 dark:text-slate-400">
+                    Existing solutions & pricing
+                  </dt>
+                  <dd className="mt-0.5 leading-relaxed text-slate-800 dark:text-slate-200">
+                    {item.marketRealityCheck.existingCompetitors}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-slate-500 dark:text-slate-400">
+                    Pricing cliff or feature gap
+                  </dt>
+                  <dd className="mt-0.5 leading-relaxed text-slate-800 dark:text-slate-200">
+                    {item.marketRealityCheck.pricingCliffGap}
+                  </dd>
+                </div>
+              </dl>
+              {item.marketRealityCheck.sourceUrls &&
+                item.marketRealityCheck.sourceUrls.length > 0 && (
+                  <div className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span>Grounded sources: </span>
+                    {item.marketRealityCheck.sourceUrls.map((sourceUrl, idx) => (
+                      <span key={sourceUrl}>
+                        {idx > 0 && ' · '}
+                        <a
+                          href={sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-slate-800 dark:hover:text-slate-200"
+                        >
+                          Source {idx + 1}
+                        </a>
+                      </span>
+                    ))}
+                    <span className="ml-2 font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                      (checked {formatIsoDate(item.marketRealityCheck.checkedAt)})
+                    </span>
+                  </div>
+                )}
+            </section>
+          )}
 
           <section className="border-t border-slate-200 pt-5 dark:border-slate-800">
             <h3 className="font-display text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">

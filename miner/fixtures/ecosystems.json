@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "siteKey": "discuss-frappe-io",
+      "siteName": "Frappe / ERPNext",
+      "topicId": 990301,
+      "url": "https://discuss.frappe.io/t/multi-entity-vat-reconciliation-xero-shopify/990301",
+      "title": "Multi-entity UK/EU VAT return reconciliation across Shopify payouts and ERPNext fails on refunds",
+      "body": "Our accounting team runs 6 European entities on Shopify and ERPNext. Every month-end we manually export CSVs and spend 14 hours fixing reverse-charge VAT journals and partial refund fee mismatches because off-the-shelf connectors either drop credit notes or cost $1,800/mo on enterprise tiers.",
+      "top_replies": [
+        "Same problem across 12 client companies at our bookkeeping practice—we would happily pay $200/mo per workspace for clean automated reconciliation.",
+        "Tried Zapier and Make but partial refunds and multi-currency FX fees break every single month."
+      ],
+      "votes": 19,
+      "comments": 4,
+      "hasAcceptedAnswer": false,
+      "createdAt": "2026-12-06T14:30:00Z"
+    }
+  ]
+}

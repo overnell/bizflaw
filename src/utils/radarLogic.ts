@@ -9,6 +9,8 @@ import type {
   SortOption,
   TopicSummary,
   ViewTab,
+  WhitespaceFilter,
+  WhitespaceVerdict,
 } from '../types/opportunity';
 
 export const DEFAULT_FILTERS: FilterState = {
@@ -16,6 +18,7 @@ export const DEFAULT_FILTERS: FilterState = {
   source: 'all',
   topic: 'all',
   orgSize: 'all',
+  whitespace: 'all',
   minScore: 0,
   dateRange: 'all',
   scoredOnly: true,
@@ -30,6 +33,9 @@ const VALID_SOURCES = new Set<OpportunitySource>([
   'lobsters',
   'devto',
   'discourse',
+  'procurement',
+  'regulatory',
+  'ecosystems',
 ]);
 
 const VALID_ORG_SIZES = new Set<OrgSizeSignal>([
@@ -38,6 +44,14 @@ const VALID_ORG_SIZES = new Set<OrgSizeSignal>([
   'department',
   'enterprise',
   'unknown',
+]);
+
+const VALID_WHITESPACE_FILTERS = new Set<WhitespaceFilter>([
+  'all',
+  'checked',
+  'whitespace',
+  'underserved',
+  'crowded',
 ]);
 
 const VALID_DATE_RANGES = new Set<DateRangeFilter>(['all', '7d', '30d', '90d']);
@@ -144,6 +158,16 @@ export function filterAndSortItems(
     if (filters.orgSize !== 'all' && item.analysis.orgSizeSignal !== filters.orgSize) {
       return false;
     }
+    if (filters.whitespace === 'checked' && !item.marketRealityCheck) {
+      return false;
+    }
+    if (
+      filters.whitespace !== 'all' &&
+      filters.whitespace !== 'checked' &&
+      item.marketRealityCheck?.whitespaceVerdict !== filters.whitespace
+    ) {
+      return false;
+    }
     if (item.score < filters.minScore) {
       return false;
     }
@@ -164,6 +188,10 @@ export function filterAndSortItems(
         item.analysis.topic,
         item.analysis.existingWorkaround,
         item.analysis.consultingAngle,
+        item.analysis.productIdea ?? '',
+        item.analysis.targetPrice ?? '',
+        item.marketRealityCheck?.existingCompetitors ?? '',
+        item.marketRealityCheck?.pricingCliffGap ?? '',
       ]
         .join(' ')
         .toLowerCase();
@@ -248,6 +276,7 @@ export function parseStateFromSearch(search: string): UrlState {
   const params = new URLSearchParams(search);
   const rawSource = params.get('source') ?? 'all';
   const rawOrg = params.get('org') ?? 'all';
+  const rawWs = params.get('ws') ?? 'all';
   const rawDate = params.get('range') ?? 'all';
   const rawSort = params.get('sort') ?? 'score_desc';
   const rawMin = Number(params.get('min') ?? '0');
@@ -259,6 +288,11 @@ export function parseStateFromSearch(search: string): UrlState {
     : 'all';
   const orgSize: FilterState['orgSize'] = VALID_ORG_SIZES.has(rawOrg as OrgSizeSignal)
     ? (rawOrg as OrgSizeSignal)
+    : 'all';
+  const whitespace: WhitespaceFilter = VALID_WHITESPACE_FILTERS.has(
+    rawWs as WhitespaceFilter,
+  )
+    ? (rawWs as WhitespaceFilter)
     : 'all';
   const dateRange: DateRangeFilter = VALID_DATE_RANGES.has(rawDate as DateRangeFilter)
     ? (rawDate as DateRangeFilter)
@@ -280,6 +314,7 @@ export function parseStateFromSearch(search: string): UrlState {
       source,
       topic: params.get('topic') ?? 'all',
       orgSize,
+      whitespace,
       minScore,
       dateRange,
       scoredOnly: params.get('scored') !== '0',
@@ -298,6 +333,7 @@ export function serializeStateToSearch(state: UrlState): string {
   if (filters.source !== 'all') params.set('source', filters.source);
   if (filters.topic !== 'all') params.set('topic', filters.topic);
   if (filters.orgSize !== 'all') params.set('org', filters.orgSize);
+  if (filters.whitespace !== 'all') params.set('ws', filters.whitespace);
   if (filters.minScore > 0) params.set('min', String(filters.minScore));
   if (filters.dateRange !== 'all') params.set('range', filters.dateRange);
   if (!filters.scoredOnly) params.set('scored', '0');
@@ -325,13 +361,32 @@ export function formatSourceLabel(source: OpportunitySource): string {
       return 'Dev.to';
     case 'discourse':
       return 'Discourse';
+    case 'procurement':
+      return 'RFP & Procurement';
+    case 'regulatory':
+      return 'Compliance & Mandates';
+    case 'ecosystems':
+      return 'Paid Ecosystems';
     default:
       return String(source);
   }
 }
 
+export function formatWhitespaceLabel(verdict: WhitespaceVerdict): string {
+  switch (verdict) {
+    case 'whitespace':
+      return 'Whitespace';
+    case 'underserved':
+      return 'Underserved Gap';
+    case 'crowded':
+      return 'Crowded Market';
+    default:
+      return String(verdict);
+  }
+}
+
 export function buildBriefSeed(item: OpportunityItem): string {
-  return [
+  const lines = [
     `PROBLEM (${item.score}/100 · ${item.analysis.topic}):`,
     item.analysis.problemSummary,
     '',
@@ -343,10 +398,34 @@ export function buildBriefSeed(item: OpportunityItem): string {
     '',
     `CONSULTING ANGLE:`,
     item.analysis.consultingAngle,
+  ];
+
+  if (item.analysis.productIdea || item.analysis.targetPrice) {
+    lines.push(
+      '',
+      `PRODUCT SPEC:`,
+      `${item.analysis.productIdea ?? 'Standalone integration'}${
+        item.analysis.targetPrice ? ` (${item.analysis.targetPrice})` : ''
+      }`,
+    );
+  }
+
+  if (item.marketRealityCheck) {
+    lines.push(
+      '',
+      `MARKET REALITY CHECK (${formatWhitespaceLabel(item.marketRealityCheck.whitespaceVerdict)}):`,
+      `Competitors: ${item.marketRealityCheck.existingCompetitors}`,
+      `Pricing/Feature Gap: ${item.marketRealityCheck.pricingCliffGap}`,
+    );
+  }
+
+  lines.push(
     '',
     `EVIDENCE (${formatSourceLabel(item.source)} — ${item.sourceDetail}):`,
     item.url,
-  ].join('\n');
+  );
+
+  return lines.join('\n');
 }
 
 function escapeCsvCell(value: string | number): string {
@@ -377,6 +456,11 @@ export function exportToCsv(items: OpportunityItem[]): string {
     'url',
     'existingWorkaround',
     'consultingAngle',
+    'productIdea',
+    'targetPrice',
+    'whitespaceVerdict',
+    'existingCompetitors',
+    'pricingCliffGap',
   ];
 
   const rows = items.map((item) =>
@@ -399,6 +483,11 @@ export function exportToCsv(items: OpportunityItem[]): string {
       item.url,
       item.analysis.existingWorkaround,
       item.analysis.consultingAngle,
+      item.analysis.productIdea ?? '',
+      item.analysis.targetPrice ?? '',
+      item.marketRealityCheck?.whitespaceVerdict ?? '',
+      item.marketRealityCheck?.existingCompetitors ?? '',
+      item.marketRealityCheck?.pricingCliffGap ?? '',
     ]
       .map(escapeCsvCell)
       .join(','),

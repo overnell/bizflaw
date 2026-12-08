@@ -9,12 +9,14 @@ import {
   exportToJson,
   filterAndSortItems,
   formatSourceLabel,
+  formatWhitespaceLabel,
   groupItemsByTopic,
   isDataStale,
   parseStateFromSearch,
   serializeStateToSearch,
   validateDataset,
 } from './radarLogic';
+import type { OpportunityItem } from '../types/opportunity';
 
 const fixturePath = path.resolve(process.cwd(), 'public/data/opportunities.json');
 const rawFixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
@@ -34,7 +36,7 @@ test('live dataset validates and contains items with excerpts <= 300 chars', () 
   }
 });
 
-test('formatSourceLabel supports all official sources cleanly', () => {
+test('formatSourceLabel and formatWhitespaceLabel support all official sources and verdicts cleanly', () => {
   assert.equal(formatSourceLabel('hackernews'), 'Hacker News');
   assert.equal(formatSourceLabel('stackexchange'), 'Stack Exchange');
   assert.equal(formatSourceLabel('github'), 'GitHub Issues');
@@ -42,6 +44,12 @@ test('formatSourceLabel supports all official sources cleanly', () => {
   assert.equal(formatSourceLabel('lobsters'), 'Lobste.rs');
   assert.equal(formatSourceLabel('devto'), 'Dev.to');
   assert.equal(formatSourceLabel('discourse'), 'Discourse');
+  assert.equal(formatSourceLabel('procurement'), 'RFP & Procurement');
+  assert.equal(formatSourceLabel('regulatory'), 'Compliance & Mandates');
+  assert.equal(formatSourceLabel('ecosystems'), 'Paid Ecosystems');
+  assert.equal(formatWhitespaceLabel('whitespace'), 'Whitespace');
+  assert.equal(formatWhitespaceLabel('underserved'), 'Underserved Gap');
+  assert.equal(formatWhitespaceLabel('crowded'), 'Crowded Market');
 });
 
 test('isDataStale flags timestamps older than 3 days', () => {
@@ -105,9 +113,10 @@ test('URL state serialization and parsing round-trips cleanly with scoredOnly de
     filters: {
       ...DEFAULT_FILTERS,
       search: 'NetSuite',
-      source: 'lobsters' as const,
+      source: 'procurement' as const,
       topic: 'ERP & Supply Chain Sync',
       orgSize: 'enterprise' as const,
+      whitespace: 'underserved' as const,
       minScore: 70,
       dateRange: '30d' as const,
       scoredOnly: false,
@@ -119,7 +128,8 @@ test('URL state serialization and parsing round-trips cleanly with scoredOnly de
 
   const query = serializeStateToSearch(original);
   assert.ok(query.includes('scored=0'));
-  assert.ok(query.includes('source=lobsters'));
+  assert.ok(query.includes('source=procurement'));
+  assert.ok(query.includes('ws=underserved'));
   const parsed = parseStateFromSearch(query);
   assert.deepEqual(parsed, original);
   assert.equal(serializeStateToSearch({ filters: DEFAULT_FILTERS, view: 'board', layout: 'cards' }), '');
@@ -154,4 +164,31 @@ test('CSV export escapes quotes/commas and brief seed includes key fields', () =
   assert.ok(brief.includes(sample[0].analysis.buyerRole));
   assert.ok(brief.includes(sample[0].analysis.consultingAngle));
   assert.ok(brief.includes(sample[0].url));
+
+  const checkedItem: OpportunityItem = {
+    ...sample[0],
+    id: 'checked-1',
+    source: 'ecosystems',
+    analysis: {
+      ...sample[0].analysis,
+      productIdea: 'Automated ERPNext Shopify VAT bridge',
+      targetPrice: '$149-$299/mo',
+    },
+    marketRealityCheck: {
+      existingCompetitors: 'A2X ($79/mo) lacks ERPNext',
+      pricingCliffGap: 'Enterprise tiers charge $1,800/mo',
+      whitespaceVerdict: 'whitespace',
+      checkedAt: '2026-12-08T00:00:00Z',
+    },
+  };
+  const wsFiltered = filterAndSortItems([sample[0], checkedItem], {
+    ...DEFAULT_FILTERS,
+    whitespace: 'whitespace',
+    search: 'A2X',
+  });
+  assert.equal(wsFiltered.length, 1);
+  assert.equal(wsFiltered[0].id, 'checked-1');
+  assert.ok(buildBriefSeed(checkedItem).includes('PRODUCT SPEC:'));
+  assert.ok(buildBriefSeed(checkedItem).includes('MARKET REALITY CHECK (Whitespace):'));
+  assert.ok(exportToCsv([checkedItem]).includes('whitespace'));
 });

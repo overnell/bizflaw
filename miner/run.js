@@ -9,18 +9,25 @@ import {
   stripEphemeralFields,
 } from './normalize.js';
 import { scoreCandidates } from './score.js';
+import { runRealityChecks } from './realityCheck.js';
 import { fetchCandidates as fetchDevto } from './sources/devto.js';
 import { fetchCandidates as fetchDiscourse } from './sources/discourse.js';
+import { fetchCandidates as fetchEcosystems } from './sources/ecosystems.js';
 import { fetchCandidates as fetchGithub } from './sources/github.js';
 import { fetchCandidates as fetchGithubDiscussions } from './sources/githubDiscussions.js';
 import { fetchCandidates as fetchHackerNews } from './sources/hackernews.js';
 import { fetchCandidates as fetchLobsters } from './sources/lobsters.js';
+import { fetchCandidates as fetchProcurement } from './sources/procurement.js';
+import { fetchCandidates as fetchRegulatory } from './sources/regulatory.js';
 import { fetchCandidates as fetchStackExchange } from './sources/stackexchange.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const SOURCE_REGISTRY = [
+  { name: 'procurement', fn: fetchProcurement },
+  { name: 'regulatory', fn: fetchRegulatory },
+  { name: 'ecosystems', fn: fetchEcosystems },
   { name: 'stackexchange', fn: fetchStackExchange },
   { name: 'hackernews', fn: fetchHackerNews },
   { name: 'github', fn: fetchGithub },
@@ -55,18 +62,31 @@ const DEFAULT_ALLOWED_HOSTS = new Set([
   'discuss.hashicorp.com',
   'community.cloudflare.com',
   'discuss.kubernetes.io',
+  'www.contractsfinder.service.gov.uk',
+  'contractsfinder.service.gov.uk',
+  'sam.gov',
+  'www.sam.gov',
+  'www.federalregister.gov',
+  'federalregister.gov',
+  'www.cisa.gov',
+  'cisa.gov',
+  'discuss.frappe.io',
+  'community.n8n.io',
+  'discourse.getdbt.com',
 ]);
 
 export function getAllowedHostsFromConfig(config) {
   const extra = new Set();
-  const discourseSites = config?.sources?.discourse?.sites;
-  if (Array.isArray(discourseSites)) {
-    for (const site of discourseSites) {
-      if (!site?.baseUrl) continue;
-      try {
-        extra.add(new URL(site.baseUrl).hostname.toLowerCase());
-      } catch {
-        // ignore invalid configured URL
+  for (const key of ['discourse', 'ecosystems']) {
+    const sites = config?.sources?.[key]?.sites;
+    if (Array.isArray(sites)) {
+      for (const site of sites) {
+        if (!site?.baseUrl) continue;
+        try {
+          extra.add(new URL(site.baseUrl).hostname.toLowerCase());
+        } catch {
+          // ignore invalid configured URL
+        }
       }
     }
   }
@@ -364,7 +384,17 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     runStartMs: now.getTime(),
   });
 
-  // 6. Remove expired/rejected/dropped items and merge with previous data (top 500 with recency decay)
+  // 6. Run automated competitor & pricing reality check on top 3-5 newly scored items
+  const realityResult = await runRealityChecks(scoringResult.accepted, {
+    config,
+    fixturesDir,
+    dryRun,
+    env: process.env,
+    runStartMs: now.getTime(),
+    now,
+  });
+
+  // 7. Remove expired/rejected/dropped items and merge with previous data (top 500 with recency decay)
   const droppedIdSet = new Set([
     ...expiredUnscoredIds,
     ...(scoringResult.droppedIds ?? []),
@@ -375,7 +405,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
 
   const mergedItems = mergeAndRankItems(
     retainedPreviousItems,
-    scoringResult.accepted,
+    realityResult.items,
     {
       maxTotalItems: config.maxTotalItems ?? 500,
       halfLifeDays: config.recencyDecayHalfLifeDays ?? 45,
@@ -389,7 +419,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     itemCount: mergedItems.length,
     sourcesNote:
       config.sourcesNote ||
-      'Public technical and operational discussions sampled from official public APIs and JSON feeds.',
+      'Public procurement RFPs, regulatory mandates, paid software ecosystems, and technical operational discussions sampled from official public APIs and JSON feeds.',
     items: mergedItems,
   };
 
@@ -409,7 +439,8 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
       expiredUnscoredIds.size + (scoringResult.droppedMaxAttemptsCount ?? 0),
     droppedDisallowedHost: droppedDisallowedCount,
     unscoredSaved: scoringResult.unscoredCount,
-    newAcceptedTotal: scoringResult.accepted.length,
+    newAcceptedTotal: realityResult.items.length,
+    realityChecked: realityResult.checkedCount,
     finalItemCount: mergedItems.length,
   };
 
@@ -417,7 +448,7 @@ export async function runPipeline({ dryRun = false, rootDir = ROOT_DIR } = {}) {
     console.log('=== Bizflaw Dry Run Summary ===');
     console.log(JSON.stringify(summary, null, 2));
     console.log('=== Sample New Items (Dry Run) ===');
-    console.log(JSON.stringify(scoringResult.accepted.slice(0, 3), null, 2));
+    console.log(JSON.stringify(realityResult.items.slice(0, 3), null, 2));
     console.log(
       `Dry run complete. Would write ${nextDataset.itemCount} items to public/data/opportunities.json (no files modified).`,
     );
