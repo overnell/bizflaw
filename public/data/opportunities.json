@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T09:14:47.300Z",
-  "itemCount": 90,
+  "generatedAt": "2026-12-08T18:59:43.167Z",
+  "itemCount": 92,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -39,6 +39,45 @@
           "https://github.com/FARICJH59/git-clone-https-github.com-your-username-urban-monitoring-platform.git-cd-urban-monitoring-platform",
           "https://github.com/ncreighton/45b25752-indie-hacker-saas-compliance",
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
+        ]
+      }
+    },
+    {
+      "id": "hn-50808548",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50808548",
+      "title": "Ask HN: What will a helpful security tool look like for you",
+      "excerpt": "With LLMs now being actively used for hunting bugs and exploiting them by malicious actors, and plethora of noise around one or the other popular frameworks getting a 0 day identified in them, what do you think a helpful security tool will look like for you? I have been observing across my…",
+      "postedAt": "2026-12-08T14:10:54.000Z",
+      "collectedAt": "2026-12-08T18:59:43.167Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Developers are suffering from 'vulnerability fatigue' due to noisy security scanners prompting unnecessary patching of unreachable code.",
+        "affectedRole": "devsecops engineer",
+        "buyerRole": "cto",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual review of CVEs or ignoring alerts",
+        "topic": "vulnerability management",
+        "consultingAngle": "tune security pipelines to prioritize reachable vulnerabilities and suppress noisy alerts.",
+        "productIdea": "automated reachability analysis tool that filters vulnerability noise based on code execution paths.",
+        "targetPrice": "$299-$899/mo",
+        "confidence": 0.9
+      },
+      "score": 98,
+      "marketRealityCheck": {
+        "existingCompetitors": "Snyk $200‑$2,000/mo, GitHub $9‑$99 per dev/mo, SonarQube Enterprise $20k/yr, Veracode $1.5‑5k/mo, Checkmarx $2‑10k/mo, ShiftLeft $2k/mo, DeepSource $30‑$200/mo, Semgrep $0‑$50/mo",
+        "pricingCliffGap": "Snyk’s reachability triage and policy automation locked in Enterprise tier >$2k/mo; GitHub’s advanced code scanning only in Teams/Enterprise; SonarQube’s false‑positive suppression requires $20k/yr Enterprise.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-08T18:59:43.167Z",
+        "sourceUrls": [
+          "https://github.com/atanu1982/HIPAA-Security-Risk-Assessment-Risk-Management-Requirements",
+          "https://github.com/atanu1982/Major-HIPAA-Survival-Guide",
+          "https://github.com/Sachin-176/Smart-Code-Review-Platform",
+          "https://github.com/Preethikumari-Kensley/Why-choose-a-cybersecurity-course-in-canada-for-international-students"
         ]
       }
     },
@@ -1372,30 +1411,6 @@
       "score": 74
     },
     {
-      "id": "opp-031",
-      "source": "stackexchange",
-      "sourceDetail": "Database Administrators Stack Exchange",
-      "url": "https://dba.stackexchange.com/questions/340512",
-      "title": "Anonymizing production databases for staging environments without breaking referential integrity",
-      "excerpt": "Developers keep asking for realistic prod snapshots to debug customer bugs, but our homegrown pg_dump + sed scrubbing script leaks emails in free-text JSONB columns and takes 7 hours to run.",
-      "postedAt": "2026-11-17T16:20:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Engineering teams cannot safely reproduce production bugs in staging because ad-hoc database anonymization scripts miss PII inside JSONB blobs and break foreign keys.",
-        "affectedRole": "Database Engineer / SRE",
-        "buyerRole": "VP of Engineering / CISO",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Blocking developers from accessing staging snapshots entirely, forcing slow blind debugging via logs.",
-        "topic": "Compliance & Audit Automation",
-        "consultingAngle": "Deploy deterministic synthetic subsetting and PII-scanning pipelines that generate GDPR/HIPAA-safe ephemeral staging DBs in under 20 minutes.",
-        "confidence": 0.85
-      },
-      "score": 74
-    },
-    {
       "id": "hn-50796383",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -1680,6 +1695,33 @@
       "score": 66
     },
     {
+      "id": "eco-community-n8n-io-334469",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/auditing-workflows-before-the-jan-feb-2027-openai-model-shutdowns-gpt-4o-gpt-4-1-whisper-1-how-are-you-handling-it/334469",
+      "title": "Auditing workflows before the Jan/Feb 2027 OpenAI model shutdowns (gpt-4o, gpt-4.1, whisper-1): how are you handling it?",
+      "excerpt": "Describe the problem/error/question Several models that a lot of n8n workflows rely on are being removed from the OpenAI API in the next few weeks: Jan 6, 2027: tts-1, tts-1-hd, gpt-4o-mini-tts Jan 14, 2027: gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini Jan 20, 2027: gpt-realtime, gpt-audio (incl.…",
+      "postedAt": "2026-12-08T10:15:47.083Z",
+      "collectedAt": "2026-12-08T18:59:43.167Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Teams risk silent production failures when OpenAI models and Meta APIs deprecate across n8n workflows.",
+        "affectedRole": "Automation Engineer",
+        "buyerRole": "Head of Operations or Agency Owner",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual JSON scanning or moving model IDs to environment variables",
+        "topic": "api deprecation",
+        "consultingAngle": "Audit client n8n instances for deprecated AI models and migrate workflows before shutdown.",
+        "productIdea": "Automated n8n workflow scanner that detects deprecated AI models and APIs with migration alerts.",
+        "targetPrice": "$49-$199/mo",
+        "confidence": 0.85
+      },
+      "score": 65
+    },
+    {
       "id": "hn-50805328",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -1703,6 +1745,33 @@
         "confidence": 0.8
       },
       "score": 65
+    },
+    {
+      "id": "hn-50808922",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50808922",
+      "title": "Asked coding agents to record the problems while working, they recorded nothing",
+      "excerpt": "I have had a lot of success with this. I think it all depends on setting up a solid plan or spec as well as giving the agent the output to its work. If its totally reliant on you checking things manually for every change or update, there is going to be a disconnect. Just like the old times, good…",
+      "postedAt": "2026-12-08T14:38:03.000Z",
+      "collectedAt": "2026-12-08T18:59:43.167Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Engineering teams lack reliable, automated workflows to transition AI-detected bug reports into validated, branch-ready pull requests.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual triage of AI suggestions, custom shell scripts, and manual validation loops.",
+        "topic": "automated devops",
+        "consultingAngle": "Implementing AI-driven remediation pipelines and automated PR validation strategies.",
+        "productIdea": "CI/CD integration that converts AI bug reports into reproducible tests and submitted PRs.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
     },
     {
       "id": "eco-community-n8n-io-333933",
