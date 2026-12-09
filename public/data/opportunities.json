@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T07:47:02.914Z",
-  "itemCount": 102,
+  "generatedAt": "2026-12-09T18:59:24.753Z",
+  "itemCount": 115,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -295,6 +295,45 @@
         "confidence": 0.9
       },
       "score": 90
+    },
+    {
+      "id": "proc-ukcf-ocds-b5fd17-e27262d2-55c7-47cb-acb2-8296955a3ec7",
+      "source": "procurement",
+      "sourceDetail": "UK Contracts Finder · Software RFP",
+      "url": "https://www.contractsfinder.service.gov.uk/Notice/1e88c012-cb34-4bad-8f1c-bb3b49c4d10b",
+      "title": "Survey Data Processing (GBP 25k)",
+      "excerpt": "Buyer organization: Ferrovial BAM Rail Systems. Estimated contract value: GBP 25,000. Submission deadline: 2026-12-23. FBRS JV is seeking a survey data processing software solution to support the establishment and management of Survey Control Networks (SCN), processing of survey data, and…",
+      "postedAt": "2026-12-09T15:40:02.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Need specialized geospatial and engineering data processing software for infrastructure survey management to support design and construction phases.",
+        "affectedRole": "Survey Manager",
+        "buyerRole": "Project Director",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual survey data processing",
+        "topic": "infrastructure survey software",
+        "consultingAngle": "Implementing and configuring geospatial survey data workflows for infrastructure contractors.",
+        "productIdea": "Survey data pipeline platform for automated ingestion and reporting on large-scale infrastructure projects.",
+        "targetPrice": "$499+/mo",
+        "confidence": 0.8
+      },
+      "score": 89,
+      "marketRealityCheck": {
+        "existingCompetitors": "Autodesk Construction Cloud (≈$300‑$500/mo), Trimble Business Center (perpetual $2,995), Leica Infinity (≈$2,000/mo), Bentley ProjectWise (≈$1,500/mo), Esri ArcGIS Online (≈$500/mo), ClearEdge3D EdgeWise (≈$1,200/mo)",
+        "pricingCliffGap": "API & multi‑project sync locked behind $2k‑$3k enterprise tiers; lower tiers lack automated ingestion pipelines and enterprise‑grade data governance.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-09T18:59:24.753Z",
+        "sourceUrls": [
+          "https://github.com/Buildsoftwaresphere/Window",
+          "https://github.com/geguian/LandInfra-GPR",
+          "https://github.com/olabisiabdulfatah-code/Railway-Design-Level-Calculator",
+          "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
+        ]
+      }
     },
     {
       "id": "gh-6865104895",
@@ -1402,28 +1441,31 @@
       "score": 76
     },
     {
-      "id": "opp-024",
+      "id": "hn-50825804",
       "source": "hackernews",
-      "sourceDetail": "Hacker News · Discussion",
-      "url": "https://news.ycombinator.com/item?id=42056021",
-      "title": "Construction subcontractors losing 4% retainage cashflow to manual lien waiver paperwork",
-      "excerpt": "General contractors hold back progress payments for weeks because our project accountants have to chase PDF conditional/unconditional lien waivers across 60 sub-tier suppliers every draw cycle.",
-      "postedAt": "2026-11-18T11:45:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50825804",
+      "title": "Ask HN: How would you handle bimodal token spend in a small org?",
+      "excerpt": "The engineering org at my company is around 50 people. We are very budget-constrained and, from my POV, are behind on the AI adoption curve. We currently run Anthropic's Teams Plan; the subscription model is great value. One of our teams has pushed their AI-SDLC much further than all the others.…",
+      "postedAt": "2026-12-09T17:42:10.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
       "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
       "analysis": {
-        "problemSummary": "Commercial construction firms experience chronic working-capital delays because assembling state-specific lien waivers from sub-tier suppliers is slow and error-prone.",
-        "affectedRole": "Construction Project Accountant",
-        "buyerRole": "CFO / Controller",
-        "orgSizeSignal": "enterprise",
+        "problemSummary": "Organizations struggle to manage disparate AI token usage across teams without forcing expensive enterprise-wide plan migrations.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "department",
         "painSeverity": 4,
-        "budgetSignal": "explicit",
-        "existingWorkaround": "Emailing fillable PDFs to subcontractors, tracking responses in Excel, and manually uploading into Procore.",
-        "topic": "ERP & Supply Chain Sync",
-        "consultingAngle": "Automate Procore/Sage draw-cycle lien waiver generation, state-compliant e-signatures, and supplier payment-release gating.",
-        "confidence": 0.82
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual allocation of overspend, ad-hoc spreadsheets, restricting access",
+        "topic": "ai cost management",
+        "consultingAngle": "Audit and restructure AI model access and billing to optimize spend across engineering squads.",
+        "productIdea": "An AI gateway proxy that enforces granular usage quotas and cost-tracking per team/department.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.95
       },
-      "score": 75
+      "score": 74
     },
     {
       "id": "eco-discuss-frappe-io-166158",
@@ -1948,6 +1990,60 @@
       "score": 65
     },
     {
+      "id": "hn-50822217",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50822217",
+      "title": "Confessions of a Good Samaritan Coder",
+      "excerpt": "As impressive as the AI can be at coding I find a lot of issues in testing it manually and getting it to automate test cases its missing by prompting it to get there by coverage. Way more than half the effort of everything is just in correcting the bugs and fixing bad behaviour. Testing has always…",
+      "postedAt": "2026-12-09T13:17:15.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "High manual effort required to generate and maintain comprehensive, bug-free unit/integration tests for codebases, leading to regression testing bottlenecks.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "Engineering Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual testing and prompt engineering LLMs for code coverage",
+        "topic": "automated testing coverage",
+        "consultingAngle": "Implement automated QA pipelines and custom test-generation harnesses for enterprise codebases to reduce regression risk.",
+        "productIdea": "An IDE plugin that auto-generates unit tests and flags missing edge cases for specific code coverage metrics.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
+      "id": "hn-50821360",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50821360",
+      "title": "Ask HN: How would you verify a developer's skills in the age of AI?",
+      "excerpt": "I built and currently run a job platform, and one problem I'm trying to solve is technical skill verification. Good developers are struggling to find jobs, while employers are overwhelmed with spam applications. Coding tests are easy to pass with AI, and technical interviews are expensive and…",
+      "postedAt": "2026-12-09T11:35:32.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Employers are overwhelmed by AI-assisted coding test passes and spam applications, making technical skill verification expensive and slow.",
+        "affectedRole": "Hiring Manager",
+        "buyerRole": "VP of Engineering / Head of Talent",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Expensive live technical interviews and in-person coding assessments.",
+        "topic": "technical hiring",
+        "consultingAngle": "Design AI-resistant technical interview rubrics and candidate screening workflows for engineering teams.",
+        "productIdea": "AI-resistant developer skill verification platform using live code-review and architecture defense sessions.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.78
+      },
+      "score": 64
+    },
+    {
       "id": "gh-6890224068",
       "source": "github",
       "sourceDetail": "github.com/bohanyt/bopcut",
@@ -2256,6 +2352,33 @@
         "confidence": 0.7
       },
       "score": 60
+    },
+    {
+      "id": "eco-community-n8n-io-334816",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/shopify-orders-to-quickbooks-online-without-duplicates-pattern-i-use-for-client-syncs/334816",
+      "title": "Shopify orders to QuickBooks Online without duplicates (pattern I use for client syncs)",
+      "excerpt": "...r client order syncs, shared in case it helps someone. The problem: Shopify retries webhooks, so the same order can reach n8n two or three times, and QuickBooks ends up with duplicate invoices. The flow: Webhook node receives the Shopify order. Look up the order ID in a small \"processed\" table…",
+      "postedAt": "2026-12-09T14:51:17.710Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Webhook duplication in Shopify-to-QuickBooks sync leads to duplicate invoices, requiring an external idempotency layer.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "IT Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom Postgres/Airtable deduplication table",
+        "topic": "ecommerce integration",
+        "consultingAngle": "Setting up robust, idempotent middleware for Shopify accounting integrations.",
+        "productIdea": "Idempotent middleware service that prevents duplicate transactions in accounting platforms for ecommerce webhooks.",
+        "targetPrice": "$49-$99/mo",
+        "confidence": 0.9
+      },
+      "score": 59
     },
     {
       "id": "gh-6865728194",
@@ -2635,6 +2758,231 @@
         "confidence": 0.75
       },
       "score": 46
+    },
+    {
+      "id": "hn-50826635",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50826635",
+      "title": "Ask HN: What is the purpose of a 409A valuation?",
+      "excerpt": "I know the question may sound dumb but this is my first time issuing share to my employees and my advisor just told me that I need to get a 409a done? I obviously know the basics but looking at the cost and fees of some valuation firms, is it really that important to have 409a before you issue…",
+      "postedAt": "2026-12-09T18:35:51.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I know the question may sound dumb but this is my first time issuing share to my employees and my advisor just told me that I need to get a 409a done? I obviously know the basics but looking at the cost and fees of some valuation firms, is it really that important to have 409a before you issue…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50826327",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50826327",
+      "title": "Ask HN: How to Find Clients",
+      "excerpt": "Given the rise of AI, code is cheap and so many layoffs and so many applicants for too little jobs. So, is there any way to find the clients, does this make sense to reach to vibe coders and ask like I have years of experience building this and I can help you. Sending messages&#x2F;emails to…",
+      "postedAt": "2026-12-09T18:18:16.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Given the rise of AI, code is cheap and so many layoffs and so many applicants for too little jobs. So, is there any way to find the clients, does this make sense to reach to vibe coders and ask like I have years of experience building this and I can help you. Sending messages&#x2F;emails to…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50826155",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50826155",
+      "title": "Ask HN: Is there is any open source Hacker News alternative?",
+      "excerpt": "I like Hacker News, but I hate the fact that it's not opensource and I started hating using any single propriety service. Is there is any opensource alternative? Bonus points if it has native Android client.",
+      "postedAt": "2026-12-09T18:07:15.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I like Hacker News, but I hate the fact that it's not opensource and I started hating using any single propriety service. Is there is any opensource alternative? Bonus points if it has native Android client.",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50825177",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50825177",
+      "title": "Ask HN: Where will open weight AI vs. Big-AI be in 3 years?",
+      "excerpt": "Reading recent posts got me thinking: looks like frontier labs are actively trying to make open weight AI less accessible to the general public. Specifically, by: 1. Coming out with alarms and dangers, that might be true or false; 2. Arguing for self-imposed regulation; 3. Lobbying in Washington…",
+      "postedAt": "2026-12-09T16:57:41.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Reading recent posts got me thinking: looks like frontier labs are actively trying to make open weight AI less accessible to the general public. Specifically, by: 1. Coming out with alarms and dangers, that might be true or false; 2. Arguing for self-imposed regulation; 3. Lobbying in Washington…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50823726",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50823726",
+      "title": "Ask HN: Where are all the AI Games?",
+      "excerpt": "For the past two years, after the launch of almost every frontier model, I would say a post somewhere of how the model could \"single shot\" a Battlefield clone in one prompt, or build a very realistic (with all subjectivity this word holds) clone or even improvement of a popular video game. I…",
+      "postedAt": "2026-12-09T15:24:54.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "For the past two years, after the launch of almost every frontier model, I would say a post somewhere of how the model could \"single shot\" a Battlefield clone in one prompt, or build a very realistic (with all subjectivity this word holds) clone or even improvement of a popular video game. I…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50823711",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50823711",
+      "title": "Ask HN: What problems could be solved with $1.5M?",
+      "excerpt": "There was a recent submission about Arcosanti, the concept proto-city in Arizona’s high desert. I’ve driven past this project hundreds of times. I’m interested in the concept, I’ve seen free tickets at the libraries, but I’ve never visited. I realized Arcosanti has a 30&#x2F;50 problem: it’s still…",
+      "postedAt": "2026-12-09T15:24:05.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "There was a recent submission about Arcosanti, the concept proto-city in Arizona’s high desert. I’ve driven past this project hundreds of times. I’m interested in the concept, I’ve seen free tickets at the libraries, but I’ve never visited. I realized Arcosanti has a 30&#x2F;50 problem: it’s still…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50823118",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50823118",
+      "title": "Ask HN: Could frontier AI help find a cure for ALS?",
+      "excerpt": "I hope that maybe this post reaches a person with influence on frontier AI labs' research. My friend's dad is suffering from ALS and is slowly losing control of his muscles. There is no cure atm unfortunately. You really can not even fight it. It's a brutal disease. I think that it would be really…",
+      "postedAt": "2026-12-09T14:38:22.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I hope that maybe this post reaches a person with influence on frontier AI labs' research. My friend's dad is suffering from ALS and is slowly losing control of his muscles. There is no cure atm unfortunately. You really can not even fight it. It's a brutal disease. I think that it would be really…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50822944",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50822944",
+      "title": "Why are we taking AI executives seriously?",
+      "excerpt": "Why when it comes to AI does it seem literally everyone is under some sort of psychosis? And not only about whether current LLMs are conscious, or figuring out things humans could never possibly figure out, or you know, fundamentally breaking the laws of physics or something. But the psychosis…",
+      "postedAt": "2026-12-09T14:23:33.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Why when it comes to AI does it seem literally everyone is under some sort of psychosis? And not only about whether current LLMs are conscious, or figuring out things humans could never possibly figure out, or you know, fundamentally breaking the laws of physics or something. But the psychosis…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50822803",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50822803",
+      "title": "Ask HN: Are you still doing human code reviews?",
+      "excerpt": "Between DHH declaring they are no longer doing code reviews, and AI increasing our daily builds by 20 to 40 tickets, I feel I am running out of brain to delegate to all of them.",
+      "postedAt": "2026-12-09T14:12:48.000Z",
+      "collectedAt": "2026-12-09T18:59:24.753Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Between DHH declaring they are no longer doing code reviews, and AI increasing our daily builds by 20 to 40 tickets, I feel I am running out of brain to delegate to all of them.",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
     }
   ]
 }
