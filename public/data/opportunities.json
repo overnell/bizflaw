@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T18:59:43.167Z",
-  "itemCount": 92,
+  "generatedAt": "2026-12-09T07:47:02.914Z",
+  "itemCount": 102,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -39,6 +39,45 @@
           "https://github.com/FARICJH59/git-clone-https-github.com-your-username-urban-monitoring-platform.git-cd-urban-monitoring-platform",
           "https://github.com/ncreighton/45b25752-indie-hacker-saas-compliance",
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
+        ]
+      }
+    },
+    {
+      "id": "hn-50814983",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50814983",
+      "title": "Ask HN: Have you given up on privacy to use AI?",
+      "excerpt": "Hi everyone. First of all, I am not a full-time or professional developer. I use AI quite a lot for research, features like ChatGPT dots for daily website checking for job offers&#x2F;deals, general chat, and the like. I also use it to vibe code small utilities I sometimes want&#x2F;need for…",
+      "postedAt": "2026-12-08T21:38:23.000Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Employees inadvertently leaking sensitive corporate PII/PHI into public LLMs, violating data governance and compliance policies.",
+        "affectedRole": "Information Security Analyst",
+        "buyerRole": "CISO / Head of IT",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Total blocking of AI websites or manual policy enforcement",
+        "topic": "ai data compliance",
+        "consultingAngle": "Implementing AI data governance frameworks and DLP strategies to enable safe adoption of generative AI tools.",
+        "productIdea": "An AI-native DLP proxy that automatically redacts sensitive data from prompts before they reach public LLMs.",
+        "targetPrice": "$499-$999/mo",
+        "confidence": 0.9
+      },
+      "score": 98,
+      "marketRealityCheck": {
+        "existingCompetitors": "OpenAI Enterprise (custom, ~ $20k/mo), Microsoft Azure OpenAI (custom), Pangea DLP ($500/mo starter), Data Theorem AI‑risk ($1.5k/mo), HydroXai/pii‑masker (free OSS), rpgeeganage/pII‑guard (free OSS)",
+        "pricingCliffGap": "Enterprise‑grade AI DLP locked behind $1‑2k/mo tiers; no mid‑range $500‑$1k plan with per‑prompt redaction for midsize firms.",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-09T07:47:02.914Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=44898115",
+          "https://news.ycombinator.com/item?id=41321936",
+          "https://news.ycombinator.com/item?id=45114189",
+          "https://news.ycombinator.com/item?id=44856048"
         ]
       }
     },
@@ -1387,6 +1426,33 @@
       "score": 75
     },
     {
+      "id": "eco-discuss-frappe-io-166158",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/how-to-prevent-cash-account-balance-from-going-negative-in-erpnext-16/166158",
+      "title": "How to Prevent Cash Account Balance from Going Negative in ERPNext 16?",
+      "excerpt": "Hello everyone, I’m using ERPNext 16 and I have a question regarding cash account balances. Currently, ERPNext allows users to submit purchase invoices and payment entries even when the available cash balance is insufficient. This can result in a negative balance in the cash account. For example…",
+      "postedAt": "2026-12-02T15:26:12.371Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Requirement to enforce cash account balance validation to prevent negative balances before transaction submission.",
+        "affectedRole": "Accountant",
+        "buyerRole": "CFO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual review of account balances",
+        "topic": "financial control automation",
+        "consultingAngle": "Building custom accounting validation scripts for ERPNext to ensure financial integrity.",
+        "productIdea": "ERPNext plugin to enforce hard validation on account balances before payment entry submission.",
+        "targetPrice": "$50-$150/mo",
+        "confidence": 0.9
+      },
+      "score": 74
+    },
+    {
       "id": "opp-025",
       "source": "stackexchange",
       "sourceDetail": "Software Engineering Stack Exchange",
@@ -1539,6 +1605,87 @@
       "score": 72
     },
     {
+      "id": "eco-discuss-frappe-io-166232",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/pan-aadhaar-linkage-and-tds-compliance-for-individuals/166232",
+      "title": "PAN-Aadhaar linkage and TDS compliance for individuals",
+      "excerpt": "...e Supplier whose PAN-Aadhaar status is Not Linked, and switch it back when they link. The invoice then deducts at the higher rate with no manual rate edits. A simple check at onboarding: keep a Supplier custom field or the PAN record's status as the place the accounts team looks, and review it…",
+      "postedAt": "2026-12-06T16:18:05.299Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Automated compliance check for PAN-Aadhaar linking status to adjust TDS rates dynamically on supplier invoices without manual overrides.",
+        "affectedRole": "Accounts Payable Clerk",
+        "buyerRole": "Finance Controller",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual rate edits on every invoice",
+        "topic": "tax compliance automation",
+        "consultingAngle": "Implementing automated tax compliance workflows for ERPNext, reducing audit risk and manual accounting errors.",
+        "productIdea": "ERPNext plugin that syncs PAN-Aadhaar status and auto-adjusts TDS withholding rates on supplier invoices.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
+      },
+      "score": 72
+    },
+    {
+      "id": "eco-discuss-frappe-io-166113",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/has-anyone-actually-pushed-past-50-back-office-automation-on-erpnext-beyond-basic-ocr-chat/166113",
+      "title": "Has anyone actually pushed past 50% back-office automation on ERPNext (beyond basic OCR/chat)?",
+      "excerpt": "Curious what other accounting firms, agencies, or multi-entity service businesses running ERPNext have actually gotten working reliably in production. Wiring up basic invoice OCR or an LLM chat helper over DocTypes seems to cover the clean 25-30% pretty quickly, and then almost every team I talk…",
+      "postedAt": "2026-11-30T22:20:08.965Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Accounting firms on ERPNext struggle to automate messy supplier PDFs, split bank wires, and missing client documents.",
+        "affectedRole": "Senior Bookkeeper / Controller",
+        "buyerRole": "Managing Partner / CFO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual bookkeeper exception handling and basic OCR",
+        "topic": "back-office reconciliation",
+        "consultingAngle": "Build custom exception-handling and multi-entity bank reconciliation workflows for ERPNext.",
+        "productIdea": "Automated exception-handling and multi-entity wire reconciliation add-on for ERPNext.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.82
+      },
+      "score": 72
+    },
+    {
+      "id": "gh-6890220245",
+      "source": "github",
+      "sourceDetail": "github.com/eaxum/clustta-client",
+      "url": "https://github.com/eaxum/clustta-client/issues/18",
+      "title": "Kitsu integration: preview revision numbers diverge from Clustta checkpoint versions",
+      "excerpt": "## Summary When a checkpoint is published to Kitsu through the integration, Kitsu assigns its own revision number instead of the checkpoint version shown in Clustta. As soon as not every checkpoint is pushed, the two counters diverge — and review communication becomes ambiguous, because \"v0005\" in…",
+      "postedAt": "2026-12-09T07:46:28.000Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Integration drift where review tool revision numbers mismatch source file versions, causing communication confusion between production and review.",
+        "affectedRole": "Production Coordinator",
+        "buyerRole": "Operations Manager",
+        "orgSizeSignal": "department",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual spreadsheet tracking or manual renaming of assets",
+        "topic": "integration sync gaps",
+        "consultingAngle": "Build robust middleware to enforce data consistency between creative project management platforms like Kitsu and Clustta.",
+        "productIdea": "Sync middleware ensuring revision metadata is mapped identically across project management and review APIs.",
+        "targetPrice": "$150-$400/mo",
+        "confidence": 0.9
+      },
+      "score": 67
+    },
+    {
       "id": "opp-039",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Show HN",
@@ -1641,6 +1788,33 @@
       "score": 66
     },
     {
+      "id": "eco-discuss-frappe-io-166183",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/live-sync-from-tallyprime-7-2-to-erpnext-v15-frappe-cloud-no-bench-access-best-approach/166183",
+      "title": "Live sync from TallyPrime 7.2 to ERPNext v15 (Frappe Cloud, no bench access): best approach?",
+      "excerpt": "Hello everyone, We use ERPNext v15 on Frappe Cloud (private bench, India Compliance installed) and TallyPrime 7.2 for accounts and GST. All vouchers are entered in Tally. We want them copied into ERPNext automatically. Our constraints: No Frappe Cloud dashboard / bench access, so we can’t install…",
+      "postedAt": "2026-12-03T12:27:39.830Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Businesses need live, automated voucher and GST sync from local TallyPrime to cloud ERPNext without bench access.",
+        "affectedRole": "Finance Manager / Accountant",
+        "buyerRole": "CFO / Finance Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual voucher re-entry or custom local scripts",
+        "topic": "erp accounting sync",
+        "consultingAngle": "Implement and maintain custom TallyPrime-to-ERPNext REST API synchronization pipelines.",
+        "productIdea": "Lightweight local agent syncing TallyPrime vouchers and GST entries to ERPNext REST API.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.88
+      },
+      "score": 66
+    },
+    {
       "id": "eco-community-n8n-io-333245",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -1695,6 +1869,33 @@
       "score": 66
     },
     {
+      "id": "gh-6890223994",
+      "source": "github",
+      "sourceDetail": "github.com/bohanyt/bopcut",
+      "url": "https://github.com/bohanyt/bopcut/issues/1243",
+      "title": "[agent] Staged \"Needs review\" edits protected from later agent passes",
+      "excerpt": "## Problem When an agent is uncertain about a borderline edit (a tight restart cut, a questionable B-roll choice, or a splice flagged by verification), it currently either applies the change silently or refuses and stops. Worse, if a later agent pass runs before the person finishes reviewing, the…",
+      "postedAt": "2026-12-09T07:46:41.000Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Agents lack a 'human-in-the-loop' workflow, leading to accidental overwriting of human-approved edits by automated AI passes.",
+        "affectedRole": "Video Editor",
+        "buyerRole": "Creative Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual auditing of every AI edit, locking tracks, or losing work",
+        "topic": "workflow automation agents",
+        "consultingAngle": "Develop audit and review workflows for AI-assisted creative pipelines.",
+        "productIdea": "A review management overlay that locks human-edited timeline segments from being overwritten by AI passes.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 65
+    },
+    {
       "id": "eco-community-n8n-io-334469",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -1745,6 +1946,60 @@
         "confidence": 0.8
       },
       "score": 65
+    },
+    {
+      "id": "gh-6890224068",
+      "source": "github",
+      "sourceDetail": "github.com/bohanyt/bopcut",
+      "url": "https://github.com/bohanyt/bopcut/issues/1244",
+      "title": "[performance] Add automatic preview/proxy cache budget and RAM-aware render concurrency cap",
+      "excerpt": "## Problem Long multi-part projects and heavy agent workflows accumulate preview/proxy files and rendered artifacts without a disk cap, and concurrent background FFmpeg/decode/render jobs can saturate RAM and CPU on laptops—causing UI stutter or OOM crashes while the person is actively editing. ##…",
+      "postedAt": "2026-12-09T07:46:41.000Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Video editing/agent workflows suffer from UI stutter, crashes, and OOM errors due to unconstrained background rendering and proxy cache accumulation.",
+        "affectedRole": "Video Editor",
+        "buyerRole": "IT/Infrastructure Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual clearing of cache, restarting software, or upgrading hardware",
+        "topic": "media performance software",
+        "consultingAngle": "Help studios optimize rendering pipelines and background process management to reduce downtime and hardware costs.",
+        "productIdea": "SaaS agent that manages local proxy/cache limits and prioritizes foreground editor resources across workstations.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
+      "id": "eco-community-n8n-io-334578",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/shopify-order-xero-invoice-no-duplicates-in-my-tests-and-a-stop-when-the-totals-dont-add-up/334578",
+      "title": "Shopify order → Xero invoice: no duplicates in my tests, and a stop when the totals don't add up",
+      "excerpt": "Testing both guards together proves the pair works, but it leaves each guard unproven on its own. Run the same order three times with only the lookup active, then only the key active, so a failure in one guard shows up before a real order depends on it. Log which guard stopped each duplicate, loo...",
+      "postedAt": "2026-12-08T16:56:09.018Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Need for robust middleware validation (duplicate prevention and data integrity) in Shopify-to-Xero order syncing integrations.",
+        "affectedRole": "E-commerce Manager",
+        "buyerRole": "Operations Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual reconciliation",
+        "topic": "ecommerce accounting sync",
+        "consultingAngle": "Building reliable, audit-ready middleware for high-volume ecommerce-to-ERP integrations.",
+        "productIdea": "Middleware service that provides transactional consistency and duplicate prevention for Shopify-Xero accounting syncing.",
+        "targetPrice": "$150-$400/mo",
+        "confidence": 0.8
+      },
+      "score": 64
     },
     {
       "id": "hn-50808922",
@@ -2228,6 +2483,33 @@
         "confidence": 0.6
       },
       "score": 51
+    },
+    {
+      "id": "eco-community-n8n-io-334185",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/website-quote-request-draft-estimate-in-quickbooks-online-self-hosted-at-the-client-lessons-learned/334185",
+      "title": "Website quote request → draft estimate in QuickBooks Online, self-hosted at the client (lessons learned)",
+      "excerpt": "I built this for a lawn care and snow removal company in the Quebec City area. Every quote request from their website used to be retyped into QuickBooks Online before the owner could price it. How it works now The website form posts to an n8n webhook (no mailbox access needed). n8n finds or…",
+      "postedAt": "2026-12-07T11:47:13.171Z",
+      "collectedAt": "2026-12-09T07:47:02.914Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Automating quote-to-invoice workflows for service businesses by integrating website forms directly to accounting systems like QuickBooks.",
+        "affectedRole": "Business Owner",
+        "buyerRole": "Business Owner",
+        "orgSizeSignal": "individual",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual data re-entry",
+        "topic": "field service automation",
+        "consultingAngle": "No-code automation consulting for small trade businesses to eliminate administrative overhead.",
+        "productIdea": "Pre-built automation template connecting web forms to Quickbooks for automated draft invoice creation.",
+        "targetPrice": "$49-$99/mo",
+        "confidence": 0.9
+      },
+      "score": 49
     },
     {
       "id": "gh-6865731329",
