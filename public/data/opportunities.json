@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T18:59:24.753Z",
-  "itemCount": 115,
+  "generatedAt": "2026-12-10T07:56:01.507Z",
+  "itemCount": 111,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -117,6 +117,45 @@
           "https://github.com/atanu1982/Major-HIPAA-Survival-Guide",
           "https://github.com/Sachin-176/Smart-Code-Review-Platform",
           "https://github.com/Preethikumari-Kensley/Why-choose-a-cybersecurity-course-in-canada-for-international-students"
+        ]
+      }
+    },
+    {
+      "id": "hn-50832995",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50832995",
+      "title": "F5 BIG-IP APM unauthenticated RCE exploited in the wild (CVSS 9.8)",
+      "excerpt": "From a quick glance at [1] the vulnerable configuration appears to be APM when configured to be a MITM for remote desktop connections (such as MS RDP to Windows servers). Why would you ever want to do that? Why add a few million more lines of potentially vulnerable or otherwise fallible code in a…",
+      "postedAt": "2026-12-10T03:10:41.000Z",
+      "collectedAt": "2026-12-10T07:56:01.507Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Enterprise exposure via insecure MITM configurations in F5 BIG-IP APM, creating critical RCE attack surface.",
+        "affectedRole": "Security Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual firewall rules",
+        "topic": "cybersecurity compliance",
+        "consultingAngle": "Vulnerability assessment and remediation for F5 infrastructure.",
+        "productIdea": "Automated security scanning tool specifically for F5 BIG-IP misconfiguration and vulnerability detection.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 97,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io (Vulnerability Management) $2,200/yr (~$183/mo per asset), Qualys VMDR $2,500/yr, Rapid7 InsightVM $2,400/yr, F5 BIG-IP ASM add‑on $1,500/yr, Acunetix $3,495/yr",
+        "pricingCliffGap": "Full scans and multi‑tenant dashboards locked behind $2k‑$3k annual enterprise tiers; lower plans lack automated F5‑specific checks and API integration",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-10T07:56:01.507Z",
+        "sourceUrls": [
+          "https://github.com/lunasec-io/lunasec",
+          "https://github.com/SHAdd0WTAka/Zen-Ai-Pentest",
+          "https://github.com/glferreira-devsecops/Cascavel",
+          "https://github.com/melillopietro/SentinelWP"
         ]
       }
     },
@@ -881,6 +920,78 @@
       "score": 82
     },
     {
+      "id": "reg-kev-CVE-2026-23871",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-23871",
+      "title": "CISA KEV Mandate: Meta Platforms WhatsApp (CVE-2026-23871) due 2026-12-23",
+      "excerpt": "Meta Platforms WhatsApp Improper Input Validation Vulnerability. Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to…",
+      "postedAt": "2026-12-09T00:00:00.000Z",
+      "collectedAt": "2026-12-10T07:56:01.507Z",
+      "status": "scored",
+      "scoredBy": "groq/openai/gpt-oss-120b",
+      "analysis": {
+        "problemSummary": "Organizations must track and remediate a WhatsApp vulnerability to meet CISA KEV compliance deadlines.",
+        "affectedRole": "IT security manager",
+        "buyerRole": "Chief Information Security Officer",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual asset inventory and patch tracking spreadsheets",
+        "topic": "vulnerability compliance",
+        "consultingAngle": "Implement automated KEV monitoring and remediation program across enterprise assets",
+        "productIdea": "SaaS that auto-discovers WhatsApp installations, flags KEV status, schedules patches, and produces compliance reports",
+        "targetPrice": "$199-$399/mo",
+        "confidence": 0.92
+      },
+      "score": 81,
+      "marketRealityCheck": {
+        "existingCompetitors": "Qualys VM, Tenable.io, Rapid7 InsightVM, ManageEngine Patch Manager Plus, VMware Workspace ONE (Intune) – $200‑$300/mo per 500‑1k assets",
+        "pricingCliffGap": "Enterprise tiers unlock unlimited assets & API; lower tiers cap <500 assets, no auto‑WhatsApp discovery or compliance reporting.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-10T07:56:01.507Z"
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-52910",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52910",
+      "title": "CISA KEV Mandate: Linux Kernel (CVE-2026-52910) due 2026-12-12",
+      "excerpt": "Linux Kernel BPF Reuseport Race Condition Vulnerability. Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory…",
+      "postedAt": "2026-12-09T00:00:00.000Z",
+      "collectedAt": "2026-12-10T07:56:01.507Z",
+      "status": "scored",
+      "scoredBy": "groq/openai/gpt-oss-120b",
+      "analysis": {
+        "problemSummary": "Enterprises need to ensure Linux kernel BPF patches are applied before CISA KEV deadline.",
+        "affectedRole": "System administrator",
+        "buyerRole": "IT Operations Director",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual kernel version checks and ad‑hoc patch deployment",
+        "topic": "vulnerability compliance",
+        "consultingAngle": "Deploy continuous KEV vulnerability scanning and automated patch orchestration for Linux fleets",
+        "productIdea": "Platform that scans Linux hosts for KEV‑listed kernel issues, automates patch rollout, and generates audit logs",
+        "targetPrice": "$149-$349/mo",
+        "confidence": 0.91
+      },
+      "score": 81,
+      "marketRealityCheck": {
+        "existingCompetitors": "Qualys VM (~$180/mo), Tenable.io (~$190/mo), Rapid7 InsightVM (~$210/mo), Sysdig Secure ($30/node), Aqua Security ($30/node), Red Hat Insights (free with RHEL), Canonical Livepatch (free/paid).",
+        "pricingCliffGap": "Full vulnerability suites lock kernel‑patch automation behind enterprise tiers >$2,000/mo; lower tiers lack multi‑tenant sync and audit‑log APIs.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-10T07:56:01.507Z",
+        "sourceUrls": [
+          "https://github.com/Mkjones10/secAuditPro-Security-Auditing-Tool",
+          "https://github.com/0u44/sys-audit",
+          "https://github.com/dosenthegit/patchplan",
+          "https://github.com/DotsonEmpress/Linux-Security-Audit-Tool"
+        ]
+      }
+    },
+    {
       "id": "reg-kev-CVE-2026-80325",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -1008,6 +1119,33 @@
         "confidence": 0.9
       },
       "score": 81
+    },
+    {
+      "id": "hn-50831327",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50831327",
+      "title": "HashiCorp has identified unauthorized access to HCP Terraform",
+      "excerpt": "I can't tell for sure if you're sarcastic or not. Anyway, I recall asking HashiCorp to provide us with their georedundancy for our compliance needs, and they didn't provide much. Let's say, you need to respond to a security incident and they are down - then what? All your state is held hostage by…",
+      "postedAt": "2026-12-10T00:09:41.000Z",
+      "collectedAt": "2026-12-10T07:56:01.507Z",
+      "status": "scored",
+      "scoredBy": "groq/openai/gpt-oss-120b",
+      "analysis": {
+        "problemSummary": "Terraform Cloud state can become unavailable, forcing manual export and re‑import during incidents",
+        "affectedRole": "DevOps engineer",
+        "buyerRole": "VP of Engineering",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual state export and re‑import to new workspace",
+        "topic": "terraform state",
+        "consultingAngle": "Design and deploy automated state replication with instant failover for Terraform Cloud",
+        "productIdea": "SaaS that continuously mirrors Terraform Cloud state to secondary storage with one‑click restore",
+        "targetPrice": "$199-$399/mo",
+        "confidence": 0.86
+      },
+      "score": 80
     },
     {
       "id": "gh-6865107526",
@@ -1620,6 +1758,33 @@
         "confidence": 0.86
       },
       "score": 73
+    },
+    {
+      "id": "gh-6915149144",
+      "source": "github",
+      "sourceDetail": "github.com/agentgateway/agentgateway",
+      "url": "https://github.com/agentgateway/agentgateway/issues/4814",
+      "title": "Budgets keyed on a CEL expression (e.g. a JWT claim), not only on API keys",
+      "excerpt": "**Use case.** Several tenants share one gateway. Each request carries a JWT whose tenantid claim names the tenant. We want a USD budget per tenant (for example $50 per month), so that one tenant cannot use up another tenant's spend. **Today.** Budgets are counted per API key…",
+      "postedAt": "2026-12-10T07:56:11.000Z",
+      "collectedAt": "2026-12-10T07:56:01.507Z",
+      "status": "scored",
+      "scoredBy": "groq/openai/gpt-oss-120b",
+      "analysis": {
+        "problemSummary": "Multi‑tenant API gateways lack budget enforcement based on JWT claims, leading to cross‑tenant spend abuse",
+        "affectedRole": "API platform engineer",
+        "buyerRole": "Head of Platform",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Create virtual API keys per tenant",
+        "topic": "api budgeting",
+        "consultingAngle": "Implement CEL‑based per‑tenant budget module for existing API gateways",
+        "productIdea": "Standalone service that adds claim‑based budgeting to any API gateway via plug‑in",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.82
+      },
+      "score": 72
     },
     {
       "id": "gh-6865095748",
@@ -2758,231 +2923,6 @@
         "confidence": 0.75
       },
       "score": 46
-    },
-    {
-      "id": "hn-50826635",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50826635",
-      "title": "Ask HN: What is the purpose of a 409A valuation?",
-      "excerpt": "I know the question may sound dumb but this is my first time issuing share to my employees and my advisor just told me that I need to get a 409a done? I obviously know the basics but looking at the cost and fees of some valuation firms, is it really that important to have 409a before you issue…",
-      "postedAt": "2026-12-09T18:35:51.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I know the question may sound dumb but this is my first time issuing share to my employees and my advisor just told me that I need to get a 409a done? I obviously know the basics but looking at the cost and fees of some valuation firms, is it really that important to have 409a before you issue…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50826327",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50826327",
-      "title": "Ask HN: How to Find Clients",
-      "excerpt": "Given the rise of AI, code is cheap and so many layoffs and so many applicants for too little jobs. So, is there any way to find the clients, does this make sense to reach to vibe coders and ask like I have years of experience building this and I can help you. Sending messages&#x2F;emails to…",
-      "postedAt": "2026-12-09T18:18:16.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Given the rise of AI, code is cheap and so many layoffs and so many applicants for too little jobs. So, is there any way to find the clients, does this make sense to reach to vibe coders and ask like I have years of experience building this and I can help you. Sending messages&#x2F;emails to…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50826155",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50826155",
-      "title": "Ask HN: Is there is any open source Hacker News alternative?",
-      "excerpt": "I like Hacker News, but I hate the fact that it's not opensource and I started hating using any single propriety service. Is there is any opensource alternative? Bonus points if it has native Android client.",
-      "postedAt": "2026-12-09T18:07:15.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I like Hacker News, but I hate the fact that it's not opensource and I started hating using any single propriety service. Is there is any opensource alternative? Bonus points if it has native Android client.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50825177",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50825177",
-      "title": "Ask HN: Where will open weight AI vs. Big-AI be in 3 years?",
-      "excerpt": "Reading recent posts got me thinking: looks like frontier labs are actively trying to make open weight AI less accessible to the general public. Specifically, by: 1. Coming out with alarms and dangers, that might be true or false; 2. Arguing for self-imposed regulation; 3. Lobbying in Washington…",
-      "postedAt": "2026-12-09T16:57:41.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Reading recent posts got me thinking: looks like frontier labs are actively trying to make open weight AI less accessible to the general public. Specifically, by: 1. Coming out with alarms and dangers, that might be true or false; 2. Arguing for self-imposed regulation; 3. Lobbying in Washington…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50823726",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50823726",
-      "title": "Ask HN: Where are all the AI Games?",
-      "excerpt": "For the past two years, after the launch of almost every frontier model, I would say a post somewhere of how the model could \"single shot\" a Battlefield clone in one prompt, or build a very realistic (with all subjectivity this word holds) clone or even improvement of a popular video game. I…",
-      "postedAt": "2026-12-09T15:24:54.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "For the past two years, after the launch of almost every frontier model, I would say a post somewhere of how the model could \"single shot\" a Battlefield clone in one prompt, or build a very realistic (with all subjectivity this word holds) clone or even improvement of a popular video game. I…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50823711",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50823711",
-      "title": "Ask HN: What problems could be solved with $1.5M?",
-      "excerpt": "There was a recent submission about Arcosanti, the concept proto-city in Arizona’s high desert. I’ve driven past this project hundreds of times. I’m interested in the concept, I’ve seen free tickets at the libraries, but I’ve never visited. I realized Arcosanti has a 30&#x2F;50 problem: it’s still…",
-      "postedAt": "2026-12-09T15:24:05.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "There was a recent submission about Arcosanti, the concept proto-city in Arizona’s high desert. I’ve driven past this project hundreds of times. I’m interested in the concept, I’ve seen free tickets at the libraries, but I’ve never visited. I realized Arcosanti has a 30&#x2F;50 problem: it’s still…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50823118",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50823118",
-      "title": "Ask HN: Could frontier AI help find a cure for ALS?",
-      "excerpt": "I hope that maybe this post reaches a person with influence on frontier AI labs' research. My friend's dad is suffering from ALS and is slowly losing control of his muscles. There is no cure atm unfortunately. You really can not even fight it. It's a brutal disease. I think that it would be really…",
-      "postedAt": "2026-12-09T14:38:22.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I hope that maybe this post reaches a person with influence on frontier AI labs' research. My friend's dad is suffering from ALS and is slowly losing control of his muscles. There is no cure atm unfortunately. You really can not even fight it. It's a brutal disease. I think that it would be really…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50822944",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50822944",
-      "title": "Why are we taking AI executives seriously?",
-      "excerpt": "Why when it comes to AI does it seem literally everyone is under some sort of psychosis? And not only about whether current LLMs are conscious, or figuring out things humans could never possibly figure out, or you know, fundamentally breaking the laws of physics or something. But the psychosis…",
-      "postedAt": "2026-12-09T14:23:33.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Why when it comes to AI does it seem literally everyone is under some sort of psychosis? And not only about whether current LLMs are conscious, or figuring out things humans could never possibly figure out, or you know, fundamentally breaking the laws of physics or something. But the psychosis…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50822803",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50822803",
-      "title": "Ask HN: Are you still doing human code reviews?",
-      "excerpt": "Between DHH declaring they are no longer doing code reviews, and AI increasing our daily builds by 20 to 40 tickets, I feel I am running out of brain to delegate to all of them.",
-      "postedAt": "2026-12-09T14:12:48.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Between DHH declaring they are no longer doing code reviews, and AI increasing our daily builds by 20 to 40 tickets, I feel I am running out of brain to delegate to all of them.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
