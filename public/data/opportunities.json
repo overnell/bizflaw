@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T07:56:01.507Z",
-  "itemCount": 111,
+  "generatedAt": "2026-12-10T19:23:03.354Z",
+  "itemCount": 115,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -182,6 +182,42 @@
         "confidence": 0.93
       },
       "score": 94
+    },
+    {
+      "id": "proc-ukcf-ocds-b5fd17-b7092576-b6a0-417d-9601-c8bb7a73bc36",
+      "source": "procurement",
+      "sourceDetail": "UK Contracts Finder · Software RFP",
+      "url": "https://www.contractsfinder.service.gov.uk/Notice/f18b1587-68e6-48b6-9c24-113073c5e97c",
+      "title": "CA18812 - Customer Relationship Management Platform (CRM) (GBP 800k)",
+      "excerpt": "Buyer organization: Bedford College. Estimated contract value: GBP 800,000. Submission deadline: 2027-01-11. This further competition is being carried out to appoint a suitably experienced supplier to design, implement and support a Customer Relationship Management Platform (CRM) for The Bedford…",
+      "postedAt": "2026-12-10T12:18:13.000Z",
+      "collectedAt": "2026-12-10T19:23:03.354Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Educational institution operates disconnected systems across admissions, marketing, and employer engagement, causing fragmented data and manual effort.",
+        "affectedRole": "Admissions and Stakeholder Engagement Teams",
+        "buyerRole": "CIO / Director of Operations",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "disconnected processes and systems",
+        "topic": "education crm",
+        "consultingAngle": "CRM implementation, data migration, and workflow automation for higher education.",
+        "productIdea": "Unified education CRM integrating admissions, employer engagement, and apprenticeship onboarding.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.95
+      },
+      "score": 92,
+      "marketRealityCheck": {
+        "existingCompetitors": "Salesforce $75/user/mo, Slate custom $30k+/yr, TargetX $50/user/mo, Ellucian $2k+/mo, HubSpot $45/mo, Zoho $30/mo, AdmitHub custom, Hobsons custom",
+        "pricingCliffGap": "Enterprise tiers lock full admissions‑employer integration behind $2k+/mo or per‑user pricing; apprenticeship onboarding absent except via costly custom add‑ons",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-10T19:23:03.354Z",
+        "sourceUrls": [
+          "https://github.com/KimberlyCrawford/Graduate-Admissions-Student-Success-Analytics-System"
+        ]
+      }
     },
     {
       "id": "opp-002",
@@ -373,6 +409,105 @@
           "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
         ]
       }
+    },
+    {
+      "id": "reg-kev-CVE-2026-136858",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-136858",
+      "title": "CISA KEV Mandate: JetBrains TeamCity (CVE-2026-136858) due 2026-12-13",
+      "excerpt": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability. JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an…",
+      "postedAt": "2026-12-10T00:00:00.000Z",
+      "collectedAt": "2026-12-10T19:23:03.354Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must remediate a critical JetBrains TeamCity build-agent vulnerability and complete BOD 26-04 compliance before the federal deadline.",
+        "affectedRole": "DevSecOps / Security Operations",
+        "buyerRole": "CISO / VP of Engineering",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual patching and forensics triage",
+        "topic": "kev compliance",
+        "consultingAngle": "Emergency TeamCity patching, build-agent audit, and BOD 26-04 forensics triage.",
+        "productIdea": "Automated CISA KEV vulnerability tracker and CI/CD build-agent compliance scanner.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.92
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io ($180‑$250/mo), Qualys VM ($200‑$260/mo), Rapid7 InsightVM (~$200/mo), Snyk ($49‑$200/mo), GitHub Advanced Security (≈$200/mo), GitLab Ultimate (≈$299/mo), Aqua Security (≈$250/mo), Prisma Cloud (≈$300/mo)",
+        "pricingCliffGap": "Full KEV feed & automated TeamCity agent compliance only in enterprise tiers >$2k/mo; lower tiers lack real‑time alerts and multi‑agent sync.",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-10T19:23:03.354Z",
+        "sourceUrls": [
+          "https://github.com/okanyildiz/WindowsSecurityAudit",
+          "https://github.com/capetron/vulnerability-assessment-template",
+          "https://github.com/GautamTalksDev/cra-clock",
+          "https://github.com/CSOAI-ORG/cisa-kev-mcp"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-147577",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-147577",
+      "title": "CISA KEV Mandate: Fortinet FortiAnalyzer and FortiManager (CVE-2026-147577) due 2026-12-13",
+      "excerpt": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability. Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS…",
+      "postedAt": "2026-12-10T00:00:00.000Z",
+      "collectedAt": "2026-12-10T19:23:03.354Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must patch a critical Fortinet FortiAnalyzer/FortiManager authentication flaw and audit internet exposure before the federal deadline.",
+        "affectedRole": "Network Security / IT Operations",
+        "buyerRole": "CISO / IT Director",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual asset exposure checks and patching",
+        "topic": "kev compliance",
+        "consultingAngle": "Fortinet appliance exposure assessment, emergency patching, and BOD 26-04 compliance reporting.",
+        "productIdea": "Automated network appliance exposure scanner and KEV remediation tracking tool.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.92
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io (KEV feed, $180‑$250/mo for 10‑20 assets), Qualys VMDR (enterprise tier ≈$2k/mo), Rapid7 InsightVM (≈$2k/mo), Kenna Security (≈$2k/mo), UpGuard (≈$300‑$500/mo)",
+        "pricingCliffGap": "Multi‑entity dashboards, API‑driven remediation, and unlimited asset sync unlock only at $2k+/mo enterprise tiers; lower tiers lack automated KEV tracking.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-10T19:23:03.354Z"
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-0342",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0342",
+      "title": "CISA KEV Mandate: Palo Alto Networks PAN-OS (CVE-2026-0342) due 2026-12-24",
+      "excerpt": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability. Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected…",
+      "postedAt": "2026-12-10T00:00:00.000Z",
+      "collectedAt": "2026-12-10T19:23:03.354Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must rapidly assess PAN-OS internet exposure, apply SAML mitigations, and document BOD 26-04 forensics compliance before the CISA deadline.",
+        "affectedRole": "Security Operations Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual firewall inventory checks and ad-hoc patching spreadsheets",
+        "topic": "cisa kev compliance",
+        "consultingAngle": "Sell rapid PAN-OS exposure audits, mitigation deployment, and BOD 26-04 compliance documentation.",
+        "productIdea": "Automated CISA KEV firewall exposure scanner and BOD 26-04 compliance tracker.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 88
     },
     {
       "id": "gh-6865104895",
@@ -1555,30 +1690,6 @@
       "score": 76
     },
     {
-      "id": "opp-021",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Discussion",
-      "url": "https://news.ycombinator.com/item?id=42059812",
-      "title": "Automated CSV/Excel onboarding imports failing on 60% of mid-market customer migrations",
-      "excerpt": "Every time a new customer signs up, our onboarding specialists spend 12 hours cleaning broken date formats, merged Excel cells, and duplicate SKUs before the customer can even log in and see value.",
-      "postedAt": "2026-11-19T13:10:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "B2B SaaS time-to-value is delayed by weeks because customer success teams manually scrub messy legacy Excel/CSV exports during onboarding.",
-        "affectedRole": "Customer Implementation Specialist",
-        "buyerRole": "VP of Customer Success",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "CS reps manually editing customer spreadsheets in Excel and running one-off Python clean-up scripts via engineering.",
-        "topic": "B2B Onboarding & EDI",
-        "consultingAngle": "Design a guided self-serve ingestion wizard with fuzzy column mapping, inline cell validation, and dry-run preview before committing records.",
-        "confidence": 0.84
-      },
-      "score": 76
-    },
-    {
       "id": "hn-50825804",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -2074,6 +2185,33 @@
         "confidence": 0.85
       },
       "score": 66
+    },
+    {
+      "id": "eco-discuss-frappe-io-166293",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/asking-claude-or-chatgpt-questions-on-erpnext-data-without-exporting-csvs/166293",
+      "title": "Asking Claude or ChatGPT questions on ERPNext data, without exporting CSVs",
+      "excerpt": "...going through role permissions is hard to match with a database user. One thing I'd add: since the AI signs in as a normal user, it can also create, edit or delete whatever that user's role allows. Keeping it strictly read-only means building a role with read access on every doctype the AI…",
+      "postedAt": "2026-12-10T07:10:43.190Z",
+      "collectedAt": "2026-12-10T19:23:03.354Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Teams want to query ERPNext data with AI without exporting CSVs or risking write-access via overly broad user roles.",
+        "affectedRole": "Operations Analyst",
+        "buyerRole": "IT Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Exporting CSVs manually or building custom read-only doctype roles",
+        "topic": "erp ai integration",
+        "consultingAngle": "Configure secure read-only ERPNext AI connectors and role-based data governance.",
+        "productIdea": "Read-only AI copilot connector for ERPNext with automatic RBAC enforcement.",
+        "targetPrice": "$99-$249/mo",
+        "confidence": 0.85
+      },
+      "score": 65
     },
     {
       "id": "gh-6890223994",
