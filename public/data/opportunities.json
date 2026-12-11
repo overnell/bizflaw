@@ -1,8 +1,47 @@
 {
-  "generatedAt": "2026-12-10T19:23:03.354Z",
-  "itemCount": 115,
+  "generatedAt": "2026-12-11T07:47:18.328Z",
+  "itemCount": 124,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
+    {
+      "id": "eco-community-n8n-io-335119",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/your-ai-agents-mcp-client-tool-can-see-every-tool-on-the-server-which-ones-should-ask-you-first/335119",
+      "title": "Your AI Agent's MCP Client Tool can see every tool on the server. Which ones should ask you first?",
+      "excerpt": "When you plug an MCP Client Tool into an AI Agent, the default is to give the agent every tool the server lists. On a payments, email or CRM server, that usually means read tools and write tools side by side: right next to and . The agent doesn’t treat them differently. To the model, they are all…",
+      "postedAt": "2026-12-10T10:11:35.600Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI agents connected via MCP have broad access to all connected tools, creating high risk of unauthorized data deletion or financial transactions.",
+        "affectedRole": "Security Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Restricting API keys or manual human-in-the-loop review at the end of the chain",
+        "topic": "ai governance",
+        "consultingAngle": "Develop AI security policies and granular RBAC frameworks for LLM-integrated operational agents.",
+        "productIdea": "Governance layer/proxy for MCP servers that requires human approval for specific write/delete tool calls",
+        "targetPrice": "$299-$799/mo",
+        "confidence": 0.95
+      },
+      "score": 99,
+      "marketRealityCheck": {
+        "existingCompetitors": "Guardrails AI (plans $199–$799/mo), Fiddler (enterprise from $2,000/mo), Truera (custom >$3k/mo), Arize AI (Standard $500/mo), OpenAI policy tools (pay‑as‑you‑go).",
+        "pricingCliffGap": "Guardrails caps policy-as-code to text generation, no real‑time MCP tool gating; Fiddler’s lowest tier lacks multi‑entity sync and human‑approval workflow.",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-11T07:47:18.328Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=47042470",
+          "https://news.ycombinator.com/item?id=47525283",
+          "https://news.ycombinator.com/item?id=47109076",
+          "https://news.ycombinator.com/item?id=42187132"
+        ]
+      }
+    },
     {
       "id": "eco-community-n8n-io-332988",
       "source": "ecosystems",
@@ -1768,6 +1807,33 @@
       "score": 74
     },
     {
+      "id": "hn-50848034",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50848034",
+      "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware",
+      "excerpt": "Contemporary[0] high-end[1] LLMs are very good at implementing specifications, the more specified the better, and can run autonomously for >12 hours without struggling. I've seen people report multi-day sessions, and presumably recent results such as the Riemann proof were on the long side.…",
+      "postedAt": "2026-12-11T03:05:40.000Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI coding agents fail to fully implement features, incorrectly deferring incomplete work to 'backlogs' rather than finishing tasks.",
+        "affectedRole": "Senior Developer",
+        "buyerRole": "Head of Engineering",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual review cycles, human-in-the-loop interventions, repetitive prompt engineering",
+        "topic": "ai code quality",
+        "consultingAngle": "Audit agentic workflows and install automated 'verifier' agents that enforce TDD-loop completion before code approval.",
+        "productIdea": "A verification agent layer that forces AI coding agents to loop until test-driven coverage is achieved",
+        "targetPrice": "$150-$400/mo",
+        "confidence": 0.85
+      },
+      "score": 73
+    },
+    {
       "id": "hn-50796383",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -1788,6 +1854,33 @@
         "existingWorkaround": "none",
         "topic": "app store compliance",
         "consultingAngle": "Help navigate Apple App Store review process, fix compliance issues, and expedite approval for invoicing software.",
+        "confidence": 0.9
+      },
+      "score": 73
+    },
+    {
+      "id": "eco-community-n8n-io-334203",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/how-do-you-catch-webhook-triggers-that-never-fired/334203",
+      "title": "How do you catch webhook triggers that never fired?",
+      "excerpt": "When n8n restarts or is down, incoming webhooks (Stripe, Shopify, forms) can be lost, and nothing tells you, because the workflow simply never runs. For those running n8n in production: 1. Has this happened to you? How did you notice? 2. What was lost: payments, orders, leads? 3. What do you do…",
+      "postedAt": "2026-12-07T11:57:07.657Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Silent failure of automation platforms during downtime causes lost revenue and broken business processes without alerting operations teams.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "Head of Operations",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual 'check-up' drills comparing source provider events vs. internal database runs",
+        "topic": "monitoring observability",
+        "consultingAngle": "Implement automated reconciliation services for companies that rely on high-volume webhook-driven workflows.",
+        "productIdea": "Monitoring service that reconciles webhook events from Stripe/Shopify against internal system logs and alerts on gaps",
+        "targetPrice": "$149-$499/mo",
         "confidence": 0.9
       },
       "score": 73
@@ -2027,6 +2120,60 @@
         "confidence": 0.95
       },
       "score": 67
+    },
+    {
+      "id": "hn-50843208",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50843208",
+      "title": "Ask HN: Will next-gen models need to RL on theory of mind of other models",
+      "excerpt": "I feel like as we keep climbing the meta layer ladder we start needing agents to manage agents on agents. But do today’s models excel at predicting the results, and outcomes from managing other models over long horizons. I’ve tried these workflows in Claude Code but I feel Opus 5.5 struggles to…",
+      "postedAt": "2026-12-10T19:42:45.000Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Inability to manage complex, multi-agent workflows reliably where agents delegate tasks to other agents without predictable outcomes.",
+        "affectedRole": "AI Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual prompt chaining and fragile scripts in IDEs",
+        "topic": "ai agent ops",
+        "consultingAngle": "Implement evaluation frameworks and state management for multi-agent systems to ensure predictable production-grade AI outputs.",
+        "productIdea": "Multi-agent orchestration dashboard with state visualization and failure-recovery protocols for long-horizon AI tasks",
+        "targetPrice": "$299-$899/mo",
+        "confidence": 0.9
+      },
+      "score": 66
+    },
+    {
+      "id": "eco-community-n8n-io-335102",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/same-webhook-arrives-3-times-is-remove-duplicates-enough-or-do-you-put-a-unique-key-in-the-database/335102",
+      "title": "Same webhook arrives 3 times: is Remove Duplicates enough, or do you put a unique key in the database?",
+      "excerpt": "My setup: the Webhook node answers 200 straight away, a Code node takes the sender’s id header ( , ) or hashes the body with sorted keys, and Remove Duplicates with “seen in previous executions” drops anything it has seen. On n8n 2.34.4 with a mock receiver, one event sent 3 times ran the action…",
+      "postedAt": "2026-12-10T09:00:26.140Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Integration workflows often process duplicate webhooks, leading to double-billing, duplicate orders, or inconsistent database states when systems retry requests.",
+        "affectedRole": "Automation Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual database checks or complex hash-based deduplication logic in custom code",
+        "topic": "integration reliability",
+        "consultingAngle": "Help companies audit and secure critical business integrations against duplicate event processing and data corruption.",
+        "productIdea": "Idempotency middleware proxy that automatically tracks webhook event IDs to block duplicates before processing",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.9
+      },
+      "score": 66
     },
     {
       "id": "eco-community-n8n-io-334427",
@@ -2684,6 +2831,33 @@
       "score": 59
     },
     {
+      "id": "hn-50844369",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50844369",
+      "title": "Ask HN: Claude Code caps subagents on subscriptions compared to Bedrock",
+      "excerpt": "Has anyone else experienced this? I use both for personal and work use. Getting subagents to consistently spawn on the subscription is like pulling teeth; you have to be specific each time. When it's via Bedrock - per token price, it consistently spawns them every time. This is obviously…",
+      "postedAt": "2026-12-10T21:00:55.000Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Unpredictable AI sub-agent spawning and performance throttling in SaaS subscription models compared to direct API usage.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "Engineering Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual switching to per-token API access via Bedrock/OpenAI",
+        "topic": "ai agent orchestration",
+        "consultingAngle": "Help companies migrate from chat-based AI subscriptions to API-first agentic infrastructure for stability and cost control.",
+        "productIdea": "Middleware that creates an API gateway/orchestration layer for reliable agent sub-task management",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 57
+    },
+    {
       "id": "gh-6865728194",
       "source": "github",
       "sourceDetail": "github.com/BWBama85/ai-dev-baseline",
@@ -2807,6 +2981,33 @@
         "topic": "ci cd pipeline",
         "consultingAngle": "Standardize and secure CI/CD workflow definitions to eliminate flaky builds and deployment errors.",
         "confidence": 0.9
+      },
+      "score": 56
+    },
+    {
+      "id": "eco-community-n8n-io-331829",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/do-you-pin-your-models-or-let-them-get-swapped-for-you/331829",
+      "title": "Do you pin your models, or let them get swapped for you?",
+      "excerpt": "Hey n8n Community, Gemini 2.5 Pro and 2.5 Flash shut down on Tuesday, and calls to them just get routed to the newer models and billed at the new rates. No error, no interruption, your workflow keeps running on something else at a different price and never mentions it. That is the thing I keep…",
+      "postedAt": "2026-11-29T13:12:05.919Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "LLM providers silently deprecate and reroute models, changing client workflow outputs and billing without alerts.",
+        "affectedRole": "AI Automation Engineer",
+        "buyerRole": "Head of Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual model pinning in config with scheduled test workflows",
+        "topic": "llm governance",
+        "consultingAngle": "Audit and implement model version pinning, regression testing, and cost alerting for client AI workflows.",
+        "productIdea": "Automated LLM deprecation monitor, version pinning proxy, and prompt regression alerting for production workflows.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.75
       },
       "score": 56
     },
@@ -3061,6 +3262,60 @@
         "confidence": 0.75
       },
       "score": 46
+    },
+    {
+      "id": "eco-community-n8n-io-331954",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/free-shopify-csv-preflight-validator-auto-fixer-workflow-prevents-silent-variant-drops/331954",
+      "title": "Free Shopify CSV Preflight Validator & Auto-Fixer workflow (prevents silent variant drops)",
+      "excerpt": "Many Shopify product import workflows fail halfway or silently drop variants because raw supplier CSVs contain: Duplicate handles or duplicate Color/Size variant...",
+      "postedAt": "2026-11-30T03:47:36.717Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Shopify product import workflows fail or silently drop variants due to messy supplier CSVs with duplicate handles or variant attributes.",
+        "affectedRole": "E-commerce Operations Manager",
+        "buyerRole": "Head of E-commerce",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "n8n workflow scripts or manual CSV editing",
+        "topic": "shopify csv validation",
+        "consultingAngle": "Build automated supplier CSV preflight and catalog sync pipelines for Shopify merchants.",
+        "productIdea": "Automated Shopify supplier CSV validator and auto-fixer preventing silent variant drops before import.",
+        "targetPrice": "$49-$149/mo",
+        "confidence": 0.75
+      },
+      "score": 46
+    },
+    {
+      "id": "hn-50847563",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50847563",
+      "title": "Ask HN: How to create worktests in the AI coding era?",
+      "excerpt": "Trying to hire engineers and one step in the process is a work test. Now we don't want to limit the use of AI, however, AI makes even bad engineers finish complex work tests. How can you distinguish between an engineer who used AI to steer the direction of the test and made decisions by…",
+      "postedAt": "2026-12-11T02:00:03.000Z",
+      "collectedAt": "2026-12-11T07:47:18.328Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Engineering hiring teams struggle to evaluate whether candidates genuinely understand tradeoffs or merely let AI generate take-home work tests.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "VP of Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "Manual code review and follow-up interviews",
+        "topic": "ai hiring assessment",
+        "consultingAngle": "Design AI-era technical interviewing rubrics and work-test frameworks for engineering teams.",
+        "productIdea": "AI-aware coding assessment platform that tracks candidate prompts, decision tradeoffs, and code comprehension.",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.7
+      },
+      "score": 45
     }
   ]
 }
