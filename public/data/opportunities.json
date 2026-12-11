@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T07:47:18.328Z",
-  "itemCount": 124,
+  "generatedAt": "2026-12-11T19:19:05.432Z",
+  "itemCount": 125,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -1940,30 +1940,6 @@
       "score": 73
     },
     {
-      "id": "opp-032",
-      "source": "github",
-      "sourceDetail": "github.com/hashicorp/terraform",
-      "url": "https://github.com/hashicorp/terraform/issues/36019",
-      "title": "Detecting console-click infrastructure drift before Terraform destroys production networking",
-      "excerpt": "During a 2 AM outage someone edited an AWS security group in the console. Two weeks later, an unrelated Terraform apply silently queued deletion of that rule and took down payment webhooks.",
-      "postedAt": "2026-11-20T08:15:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Emergency console changes during incidents create silent Terraform state drift that causes unexpected production outages weeks later during routine deployments.",
-        "affectedRole": "Cloud Infrastructure Lead",
-        "buyerRole": "VP of Infrastructure",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Asking engineers in Slack 'did anyone touch AWS console lately?' before running terraform apply.",
-        "topic": "DevSecOps & CI Bottlenecks",
-        "consultingAngle": "Implement scheduled read-only drift detection with automated Slack diffs and break-glass IAM role tracking tied to incident tickets.",
-        "confidence": 0.86
-      },
-      "score": 73
-    },
-    {
       "id": "gh-6915149144",
       "source": "github",
       "sourceDetail": "github.com/agentgateway/agentgateway",
@@ -2120,6 +2096,33 @@
         "confidence": 0.95
       },
       "score": 67
+    },
+    {
+      "id": "hn-50849975",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50849975",
+      "title": "Ask HN: Annoying my team with PRs all day",
+      "excerpt": "We are all busy and our team chat is basically everyone posting MRs all day so they can get the checkmark to merge it. Half the team leaves the AI slop description so it becomes impossible to read without losing your mind. On top of that, I myself feel like I’m annoying people because in the world…",
+      "postedAt": "2026-12-11T08:02:42.000Z",
+      "collectedAt": "2026-12-11T19:19:05.432Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI-generated pull request descriptions and code create noise, leading to review fatigue and degraded quality control in software engineering teams.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "CTO / Head of Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual code review and team friction",
+        "topic": "devops pr governance",
+        "consultingAngle": "Implement automated PR governance policies and AI-validation workflows to restore review standards.",
+        "productIdea": "CI/CD tool that auto-validates AI PR descriptions against team style guides and blocks low-quality noise commits.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 66
     },
     {
       "id": "hn-50843208",
@@ -2332,6 +2335,33 @@
         "confidence": 0.85
       },
       "score": 66
+    },
+    {
+      "id": "eco-community-n8n-io-335247",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/how-do-you-structure-outbound-voice-ai-call-workflows-with-compliance-guards/335247",
+      "title": "How do you structure outbound voice AI call workflows with compliance guards?",
+      "excerpt": "Hi all, I have been building outbound voice AI campaigns in n8n and I would like to compare notes on how people keep them safe, because the calling part is the easy bit and the guard rails are where workflows get messy. The shape I have settled on, in order, before any call is placed: A…",
+      "postedAt": "2026-12-10T22:21:35.343Z",
+      "collectedAt": "2026-12-11T19:19:05.432Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Teams running outbound voice AI campaigns struggle to enforce DNC checks and compliance guardrails.",
+        "affectedRole": "Automation Engineer",
+        "buyerRole": "Head of Sales Operations",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom n8n sub-workflows with manual E.164 normalization and Data Table DNC lookups",
+        "topic": "voice ai compliance",
+        "consultingAngle": "Build compliant outbound voice AI pipelines with automated DNC and TCPA guardrails.",
+        "productIdea": "Pre-dial compliance API and n8n node for DNC scrubbing, E.164 normalization, and campaign guardrails.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.85
+      },
+      "score": 65
     },
     {
       "id": "eco-discuss-frappe-io-166293",
