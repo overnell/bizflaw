@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T07:31:00.306Z",
-  "itemCount": 128,
+  "generatedAt": "2026-12-12T19:07:30.739Z",
+  "itemCount": 127,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -1070,30 +1070,6 @@
       "score": 82
     },
     {
-      "id": "opp-033",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=42044210",
-      "title": "Ask HN: Validating insurance prior-authorization PDFs and payer portal denials automatically",
-      "excerpt": "Our multi-site physical therapy group has 14 billing staff manually logging into 22 regional payer portals daily just to check claim status and re-upload missing clinical notes.",
-      "postedAt": "2026-11-12T15:00:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Outpatient clinic groups employ entire teams solely to check fragmented payer portals and re-submit denied insurance prior authorizations manually.",
-        "affectedRole": "Revenue Cycle Operations Lead",
-        "buyerRole": "COO / VP of Revenue Cycle",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 5,
-        "budgetSignal": "explicit",
-        "existingWorkaround": "14 full-time billing specialists rotating through 22 browser tabs and spreadsheets.",
-        "topic": "Healthcare & Regulated Exports",
-        "consultingAngle": "Integrate EDI 278/277 clearinghouse APIs with automated denial-reason classification and missing-documentation pre-checks before claim submission.",
-        "confidence": 0.87
-      },
-      "score": 82
-    },
-    {
       "id": "reg-kev-CVE-2026-140097",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -1818,30 +1794,6 @@
         "productIdea": "ERPNext plugin to enforce hard validation on account balances before payment entry submission.",
         "targetPrice": "$50-$150/mo",
         "confidence": 0.9
-      },
-      "score": 74
-    },
-    {
-      "id": "opp-025",
-      "source": "stackexchange",
-      "sourceDetail": "Software Engineering Stack Exchange",
-      "url": "https://softwareengineering.stackexchange.com/questions/455840",
-      "title": "Maintaining 200+ fragile Playwright scrapers for freight carrier tracking portals lacking APIs",
-      "excerpt": "Ocean and drayage carriers change their portal DOM every month. Whenever a login CAPTCHA or table selector breaks, our logistics coordinators revert to calling port dispatchers by phone for 1,200 containers.",
-      "postedAt": "2026-11-21T10:30:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Freight forwarders and logistics SaaS platforms lose live shipment visibility whenever regional carrier portals alter layouts or anti-bot protections.",
-        "affectedRole": "Logistics Automation Engineer",
-        "buyerRole": "VP of Operations / Head of Product",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Offshore ops teams manually checking carrier websites and updating Excel tracking boards when scrapers fail.",
-        "topic": "ERP & Supply Chain Sync",
-        "consultingAngle": "Combine EDI 315/214 carrier feeds with self-healing visual extraction fallbacks and staleness-triggered human-in-the-loop queues.",
-        "confidence": 0.81
       },
       "score": 74
     },
@@ -2952,6 +2904,33 @@
         "confidence": 0.9
       },
       "score": 59
+    },
+    {
+      "id": "eco-community-n8n-io-335677",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/website-form-to-hubspot-one-contact-per-person-even-when-the-phone-is-typed-differently/335677",
+      "title": "Website form to HubSpot: one contact per person, even when the phone is typed differently",
+      "excerpt": "One gap I'd check on the phone-only path. Email is the only key HubSpot dedupes on by itself, which is why the 409 saves you there. Two phone-only submissions a few seconds apart get no 409, and the search can miss the fi...",
+      "postedAt": "2026-12-12T09:04:13.659Z",
+      "collectedAt": "2026-12-12T19:07:30.739Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "HubSpot creates duplicate contacts from web forms when phone numbers are formatted differently or submitted without email.",
+        "affectedRole": "Revenue Operations Manager",
+        "buyerRole": "VP of Marketing or RevOps",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom n8n workflow with search and 409 conflict handling",
+        "topic": "crm deduplication",
+        "consultingAngle": "Sell HubSpot data hygiene audits and custom form-to-CRM deduplication workflows.",
+        "productIdea": "HubSpot phone normalization and real-time contact deduplication middleware for web forms.",
+        "targetPrice": "$79-$249/mo",
+        "confidence": 0.85
+      },
+      "score": 58
     },
     {
       "id": "hn-50844369",
