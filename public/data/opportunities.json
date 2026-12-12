@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T19:19:05.432Z",
-  "itemCount": 125,
+  "generatedAt": "2026-12-12T07:31:00.306Z",
+  "itemCount": 128,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -1094,6 +1094,45 @@
       "score": 82
     },
     {
+      "id": "reg-kev-CVE-2026-140097",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-140097",
+      "title": "CISA KEV Mandate: Vite Vite (CVE-2026-140097) due 2026-12-14",
+      "excerpt": "Vite Improper Encoding or Escaping of Output Vulnerability. Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.…",
+      "postedAt": "2026-12-11T00:00:00.000Z",
+      "collectedAt": "2026-12-12T07:31:00.306Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must remediate a Vite RCE vulnerability and prove BOD 26-04 compliance before the federal deadline.",
+        "affectedRole": "Security Engineer",
+        "buyerRole": "CISO / VP of Security",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual asset exposure evaluation and patching",
+        "topic": "vulnerability compliance",
+        "consultingAngle": "Offer rapid CISA KEV remediation, forensics triage, and BOD 26-04 compliance auditing.",
+        "productIdea": "Automated CISA KEV tracking, Vite exposure scanning, and BOD 26-04 compliance reporting tool.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 81,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io (VMDR) $200-$300/mo, Qualys VMDR $250-$400/mo, Rapid7 InsightVM $250-$350/mo, Snyk Vulnerability Management $150-$250/mo, Kenna Security $300-$500/mo",
+        "pricingCliffGap": "Enterprise tiers lock API access and multi‑entity reporting above $2k/mo; lower tiers lack automated CISA KEV feed integration and BOD‑26‑04 specific compliance dashboards.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-12T07:31:00.306Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=39837994",
+          "https://github.com/okanyildiz/WindowsSecurityAudit",
+          "https://github.com/capetron/vulnerability-assessment-template",
+          "https://github.com/NubleX/FirmProof"
+        ]
+      }
+    },
+    {
       "id": "reg-kev-CVE-2026-23871",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -2179,6 +2218,33 @@
       "score": 66
     },
     {
+      "id": "eco-discuss-frappe-io-166289",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/showcase-checking-supplier-order-confirmations-against-erpnext-purchase-orders-beta-testers-wanted/166289",
+      "title": "Showcase: checking supplier order confirmations against ERPNext Purchase Orders (beta testers wanted",
+      "excerpt": "Hi everyone, I’m building Noctuo, a hosted service that checks suppliers’ order confirmations against your Purchase Orders in ERPNext. It’s in a small beta. I’m looking for ERPNext users to test it, and for your views on how it uses ERPNext’s API. ### The problem The supplier answers your PO with…",
+      "postedAt": "2026-12-10T07:07:44.427Z",
+      "collectedAt": "2026-12-12T07:31:00.306Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Suppliers send PDF order confirmations with price, unit, or date mismatches against ERPNext Purchase Orders.",
+        "affectedRole": "Procurement Manager",
+        "buyerRole": "VP of Operations / CFO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual line-by-line PDF comparison or catching errors at invoice",
+        "topic": "procurement reconciliation",
+        "consultingAngle": "Implement automated PO-to-order-confirmation matching workflows for ERPNext manufacturers.",
+        "productIdea": "Automated PDF supplier order confirmation parser and line-item reconciler for ERPNext.",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.92
+      },
+      "score": 66
+    },
+    {
       "id": "eco-community-n8n-io-334427",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -2335,6 +2401,33 @@
         "confidence": 0.85
       },
       "score": 66
+    },
+    {
+      "id": "se-security-289512",
+      "source": "stackexchange",
+      "sourceDetail": "Information Security Stack Exchange",
+      "url": "https://security.stackexchange.com/questions/289512/how-can-vulnerability-matching-be-made-reliable-when-correlating-security-adviso",
+      "title": "How can vulnerability matching be made reliable when correlating security advisories with hardware and firmware inventories?",
+      "excerpt": "We are designing an automated vulnerability monitoring process for an organization with limited IT security resources. The proposed approach consists of: Maintaining an inventory of hardware models, software, operating systems, and firmware versions. Automatically collecting security advisories…",
+      "postedAt": "2026-12-11T13:41:09.000Z",
+      "collectedAt": "2026-12-12T07:31:00.306Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "IT teams struggle to reliably match security advisories to hardware and firmware inventories due to inconsistent vendor naming and incomplete CPEs.",
+        "affectedRole": "IT Security / Systems Administrator",
+        "buyerRole": "IT Director / CISO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual advisory correlation and custom ticketing workflows",
+        "topic": "vulnerability management",
+        "consultingAngle": "Implement automated asset normalization and advisory-to-ticketing pipelines for lean IT teams.",
+        "productIdea": "Automated hardware/firmware inventory normalizer that maps vendor advisories to ticketing systems without CPEs.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 65
     },
     {
       "id": "eco-community-n8n-io-335247",
