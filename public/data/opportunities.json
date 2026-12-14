@@ -1,8 +1,45 @@
 {
-  "generatedAt": "2026-12-14T08:17:46.514Z",
-  "itemCount": 140,
+  "generatedAt": "2026-12-14T19:26:00.511Z",
+  "itemCount": 135,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
+    {
+      "id": "proc-ukcf-ocds-b5fd17-5d6afb42-0b0b-4bf0-944c-17829bc54af9",
+      "source": "procurement",
+      "sourceDetail": "UK Contracts Finder · Software RFP",
+      "url": "https://www.contractsfinder.service.gov.uk/Notice/db64edb7-2274-48cf-b0cd-ae67da4ff84f",
+      "title": "Supply of Medical Supplies and Equipment (GBP 5000k)",
+      "excerpt": "Buyer organization: UNITE PROCUREMENT UK LIMITED. Estimated contract value: GBP 5,000,000. Submission deadline: 2027-01-04. Unite Procurement UK Limited (part of Unite Holding SE), on behalf of the Ministry of Defence, is seeking suppliers to join the Unite Procurement Platform to support the…",
+      "postedAt": "2026-12-14T14:17:46.000Z",
+      "collectedAt": "2026-12-14T19:26:00.511Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Vendors require automated compliance mapping and supply chain integration to meet UK Ministry of Defence procurement platform standards.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "Director of Sales",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual compliance data entry",
+        "topic": "procurement supply chain",
+        "consultingAngle": "Assist vendors in configuring EDI/API integrations and ISO compliance documentation for UK defense procurement portals.",
+        "productIdea": "EDI/compliance connector for Ministry of Defence procurement platforms.",
+        "targetPrice": "$499+/mo",
+        "confidence": 0.95
+      },
+      "score": 99,
+      "marketRealityCheck": {
+        "existingCompetitors": "Coupa, Jaggaer, Ivalua, SAP Ariba, GEP SMART, SPS Commerce, TrueCommerce, DiCentral, OpenSCM (free)",
+        "pricingCliffGap": "Enterprise tiers start $2k‑$5k/mo for multi‑entity EDI; lower tiers lack MoD‑specific compliance mapping or only offer per‑transaction fees, not flat $500/mo.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-14T19:26:00.511Z",
+        "sourceUrls": [
+          "https://github.com/api-evangelist/wesco-international",
+          "https://github.com/Touhid3elahi/openscm"
+        ]
+      }
+    },
     {
       "id": "eco-community-n8n-io-335119",
       "source": "ecosystems",
@@ -989,6 +1026,39 @@
       "score": 84
     },
     {
+      "id": "hn-50893651",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50893651",
+      "title": "Ask HN: Enterprise Software for Tracking ESOPs?",
+      "excerpt": "I am looking for an enterprise software which can be used to create, manage and track employee stock option issuance, vesting schedules, strike price etc everything. Is there any enterprise software you all are aware of? Free or paid both will work",
+      "postedAt": "2026-12-14T17:40:09.000Z",
+      "collectedAt": "2026-12-14T19:26:00.511Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Difficulty in finding robust, compliant software for managing employee stock option issuance and vesting schedules.",
+        "affectedRole": "HR Manager",
+        "buyerRole": "CFO",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual spreadsheets, legal counsel",
+        "topic": "equity management",
+        "consultingAngle": "Equity compensation setup and ESOP policy management for startups.",
+        "productIdea": "Simplified ESOP management and vesting tracking platform for early-stage companies.",
+        "targetPrice": "$150-$500/mo",
+        "confidence": 0.9
+      },
+      "score": 83,
+      "marketRealityCheck": {
+        "existingCompetitors": "Carta (≈$2,500/mo), Shareworks/Capshare (custom >$1k/mo), Pulley ($250/mo), Certify ($199/mo), Eqvista ($49/mo), Vestd ($49/mo), Shoobx ($250/mo), Capdesk ($150/mo)",
+        "pricingCliffGap": "Advanced multi‑entity sync, 409A compliance, and board reporting are locked behind $2k+/mo enterprise tiers.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-14T19:26:00.511Z"
+      }
+    },
+    {
       "id": "opp-023",
       "source": "github",
       "sourceDetail": "github.com/prometheus/prometheus",
@@ -1759,6 +1829,33 @@
       "score": 76
     },
     {
+      "id": "hn-50891999",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50891999",
+      "title": "Ask HW: What challenges have you faced when introducing AI into your business?",
+      "excerpt": "I've been providing Dolibarr ERP customisation and maintenance services to small to medium sized companies for over 10 years. Since early 2026 I help my ERP clients bring AI into their work. Introducing AI without changing existing working habits too much is a major challenge. In every company I…",
+      "postedAt": "2026-12-14T16:06:52.000Z",
+      "collectedAt": "2026-12-14T19:26:00.511Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Employees resist AI tools that require learning new systems; companies need AI embedded directly into their existing ERP workflows.",
+        "affectedRole": "Operations Staff",
+        "buyerRole": "VP Operations",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual change management training and low adoption rates",
+        "topic": "ai adoption friction",
+        "consultingAngle": "AI workflow integration and change management consultancy",
+        "productIdea": "Embeddable AI overlay that adds intelligence into existing ERP UI fields without forcing new system adoption",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 74
+    },
+    {
       "id": "hn-50825804",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -1811,6 +1908,33 @@
         "confidence": 0.9
       },
       "score": 74
+    },
+    {
+      "id": "hn-50895206",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50895206",
+      "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "excerpt": "What allows AgentJam agents to be better is the fact that all the tools, skills, MCPs, OAuth you'd configure manually in your existing tooling is done only once by the person who built the agent, and everyone who delegates tasks to that agent gets it for free. You can see code examples in the…",
+      "postedAt": "2026-12-14T19:14:27.000Z",
+      "collectedAt": "2026-12-14T19:26:00.511Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Manual setup of OAuth and event integration pipelines for LLM agents across multiple monitoring services (Sentry, Datadog, etc.) is operationally intensive.",
+        "affectedRole": "SRE / DevOps Engineer",
+        "buyerRole": "Engineering Manager",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual OAuth config and brittle custom scripting per integration.",
+        "topic": "ai integration automation",
+        "consultingAngle": "Building centralized, compliant integration middleware to securely connect enterprise AI agents with monitoring and ticketing stacks.",
+        "productIdea": "Universal integration manager for LLM agents that standardizes OAuth handling and webhook event ingestion pipelines.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 73
     },
     {
       "id": "hn-50848034",
@@ -3029,6 +3153,33 @@
       "score": 58
     },
     {
+      "id": "hn-50885471",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50885471",
+      "title": "Ask HN: What are you working on? (December 2026)",
+      "excerpt": "Among other things, I'm working on fixing text handling through a project called text-policy. Every site, including HN, has its own rules for how many bytes, code points or graphemes are allowed, which emojis are allowed, which Unicode features are permitted, etc. Yet developers lack good…",
+      "postedAt": "2026-12-14T05:00:58.000Z",
+      "collectedAt": "2026-12-14T08:17:46.514Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Inconsistent text/Unicode handling rules across web platforms create validation friction for developers and automated content systems.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "custom validation logic",
+        "topic": "developer tools",
+        "consultingAngle": "Audit and standardize content validation policies for cross-platform compliance and data integrity.",
+        "productIdea": "Unified API for cross-platform text and emoji validation policies.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
+      },
+      "score": 57
+    },
+    {
       "id": "hn-50844369",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -3206,33 +3357,6 @@
         "topic": "ci cd pipeline",
         "consultingAngle": "Standardize and secure CI/CD workflow definitions to eliminate flaky builds and deployment errors.",
         "confidence": 0.9
-      },
-      "score": 56
-    },
-    {
-      "id": "eco-community-n8n-io-331829",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/do-you-pin-your-models-or-let-them-get-swapped-for-you/331829",
-      "title": "Do you pin your models, or let them get swapped for you?",
-      "excerpt": "Hey n8n Community, Gemini 2.5 Pro and 2.5 Flash shut down on Tuesday, and calls to them just get routed to the newer models and billed at the new rates. No error, no interruption, your workflow keeps running on something else at a different price and never mentions it. That is the thing I keep…",
-      "postedAt": "2026-11-29T13:12:05.919Z",
-      "collectedAt": "2026-12-11T07:47:18.328Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "LLM providers silently deprecate and reroute models, changing client workflow outputs and billing without alerts.",
-        "affectedRole": "AI Automation Engineer",
-        "buyerRole": "Head of Engineering",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual model pinning in config with scheduled test workflows",
-        "topic": "llm governance",
-        "consultingAngle": "Audit and implement model version pinning, regression testing, and cost alerting for client AI workflows.",
-        "productIdea": "Automated LLM deprecation monitor, version pinning proxy, and prompt regression alerting for production workflows.",
-        "targetPrice": "$99-$299/mo",
-        "confidence": 0.75
       },
       "score": 56
     },
@@ -3541,231 +3665,6 @@
         "confidence": 0.7
       },
       "score": 45
-    },
-    {
-      "id": "hn-50886000",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50886000",
-      "title": "Ask HN: Best podcasts of 2026?",
-      "excerpt": "An underrated one, that very few people listen to is We Have Concerns[1]. They take science news and use it as spring board for discussion, comedy, and improv. It is very funny, while also educational. Their recent episode on the 2026 Ig Noble prizes is one of the funniest[2]. One of the longest…",
-      "postedAt": "2026-12-14T06:06:09.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "An underrated one, that very few people listen to is We Have Concerns[1]. They take science news and use it as spring board for discussion, comedy, and improv. It is very funny, while also educational. Their recent episode on the 2026 Ig Noble prizes is one of the funniest[2]. One of the longest…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50885471",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50885471",
-      "title": "Ask HN: What are you working on? (December 2026)",
-      "excerpt": "Among other things, I'm working on fixing text handling through a project called text-policy. Every site, including HN, has its own rules for how many bytes, code points or graphemes are allowed, which emojis are allowed, which Unicode features are permitted, etc. Yet developers lack good…",
-      "postedAt": "2026-12-14T05:00:58.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Among other things, I'm working on fixing text handling through a project called text-policy. Every site, including HN, has its own rules for how many bytes, code points or graphemes are allowed, which emojis are allowed, which Unicode features are permitted, etc. Yet developers lack good…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50885294",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50885294",
-      "title": "Ask HN: What are you working on? (December 2026)",
-      "excerpt": "Too many things! I have been building a Sanskrit morphology engine from scratch to support my proofreading efforts. But that is temporarily on hold because of my PL+runtime work. I have pivoted my GC- and capabilities-based managed runtime and language efforts (being iterating on this since March)…",
-      "postedAt": "2026-12-14T04:38:51.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Too many things! I have been building a Sanskrit morphology engine from scratch to support my proofreading efforts. But that is temporarily on hold because of my PL+runtime work. I have pivoted my GC- and capabilities-based managed runtime and language efforts (being iterating on this since March)…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50884960",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50884960",
-      "title": "Ask HN: What are you working on? (December 2026)",
-      "excerpt": "I’m building, very slowly, a family OS (Operating System) or more aptly a Web App for now. And yes, with AI, that let me do it by thinking about it, poking it with what I already know but won’t spend time figuring it out myself. We have a very diverse family, mostly from my wife’s side, which…",
-      "postedAt": "2026-12-14T03:54:46.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I’m building, very slowly, a family OS (Operating System) or more aptly a Web App for now. And yes, with AI, that let me do it by thinking about it, poking it with what I already know but won’t spend time figuring it out myself. We have a very diverse family, mostly from my wife’s side, which…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50884889",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50884889",
-      "title": "Why JRR Tolkien never goes out of date",
-      "excerpt": "Maybe that is how the world works, but shouldn’t we be introducing children to diverse viewpoints to broaden their perspective? I mean sure, Timmy only likes reading about knights and dragons, but it’s probably good for him to read about witches and ladies too, no? And by the same token, it’s good…",
-      "postedAt": "2026-12-14T03:46:24.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Maybe that is how the world works, but shouldn’t we be introducing children to diverse viewpoints to broaden their perspective? I mean sure, Timmy only likes reading about knights and dragons, but it’s probably good for him to read about witches and ladies too, no? And by the same token, it’s good…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50883779",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50883779",
-      "title": "Ask HN: What are you optimistic about?",
-      "excerpt": "> If Europe stops funding Ukraine, do you think they will give up? I think they won't have means for fighting. They depend too much on external funds nowdays. There will be huge shortage in energy, food, drones, munitions, meaning no denial area and logistics on front lines and everything will…",
-      "postedAt": "2026-12-14T01:20:54.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "> If Europe stops funding Ukraine, do you think they will give up? I think they won't have means for fighting. They depend too much on external funds nowdays. There will be huge shortage in energy, food, drones, munitions, meaning no denial area and logistics on front lines and everything will…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50883624",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50883624",
-      "title": "Kaiser nurses set to strike over AI",
-      "excerpt": "There is no \"by AI\" - it's far too simplistic. The question as always is who controls that AI? Who is it responsible to? In other words whose agenda is that AI meant to further? If we're talking about looking over a patient's shoulder, double checking doctors' diagnoses and recommendations, double…",
-      "postedAt": "2026-12-14T01:00:59.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "There is no \"by AI\" - it's far too simplistic. The question as always is who controls that AI? Who is it responsible to? In other words whose agenda is that AI meant to further? If we're talking about looking over a patient's shoulder, double checking doctors' diagnoses and recommendations, double…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50882850",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50882850",
-      "title": "Ask HN: What are you working on? (December 2026)",
-      "excerpt": "I used to have this as a fear for many years, but recently I've begun using handy and I found it to be essentially sufficient for almost all requirements these days, given that I'm no longer manually typing much code and the majority of my contributions are at the conceptual level or dealing with…",
-      "postedAt": "2026-12-13T23:28:13.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I used to have this as a fear for many years, but recently I've begun using handy and I found it to be essentially sufficient for almost all requirements these days, given that I'm no longer manually typing much code and the majority of my contributions are at the conceptual level or dealing with…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50882265",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50882265",
-      "title": "Ask HN: How do you use LLMs to write code without losing your mental model?",
-      "excerpt": "Increasingly I'm doubting if this is important at all. I'd be interested to know why you think it is? I used to love digging deep and enjoyed understanding the nuances of how systems worked... Modelling and understanding complex systems was the thing I loved about software engineering. These days…",
-      "postedAt": "2026-12-13T22:30:30.000Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Increasingly I'm doubting if this is important at all. I'd be interested to know why you think it is? I used to love digging deep and enjoyed understanding the nuances of how systems worked... Modelling and understanding complex systems was the thing I loved about software engineering. These days…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
