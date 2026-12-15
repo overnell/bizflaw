@@ -1,8 +1,47 @@
 {
-  "generatedAt": "2026-12-14T19:26:00.511Z",
-  "itemCount": 135,
+  "generatedAt": "2026-12-15T07:54:08.794Z",
+  "itemCount": 138,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
+    {
+      "id": "hn-50896887",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50896887",
+      "title": "Ask HN: How do you deal with AI anxiety?",
+      "excerpt": "You might want to confirm it with a new benchmark, because everything you put into those models can be captured and outsourced to contractors and included in the next training batch. Or so at least I was casually told by AI, when I asked it what recent models should I evaluate. This is why my AGI…",
+      "postedAt": "2026-12-14T20:49:50.000Z",
+      "collectedAt": "2026-12-15T07:54:08.794Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Enterprises struggle to allow AI usage while preventing sensitive proprietary data leakage to public LLM training sets.",
+        "affectedRole": "CISO",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual blocking or complete prohibition of AI tools",
+        "topic": "ai data security",
+        "consultingAngle": "Audit and implement AI data governance policies and secure prompt engineering guardrails.",
+        "productIdea": "Enterprise AI prompt gateway that masks sensitive data before LLM transmission.",
+        "targetPrice": "$299-$999/mo",
+        "confidence": 0.95
+      },
+      "score": 99,
+      "marketRealityCheck": {
+        "existingCompetitors": "Credal.ai (starts $199/mo), A2O AI ($99/mo basic), Databricks Secure AI (enterprise $2k+/mo), LLM‑Fortress (open‑source free).",
+        "pricingCliffGap": "Credal’s masking only in $799/mo tier; A2O lacks multi‑entity sync below $499/mo; Databricks security locked behind $2k/mo enterprise plan.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-15T07:54:08.794Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=37643508",
+          "https://news.ycombinator.com/item?id=36326525",
+          "https://news.ycombinator.com/item?id=43342294",
+          "https://news.ycombinator.com/item?id=40039893"
+        ]
+      }
+    },
     {
       "id": "proc-ukcf-ocds-b5fd17-5d6afb42-0b0b-4bf0-944c-17829bc54af9",
       "source": "procurement",
@@ -522,6 +561,43 @@
           "https://github.com/geguian/LandInfra-GPR",
           "https://github.com/olabisiabdulfatah-code/Railway-Design-Level-Calculator",
           "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
+        ]
+      }
+    },
+    {
+      "id": "hn-50899106",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50899106",
+      "title": "Ask HN: Is the VDI Dead?",
+      "excerpt": "I work at a firm where most people access our proprietary software through a VDI. With Skydive being released it had a few of us curious whether or not you could just control our company VDI with your personal license on your computer. It turns out you can and it works quite well. Is the only way…",
+      "postedAt": "2026-12-15T00:06:37.000Z",
+      "collectedAt": "2026-12-15T07:54:08.794Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Organizations lack controls to prevent local AI agents on employee devices from scraping or logging data displayed within secure VDI sessions.",
+        "affectedRole": "IT Security Manager",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Firm-issued hardware lockdowns and disabling local clipboard/USB access",
+        "topic": "security governance",
+        "consultingAngle": "Data leakage assessment and security policy hardening for remote workforce environments.",
+        "productIdea": "DLP endpoint agent that detects and blocks unauthorized screen-scraping of VDI client windows by AI tools.",
+        "targetPrice": "$499/mo",
+        "confidence": 0.9
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Symantec DLP ($30‑$45/user/mo), Microsoft Endpoint DLP (included with Microsoft 365 E5 ~$57/user/mo), Digital Guardian ($50‑$80/user/mo), Forcepoint DLP (starts $60/user/mo), Netskope DLP ($45‑$70/user/mo)",
+        "pricingCliffGap": "AI‑specific screen‑scraping detection only in enterprise tiers > $2,000/mo or requires custom add‑on, not in standard mid‑market plans",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-15T07:54:08.794Z",
+        "sourceUrls": [
+          "https://github.com/arharif/Cybersecurity_audit-framework_OT_ICS",
+          "https://github.com/hossnfeffa/Generative-AI-Security-Governance"
         ]
       }
     },
@@ -2494,33 +2570,6 @@
       "score": 66
     },
     {
-      "id": "reg-kev-CVE-2026-125160",
-      "source": "regulatory",
-      "sourceDetail": "CISA KEV · Security Mandate",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125160",
-      "title": "CISA KEV Mandate: TYPO3 TYPO3 CMS (CVE-2026-125160) due 2026-12-14",
-      "excerpt": "TYPO3 CMS Information Disclosure Vulnerability. TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially…",
-      "postedAt": "2026-11-30T00:00:00.000Z",
-      "collectedAt": "2026-12-08T08:58:20.121Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "Organizations running TYPO3 CMS must patch an information disclosure and XSS vulnerability under CISA BOD 26-04 by December 14, 2026.",
-        "affectedRole": "Web Operations / Security Engineer",
-        "buyerRole": "IT Director / CISO",
-        "orgSizeSignal": "department",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual CMS version auditing across web properties",
-        "topic": "kev compliance",
-        "consultingAngle": "Offer TYPO3 security hardening, patch management, and CISA BOD 26-04 compliance attestation.",
-        "productIdea": "Automated CMS exposure monitor and CISA KEV compliance workflow for web fleets.",
-        "targetPrice": "$99-$299/mo",
-        "confidence": 0.85
-      },
-      "score": 66
-    },
-    {
       "id": "se-security-289512",
       "source": "stackexchange",
       "sourceDetail": "Information Security Stack Exchange",
@@ -2597,6 +2646,33 @@
         "consultingAngle": "Configure secure read-only ERPNext AI connectors and role-based data governance.",
         "productIdea": "Read-only AI copilot connector for ERPNext with automatic RBAC enforcement.",
         "targetPrice": "$99-$249/mo",
+        "confidence": 0.85
+      },
+      "score": 65
+    },
+    {
+      "id": "eco-community-n8n-io-334973",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/how-are-you-handling-duplicate-webhook-deliveries-in-production-stripe-telegram-form-retries-creating-double-records/334973",
+      "title": "How are you handling duplicate webhook deliveries in production? (Stripe / Telegram / form retries creating double records)",
+      "excerpt": "Describe the problem/error/question Something I keep running into on client workflows: the same webhook arrives twice. Stripe, Telegram and most form tools retry when they don’t get a response fast enough, so a slow execution or a short network blip turns one event into two contacts, two bookings…",
+      "postedAt": "2026-12-09T17:21:19.922Z",
+      "collectedAt": "2026-12-15T07:54:08.794Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Automation teams face duplicate contacts, bookings, and invoices when Stripe, Telegram, and form webhooks retry.",
+        "affectedRole": "Automation Engineer",
+        "buyerRole": "VP of Operations",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom Postgres unique constraint table with manual payload hashing",
+        "topic": "webhook idempotency",
+        "consultingAngle": "Audit and harden client automation workflows against duplicate webhook retries and race conditions.",
+        "productIdea": "Managed webhook idempotency proxy that deduplicates retries, acknowledges fast, and buffers payloads.",
+        "targetPrice": "$49-$199/mo",
         "confidence": 0.85
       },
       "score": 65
@@ -3099,6 +3175,33 @@
       "score": 60
     },
     {
+      "id": "gh-7021188648",
+      "source": "github",
+      "sourceDetail": "github.com/itxshakil/laravel-form-shield",
+      "url": "https://github.com/itxshakil/laravel-form-shield/issues/22",
+      "title": "Ship optional blocked_phrase presets for cold outreach",
+      "excerpt": "## Problem blocked_phrase works, but it ships empty, so every app starts from nothing. Cold sales outreach (SEO audits, lead-gen, \"AI platform\" pitches) is the spam that slips past the bot signals, because a human or a script that behaves like one fills the form. In one production contact form two…",
+      "postedAt": "2026-12-15T07:53:25.000Z",
+      "collectedAt": "2026-12-15T07:54:08.794Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Manual review of contact form submissions is required because standard spam filters miss sophisticated human-written B2B sales and SEO outreach pitches.",
+        "affectedRole": "Marketing Manager",
+        "buyerRole": "Head of Operations",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual deletion and review",
+        "topic": "lead gen filtering",
+        "consultingAngle": "Building automated inbound lead filtering and CRM hygiene workflows for marketing teams.",
+        "productIdea": "Managed API that filters human-written cold outreach and SEO solicitations from enterprise contact forms.",
+        "targetPrice": "$49-$199/mo",
+        "confidence": 0.9
+      },
+      "score": 59
+    },
+    {
       "id": "eco-community-n8n-io-334816",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -3151,6 +3254,33 @@
         "confidence": 0.85
       },
       "score": 58
+    },
+    {
+      "id": "hn-50901689",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50901689",
+      "title": "Technical Review at Oxide",
+      "excerpt": "I just started using jj, and found it to work very well for this. jj treats the working tree as sort of a \"mutable commit\" that's automatically updated as you make edits rather than Git's index system where you have to manually stage work, and that makes it easier to handle multiple layers of…",
+      "postedAt": "2026-12-15T06:44:38.000Z",
+      "collectedAt": "2026-12-15T07:54:08.794Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Engineering teams lack automated workflows to isolate, flag, and audit code generated by AI agents before merging into core repositories.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "VP of Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual git branch tagging and manual auditing procedures",
+        "topic": "ai devops",
+        "consultingAngle": "Helping teams build secure CI/CD governance pipelines for AI-generated code merges.",
+        "productIdea": "CI/CD middleware that automatically sandboxes and tags AI-agent commits for mandatory human-in-the-loop review.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 57
     },
     {
       "id": "hn-50885471",
@@ -3608,33 +3738,6 @@
         "existingWorkaround": "Manual AI prompting",
         "topic": "ai agent infrastructure",
         "consultingAngle": "Develop secure sandboxed environments for autonomous AI agents in enterprise workflows.",
-        "confidence": 0.75
-      },
-      "score": 46
-    },
-    {
-      "id": "eco-community-n8n-io-331954",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/free-shopify-csv-preflight-validator-auto-fixer-workflow-prevents-silent-variant-drops/331954",
-      "title": "Free Shopify CSV Preflight Validator & Auto-Fixer workflow (prevents silent variant drops)",
-      "excerpt": "Many Shopify product import workflows fail halfway or silently drop variants because raw supplier CSVs contain: Duplicate handles or duplicate Color/Size variant...",
-      "postedAt": "2026-11-30T03:47:36.717Z",
-      "collectedAt": "2026-12-11T07:47:18.328Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "Shopify product import workflows fail or silently drop variants due to messy supplier CSVs with duplicate handles or variant attributes.",
-        "affectedRole": "E-commerce Operations Manager",
-        "buyerRole": "Head of E-commerce",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "n8n workflow scripts or manual CSV editing",
-        "topic": "shopify csv validation",
-        "consultingAngle": "Build automated supplier CSV preflight and catalog sync pipelines for Shopify merchants.",
-        "productIdea": "Automated Shopify supplier CSV validator and auto-fixer preventing silent variant drops before import.",
-        "targetPrice": "$49-$149/mo",
         "confidence": 0.75
       },
       "score": 46
