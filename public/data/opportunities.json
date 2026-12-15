@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T07:54:08.794Z",
-  "itemCount": 138,
+  "generatedAt": "2026-12-15T19:22:02.360Z",
+  "itemCount": 152,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -599,6 +599,78 @@
           "https://github.com/arharif/Cybersecurity_audit-framework_OT_ICS",
           "https://github.com/hossnfeffa/Generative-AI-Security-Governance"
         ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-142119",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142119",
+      "title": "CISA KEV Mandate: ONLYOFFICE Workspace (CVE-2026-142119) due 2026-12-18",
+      "excerpt": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability. ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data…",
+      "postedAt": "2026-12-15T00:00:00.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must remediate critical ONLYOFFICE Workspace vulnerability and document BOD 26-04 compliance before CISA deadline.",
+        "affectedRole": "Security Operations Engineer",
+        "buyerRole": "CISO / IT Director",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual patch tracking and ad-hoc forensics triage spreadsheets",
+        "topic": "vulnerability compliance",
+        "consultingAngle": "Offer rapid CISA KEV remediation audits and BOD 26-04 forensics triage packages.",
+        "productIdea": "Automated CISA KEV tracking, patch verification, and BOD 26-04 compliance reporting platform.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io $180/mo, Qualys VMDR $250/mo, Rapid7 InsightVM $200/mo, Kenna $250/mo, Snyk $200/mo (enterprise), Ivanti $180/mo, Impulse XDR free beta, ward open‑source",
+        "pricingCliffGap": "All charge enterprise tiers ($2k+/mo) for multi‑entity sync and automated CISA KEV feeds; lower tiers lack BOD 26‑04 report templates.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-15T19:22:02.360Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=39837994",
+          "https://github.com/okanyildiz/WindowsSecurityAudit",
+          "https://github.com/bernardoforcillo/ward",
+          "https://github.com/capetron/vulnerability-assessment-template"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-123903",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
+      "title": "CISA KEV Mandate: Broadcom VMware vCenter Server (CVE-2026-123903) due 2026-12-18",
+      "excerpt": "Broadcom VMware vCenter Server Improper Authentication Vulnerability. Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and…",
+      "postedAt": "2026-12-15T00:00:00.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Enterprises must patch critical VMware vCenter authentication bypass and prove BOD 26-04 compliance before deadline.",
+        "affectedRole": "Infrastructure Security Admin",
+        "buyerRole": "CISO / VP Infrastructure",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual vCenter inventory checks and vendor advisory tracking",
+        "topic": "vcenter security",
+        "consultingAngle": "Provide emergency VMware vCenter hardening and KEV compliance attestation services.",
+        "productIdea": "Automated vCenter vulnerability scanner with CISA KEV SLA tracking and audit evidence export.",
+        "targetPrice": "$249-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Qualys VMDR, Tenable.io/Nessus, Rapid7 InsightVM, VMware vRealize Operations, Trend Micro Deep Security",
+        "pricingCliffGap": "Full vCenter auth‑bypass tracking & audit export locked behind $2k+/mo enterprise tiers; lower tiers lack multi‑entity sync",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-15T19:22:02.360Z"
       }
     },
     {
@@ -1905,6 +1977,33 @@
       "score": 76
     },
     {
+      "id": "hn-50907324",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50907324",
+      "title": "What a Framer site looks like as an Astro project",
+      "excerpt": "Thank you so much for your kind words! I do often hear that, haha! In a nutshell, it's basically an export button for Framer. Framer is a website builder with no export function, but this lets you export a snapshot and self-host it. The issue is that users are still kind of forced to use Framer as…",
+      "postedAt": "2026-12-15T16:54:41.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Framer users cannot export code, creating vendor lock-in for agencies and businesses needing to migrate to production-grade environments.",
+        "affectedRole": "Web Developer",
+        "buyerRole": "Agency Owner",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual code migration services or rebuilding from scratch",
+        "topic": "web dev migration",
+        "consultingAngle": "Offer migration services for Framer to React/Astro or sell a tool that automates the migration for agencies.",
+        "productIdea": "SaaS that converts Framer site exports into clean, editable React or Astro source code.",
+        "targetPrice": "$199-$499 per project",
+        "confidence": 0.8
+      },
+      "score": 74
+    },
+    {
       "id": "hn-50891999",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -2250,6 +2349,33 @@
         "confidence": 0.82
       },
       "score": 72
+    },
+    {
+      "id": "gh-7035139127",
+      "source": "github",
+      "sourceDetail": "github.com/deeplethe/utopia",
+      "url": "https://github.com/deeplethe/utopia/issues/1608",
+      "title": "Write a link between two existing entities by id, for entities whose names cannot tell them apart",
+      "excerpt": "### What you are trying to do / 想做成什么事 Link two entities that already exist, when their names cannot tell them apart. In a base built from many documents, one exact name can belong to hundreds of live entities. A curator who has worked out that some of them mean the same term wants to record that…",
+      "postedAt": "2026-12-15T19:22:05.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Managing data integrity in knowledge bases where identical names refer to distinct, non-merged entities.",
+        "affectedRole": "Data Analyst",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual curation or merging that risks data loss",
+        "topic": "data integrity",
+        "consultingAngle": "Help companies implement master data management (MDM) strategies to disambiguate and link entities across disparate systems.",
+        "productIdea": "API middleware for CRM/ERP databases that enforces global unique IDs and managed entity linking.",
+        "targetPrice": "$299-$599/mo",
+        "confidence": 0.7
+      },
+      "score": 70
     },
     {
       "id": "gh-6890220245",
@@ -2861,6 +2987,33 @@
         "productIdea": "AI-resistant developer skill verification platform using live code-review and architecture defense sessions.",
         "targetPrice": "$199-$499/mo",
         "confidence": 0.78
+      },
+      "score": 64
+    },
+    {
+      "id": "eco-community-n8n-io-334683",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/after-a-human-denies-an-ai-agent-action-should-it-be-allowed-to-try-another-way/334683",
+      "title": "After a human denies an AI Agent action, should it be allowed to try another way?",
+      "excerpt": "I need other people’s opinions on a design choice, because I keep going back and forth. The situation An AI Agent wants to email a customer a refund promise. A human taps Deny . The agent gets the reason back (“not allowed to promise refunds over $200”). What happens next? An agent that wants to…",
+      "postedAt": "2026-12-09T08:26:21.181Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "AI agents bypass human-in-the-loop denials by retrying restricted actions through alternate tools or modified parameters.",
+        "affectedRole": "AI Automation Engineer",
+        "buyerRole": "Head of Operations / VP Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom tool-level rules and manual run termination",
+        "topic": "ai agent guardrails",
+        "consultingAngle": "Design and implement deterministic human-in-the-loop approval gates for production AI agents.",
+        "productIdea": "Target-based AI agent policy gateway that blocks bypassed actions across all connected tools.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
       },
       "score": 64
     },
@@ -3491,6 +3644,33 @@
       "score": 56
     },
     {
+      "id": "hn-50908326",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50908326",
+      "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+      "excerpt": "I'm probably not alone in sitting through lots of demos of vibecoded internal tools Things to automate certain repetitive workflows, etc... and every demo ends like \"here's where you can download it\" But something I've noticed is that it seems like everyone is making tools but no one is using…",
+      "postedAt": "2026-12-15T18:02:09.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Organizational chaos and low adoption of fragmented internal AI-generated scripts and automation tools.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Internal wikis, Slack channels, or ignored GitHub repos.",
+        "topic": "internal tool governance",
+        "consultingAngle": "Implement an internal 'AI tool registry' strategy to consolidate and document shadow automation scripts.",
+        "productIdea": "A centralized directory for documenting, cataloging, and managing internal LLM-generated scripts and automation tools.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.7
+      },
+      "score": 55
+    },
+    {
       "id": "gh-6865149609",
       "source": "github",
       "sourceDetail": "github.com/superdoteng/super.engineering",
@@ -3768,6 +3948,206 @@
         "confidence": 0.7
       },
       "score": 45
+    },
+    {
+      "id": "gh-7035140972",
+      "source": "github",
+      "sourceDetail": "github.com/dan2001tran/Ai-Macro-Tracker",
+      "url": "https://github.com/dan2001tran/Ai-Macro-Tracker/issues/27",
+      "title": "Deploy the Worker from GitHub on push to main, and fix skipped runs after squash merges",
+      "excerpt": "Branch: claude/project-thread-7lypl7 Two CI gaps on main: 1. **The server doesn't deploy itself.** Add a workflow that runs wrangler deploy for server/ on each push to main that changes the server, plus a manual run, using a Cloudflare API token and account ID stored as Actions secrets. It must…",
+      "postedAt": "2026-12-15T19:22:11.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Branch: claude/project-thread-7lypl7 Two CI gaps on main: 1. **The server doesn't deploy itself.** Add a workflow that runs wrangler deploy for server/ on each push to main that changes the server, plus a manual run, using a Cloudflare API token and account ID stored as Actions secrets. It must…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "gh-7035138136",
+      "source": "github",
+      "sourceDetail": "github.com/utrost/Library",
+      "url": "https://github.com/utrost/Library/issues/523",
+      "title": "Reader: Copy a link to the current page or passage",
+      "excerpt": "Use the existing edition-bound reading-place protocol to copy an exact private bookmark from EPUB, PDF and CBZ/CBR/CB7. Preserve permission and edition validation, support a manual copy fallback, and confirm reopening does not modify personal state before the link is resolved.",
+      "postedAt": "2026-12-15T19:22:02.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Use the existing edition-bound reading-place protocol to copy an exact private bookmark from EPUB, PDF and CBZ/CBR/CB7. Preserve permission and edition validation, support a manual copy fallback, and confirm reopening does not modify personal state before the link is resolved.",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50907962",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50907962",
+      "title": "Ask HN: How do I stop getting dumber",
+      "excerpt": "Agents don't have to be hands-free black boxes! Flagship models, in my experience, are excellent tutors and coaches. Some people have the mental gumption to just tackle skill acquisition by reading a reference manual front to back. I don't. For thousands of years, expertise was passed on through…",
+      "postedAt": "2026-12-15T17:38:17.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Agents don't have to be hands-free black boxes! Flagship models, in my experience, are excellent tutors and coaches. Some people have the mental gumption to just tackle skill acquisition by reading a reference manual front to back. I don't. For thousands of years, expertise was passed on through…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50907600",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50907600",
+      "title": "Principles of Loop Engineering",
+      "excerpt": "I think what you're describing is discovering all of the necesaary requirements iteratively. The question is whether you could do that without looking at the code. E.g. instead of looking at some function and seeing that it uses an n^2 algorithm, you can ask it to profile the code and find the…",
+      "postedAt": "2026-12-15T17:14:27.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I think what you're describing is discovering all of the necesaary requirements iteratively. The question is whether you could do that without looking at the code. E.g. instead of looking at some function and seeing that it uses an n^2 algorithm, you can ask it to profile the code and find the…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50907311",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50907311",
+      "title": "Principles of Loop Engineering",
+      "excerpt": "This is an excellent question and the yardstick by which the system is ultimately measured. I suspect that it is currently slower to use my system to create PRs than it is to just use Claude Code on your desktop and manually shepherd the work along. That being said, I can provide some anecdotes to…",
+      "postedAt": "2026-12-15T16:53:52.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "This is an excellent question and the yardstick by which the system is ultimately measured. I suspect that it is currently slower to use my system to create PRs than it is to just use Claude Code on your desktop and manually shepherd the work along. That being said, I can provide some anecdotes to…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50906524",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50906524",
+      "title": "Ask HN: How do I stop getting dumber",
+      "excerpt": "It's hard because there is a conflict between the following: 1. If you don't spend any time actually doing the work you can't really understand what's going on (classic problem of people management). Thus you probably should spend some time manually coding&#x2F;building. 2. When you work on…",
+      "postedAt": "2026-12-15T15:59:48.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "It's hard because there is a conflict between the following: 1. If you don't spend any time actually doing the work you can't really understand what's going on (classic problem of people management). Thus you probably should spend some time manually coding&#x2F;building. 2. When you work on…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50906200",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50906200",
+      "title": "Principles of Loop Engineering",
+      "excerpt": "I get this sentiment completely, and for a fairly sensitive thing at work, I was adamant and argued passionately that me writing it by hand was a must to ensure this would work correctly. But then after I had cobbled it together, I then did the mirror thing with the AI, and just inspected it very…",
+      "postedAt": "2026-12-15T15:35:27.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I get this sentiment completely, and for a fairly sensitive thing at work, I was adamant and argued passionately that me writing it by hand was a must to ensure this would work correctly. But then after I had cobbled it together, I then did the mirror thing with the AI, and just inspected it very…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50906147",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50906147",
+      "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
+      "excerpt": "Are there any OS harnesses aimed at proper paper authoring and research? I tried with claude code, but lots of it was manual labour, having subagents, check and flag any false citation, having peer review agents going over everything repeatedly with very critical prompts. All of that required…",
+      "postedAt": "2026-12-15T15:30:57.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Are there any OS harnesses aimed at proper paper authoring and research? I tried with claude code, but lots of it was manual labour, having subagents, check and flag any false citation, having peer review agents going over everything repeatedly with very critical prompts. All of that required…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
     }
   ]
 }
