@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T19:22:02.360Z",
-  "itemCount": 152,
+  "generatedAt": "2026-12-16T06:53:22.950Z",
+  "itemCount": 151,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -154,6 +154,42 @@
           "https://github.com/FARICJH59/git-clone-https-github.com-your-username-urban-monitoring-platform.git-cd-urban-monitoring-platform",
           "https://github.com/ncreighton/45b25752-indie-hacker-saas-compliance",
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
+        ]
+      }
+    },
+    {
+      "id": "hn-50915471",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50915471",
+      "title": "AI attack tools are making margin calls on tech debt",
+      "excerpt": "ARTEX is an automated defense tool everybody is running already. The problem is not the lack of tools (you can make them essentially on the fly) but labs gatekeeping their models from whitehat use. Securing everything manually is unrealistic when everybody generates piles of code and ships…",
+      "postedAt": "2026-12-16T05:52:20.000Z",
+      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Enterprises struggle to secure codebases against automated AI-driven attack vectors while their development teams accelerate shipping via AI code generation.",
+        "affectedRole": "CISO",
+        "buyerRole": "CIO / CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual security auditing",
+        "topic": "appsec automation",
+        "consultingAngle": "Conducting AI-readiness security audits and implementing automated threat modeling for agile development environments.",
+        "productIdea": "An AI-native DevSecOps platform that continuously scans for vulnerabilities specifically introduced by LLM-assisted coding workflows.",
+        "targetPrice": "$999-$2999/mo",
+        "confidence": 0.9
+      },
+      "score": 98,
+      "marketRealityCheck": {
+        "existingCompetitors": "Snyk (Team $299/dev/mo), GitHub Advanced Security ($10/user/mo), Checkmarx (enterprise $2k+), Veracode (enterprise custom), ShiftLeft (enterprise custom), AegisSec (pricing not public, likely enterprise)",
+        "pricingCliffGap": "LLM‑specific scanning locked behind enterprise tiers; most tools charge per developer seat, not per repo, and lack continuous AI‑code‑gen monitoring.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-16T06:53:22.950Z",
+        "sourceUrls": [
+          "https://github.com/ymmiah/AegisSec"
         ]
       }
     },
@@ -561,6 +597,42 @@
           "https://github.com/geguian/LandInfra-GPR",
           "https://github.com/olabisiabdulfatah-code/Railway-Design-Level-Calculator",
           "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
+        ]
+      }
+    },
+    {
+      "id": "se-security-289522",
+      "source": "stackexchange",
+      "sourceDetail": "Information Security Stack Exchange",
+      "url": "https://security.stackexchange.com/questions/289522/handling-ssl-tls-inspection-exceptions-for-certificate-pinned-apps-in-a-zero-tru",
+      "title": "Handling SSL/TLS inspection exceptions for certificate-pinned apps in a Zero Trust proxy deployment",
+      "excerpt": "In a forward-proxy Zero Trust architecture where outbound HTTPS traffic is inspected via a cloud security broker (such as Zscaler ZIA), certain desktop clients and developer CLI tools rely on strict certificate pinning and fail when presented with an enterprise intermediate CA. Aside from…",
+      "postedAt": "2026-12-15T09:46:06.000Z",
+      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Managing certificate pinning exceptions for enterprise TLS inspection proxies without creating security bypasses or breaking developer workflows.",
+        "affectedRole": "Security Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual domain/URL bypass lists",
+        "topic": "security compliance",
+        "consultingAngle": "Zero trust architecture implementation and compliance auditing",
+        "productIdea": "Automated certificate pinning orchestration tool for enterprise proxy bypass management",
+        "targetPrice": "$399-$999/mo",
+        "confidence": 0.9
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Zscaler (TLS inspection, $15‑$20 per user/mo), Palo Alto Prisma Access ($30‑$40 per user/mo), Netskope ($20‑$25 per user/mo), Cisco Umbrella ($12‑$18 per user/mo), Venafi (custom, >$2,000/mo)",
+        "pricingCliffGap": "Only Venafi offers granular pinning exception orchestration, locked behind $2k+/mo enterprise tier; other proxies bundle TLS inspection without dedicated exception automation.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-16T06:53:22.950Z",
+        "sourceUrls": [
+          "https://github.com/Codexxa-Business-Solution/enterprise-mobile-sdk"
         ]
       }
     },
@@ -2696,6 +2768,33 @@
       "score": 66
     },
     {
+      "id": "hn-50914214",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50914214",
+      "title": "Business Rules with Coding Agents/Agents in General",
+      "excerpt": "How are you guys giving coding agents to business rules and overall way the software should handle stuff in terms of what is needed, without having to repeat it from thread to thread or have it infer from the codebase itself? I have thought about giving a high level file, which can be…",
+      "postedAt": "2026-12-16T02:55:05.000Z",
+      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Difficulty maintaining and syncing evolving business rules and architectural constraints across multiple AI coding agent sessions.",
+        "affectedRole": "Lead Developer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "markdown documentation files, manual pasting",
+        "topic": "ai dev tooling",
+        "consultingAngle": "AI workflow optimization and agentic architecture",
+        "productIdea": "Centralized business rule registry that dynamically injects context into AI coding agent workflows",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.85
+      },
+      "score": 65
+    },
+    {
       "id": "se-security-289512",
       "source": "stackexchange",
       "sourceDetail": "Information Security Stack Exchange",
@@ -2937,6 +3036,87 @@
       "score": 65
     },
     {
+      "id": "hn-50913126",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50913126",
+      "title": "Nine months and $5k on Claude: it kept saying 'done' when nothing worked",
+      "excerpt": "Welcome to the exciting world of prompt engineering &#x2F; vibe coding. You must treat LLMs as tools - if you can't validate the work that they're doing, this is exactly the result that you're going to get: LLMs do minimum work requested, they misinterpret the instructions given, they cater for…",
+      "postedAt": "2026-12-16T00:44:56.000Z",
+      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Organizations lack standardized validation, testing, and guardrails for LLM-generated code, leading to inconsistent, unreliable, and potentially dangerous software outputs.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "CTO / VP Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual peer code review",
+        "topic": "ai code validation",
+        "consultingAngle": "Help companies implement AI governance frameworks and automated validation pipelines for LLM-generated code.",
+        "productIdea": "An automated CI/CD gating tool that runs static analysis and unit tests specifically on AI-generated pull requests.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
+      "id": "hn-50910965",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50910965",
+      "title": "Ask HN: How are you getting AI agents to talk to each other?",
+      "excerpt": "Anyone facing a similar problem? how are you handling it? Also, if you've found a tool or service that works, which one?",
+      "postedAt": "2026-12-15T21:25:40.000Z",
+      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Developers lack standardized protocols for managing discovery, authentication, and communication between disparate autonomous AI agent systems.",
+        "affectedRole": "AI Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "custom-built webhooks and proprietary API messaging schemas",
+        "topic": "ai agent infrastructure",
+        "consultingAngle": "Architecting secure, interoperable communication protocols for complex multi-agent enterprise AI ecosystems.",
+        "productIdea": "Middleware gateway for standardizing cross-agent authentication, discovery, and message routing.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
+      "id": "hn-50906147",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50906147",
+      "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
+      "excerpt": "Are there any OS harnesses aimed at proper paper authoring and research? I tried with claude code, but lots of it was manual labour, having subagents, check and flag any false citation, having peer review agents going over everything repeatedly with very critical prompts. All of that required…",
+      "postedAt": "2026-12-15T15:30:57.000Z",
+      "collectedAt": "2026-12-15T19:22:02.360Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Academic research teams spend excessive manual hours verifying AI citations, reviewing, and checking logic for papers.",
+        "affectedRole": "Researcher",
+        "buyerRole": "Head of Research",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual citation checking with sub-agents",
+        "topic": "academic research automation",
+        "consultingAngle": "Implement AI research agent workflows with automated fact-checking and citation validation protocols.",
+        "productIdea": "Automated AI agent system for verifying scientific citations and auditing paper research integrity.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
       "id": "hn-50822217",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -3149,6 +3329,33 @@
         "confidence": 0.8
       },
       "score": 64
+    },
+    {
+      "id": "hn-50912211",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50912211",
+      "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+      "excerpt": "I've noticed this as well. Coworker: \"Here's a vibe coded tool to do some boring manual task I've done by hand for 10 years.\" Me: \"Oh... I wrote a shell script to do that when I started 4 years ago, I thought everybody had automated it...\"",
+      "postedAt": "2026-12-15T23:12:00.000Z",
+      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Silos within development teams lead to redundant efforts where individuals recreate automation scripts for common tasks that already exist.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "VP Engineering",
+        "orgSizeSignal": "department",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "internal wikis / tribal knowledge",
+        "topic": "dev productivity",
+        "consultingAngle": "Implementation of internal developer portals (IDP) to catalogue and share internal automation utilities and scripts.",
+        "productIdea": "A searchable internal repository tool that indexes and documents existing team shell scripts and automation workflows.",
+        "targetPrice": "$299-$899/mo",
+        "confidence": 0.7
+      },
+      "score": 63
     },
     {
       "id": "gh-6865730851",
@@ -3948,206 +4155,6 @@
         "confidence": 0.7
       },
       "score": 45
-    },
-    {
-      "id": "gh-7035140972",
-      "source": "github",
-      "sourceDetail": "github.com/dan2001tran/Ai-Macro-Tracker",
-      "url": "https://github.com/dan2001tran/Ai-Macro-Tracker/issues/27",
-      "title": "Deploy the Worker from GitHub on push to main, and fix skipped runs after squash merges",
-      "excerpt": "Branch: claude/project-thread-7lypl7 Two CI gaps on main: 1. **The server doesn't deploy itself.** Add a workflow that runs wrangler deploy for server/ on each push to main that changes the server, plus a manual run, using a Cloudflare API token and account ID stored as Actions secrets. It must…",
-      "postedAt": "2026-12-15T19:22:11.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Branch: claude/project-thread-7lypl7 Two CI gaps on main: 1. **The server doesn't deploy itself.** Add a workflow that runs wrangler deploy for server/ on each push to main that changes the server, plus a manual run, using a Cloudflare API token and account ID stored as Actions secrets. It must…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "gh-7035138136",
-      "source": "github",
-      "sourceDetail": "github.com/utrost/Library",
-      "url": "https://github.com/utrost/Library/issues/523",
-      "title": "Reader: Copy a link to the current page or passage",
-      "excerpt": "Use the existing edition-bound reading-place protocol to copy an exact private bookmark from EPUB, PDF and CBZ/CBR/CB7. Preserve permission and edition validation, support a manual copy fallback, and confirm reopening does not modify personal state before the link is resolved.",
-      "postedAt": "2026-12-15T19:22:02.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Use the existing edition-bound reading-place protocol to copy an exact private bookmark from EPUB, PDF and CBZ/CBR/CB7. Preserve permission and edition validation, support a manual copy fallback, and confirm reopening does not modify personal state before the link is resolved.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50907962",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50907962",
-      "title": "Ask HN: How do I stop getting dumber",
-      "excerpt": "Agents don't have to be hands-free black boxes! Flagship models, in my experience, are excellent tutors and coaches. Some people have the mental gumption to just tackle skill acquisition by reading a reference manual front to back. I don't. For thousands of years, expertise was passed on through…",
-      "postedAt": "2026-12-15T17:38:17.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Agents don't have to be hands-free black boxes! Flagship models, in my experience, are excellent tutors and coaches. Some people have the mental gumption to just tackle skill acquisition by reading a reference manual front to back. I don't. For thousands of years, expertise was passed on through…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50907600",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50907600",
-      "title": "Principles of Loop Engineering",
-      "excerpt": "I think what you're describing is discovering all of the necesaary requirements iteratively. The question is whether you could do that without looking at the code. E.g. instead of looking at some function and seeing that it uses an n^2 algorithm, you can ask it to profile the code and find the…",
-      "postedAt": "2026-12-15T17:14:27.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I think what you're describing is discovering all of the necesaary requirements iteratively. The question is whether you could do that without looking at the code. E.g. instead of looking at some function and seeing that it uses an n^2 algorithm, you can ask it to profile the code and find the…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50907311",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50907311",
-      "title": "Principles of Loop Engineering",
-      "excerpt": "This is an excellent question and the yardstick by which the system is ultimately measured. I suspect that it is currently slower to use my system to create PRs than it is to just use Claude Code on your desktop and manually shepherd the work along. That being said, I can provide some anecdotes to…",
-      "postedAt": "2026-12-15T16:53:52.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "This is an excellent question and the yardstick by which the system is ultimately measured. I suspect that it is currently slower to use my system to create PRs than it is to just use Claude Code on your desktop and manually shepherd the work along. That being said, I can provide some anecdotes to…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50906524",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50906524",
-      "title": "Ask HN: How do I stop getting dumber",
-      "excerpt": "It's hard because there is a conflict between the following: 1. If you don't spend any time actually doing the work you can't really understand what's going on (classic problem of people management). Thus you probably should spend some time manually coding&#x2F;building. 2. When you work on…",
-      "postedAt": "2026-12-15T15:59:48.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "It's hard because there is a conflict between the following: 1. If you don't spend any time actually doing the work you can't really understand what's going on (classic problem of people management). Thus you probably should spend some time manually coding&#x2F;building. 2. When you work on…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50906200",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50906200",
-      "title": "Principles of Loop Engineering",
-      "excerpt": "I get this sentiment completely, and for a fairly sensitive thing at work, I was adamant and argued passionately that me writing it by hand was a must to ensure this would work correctly. But then after I had cobbled it together, I then did the mirror thing with the AI, and just inspected it very…",
-      "postedAt": "2026-12-15T15:35:27.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I get this sentiment completely, and for a fairly sensitive thing at work, I was adamant and argued passionately that me writing it by hand was a must to ensure this would work correctly. But then after I had cobbled it together, I then did the mirror thing with the AI, and just inspected it very…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-50906147",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50906147",
-      "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
-      "excerpt": "Are there any OS harnesses aimed at proper paper authoring and research? I tried with claude code, but lots of it was manual labour, having subagents, check and flag any false citation, having peer review agents going over everything repeatedly with very critical prompts. All of that required…",
-      "postedAt": "2026-12-15T15:30:57.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Are there any OS harnesses aimed at proper paper authoring and research? I tried with claude code, but lots of it was manual labour, having subagents, check and flag any false citation, having peer review agents going over everything repeatedly with very critical prompts. All of that required…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
