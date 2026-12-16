@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T06:53:22.950Z",
-  "itemCount": 151,
+  "generatedAt": "2026-12-16T18:42:24.164Z",
+  "itemCount": 170,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -434,6 +434,44 @@
       "score": 92
     },
     {
+      "id": "proc-ukcf-ocds-b5fd17-e13a32f3-687d-4fcb-9468-898c376d246a",
+      "source": "procurement",
+      "sourceDetail": "UK Contracts Finder · Software RFP",
+      "url": "https://www.contractsfinder.service.gov.uk/Notice/3f7f5212-e503-4c2c-997f-f97b6ec9dce2",
+      "title": "GB-Middlesbrough: International Enquiry and Conversion Management (GBP 5000k)",
+      "excerpt": "Buyer organization: Teesside University. Estimated contract value: GBP 5,000,000. Submission deadline: 2027-01-22. Teesside University is seeking an external supplier to undertake enquiry and conversion management services to support the University's growth ambitions through successful…",
+      "postedAt": "2026-12-16T16:50:02.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Universities need automated international student enquiry and conversion management to improve recruitment and retention.",
+        "affectedRole": "International Admissions Director",
+        "buyerRole": "VP of Enrollment Management",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual admissions outreach",
+        "topic": "student recruitment crm",
+        "consultingAngle": "Implement international student admissions workflows and conversion tracking",
+        "productIdea": "Automated international student enquiry routing and conversion CRM for universities",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 91,
+      "marketRealityCheck": {
+        "existingCompetitors": "Slate (custom quote, ~$2k‑$5k/mo), TargetX (Salesforce‑based, $150‑$250/user/mo, enterprise >$2k/mo), Ellucian Recruit (≈$1k‑$2k/mo), AdmitHub (≈$500‑$1k/mo), Interstride ($199/mo)",
+        "pricingCliffGap": "Enterprise tiers lock multi‑campus sync & AI routing behind $2k+/mo; lower tiers lack automated international routing & compliance tracking.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-16T18:42:24.164Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=39290855",
+          "https://news.ycombinator.com/item?id=2602314",
+          "https://github.com/tungoc1231611-a11y/International-Recruitment-CRM-2027"
+        ]
+      }
+    },
+    {
       "id": "gh-6865690119",
       "source": "github",
       "sourceDetail": "github.com/TechsophyOfficial/awgment-app-account",
@@ -598,6 +636,39 @@
           "https://github.com/olabisiabdulfatah-code/Railway-Design-Level-Calculator",
           "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
         ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-120017",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
+      "title": "CISA KEV Mandate: SAP NetWeaver AS ABAP and ABAP Platform (CVE-2026-120017) due 2026-12-19",
+      "excerpt": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability. SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Enterprises running SAP NetWeaver must remediate a critical authentication bypass vulnerability before the CISA KEV deadline.",
+        "affectedRole": "SAP Basis Administrator",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual SAP note tracking",
+        "topic": "sap security compliance",
+        "consultingAngle": "Perform emergency SAP NetWeaver signature verification audits and patching",
+        "productIdea": "Automated SAP NetWeaver CISA KEV exposure scanner and patch compliance tracker",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.92
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Onapsis Platform (~$2k-$5k/mo), SAP GRC Access Control (enterprise license), Qualys VM (≈$2k/mo), Tenable.io (≈$1.5k/mo), ERPScan (now Onapsis).",
+        "pricingCliffGap": "No mid-tier SaaS; features like multi-entity sync and automated KEV tracking locked behind $2k-$5k enterprise plans.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-16T18:42:24.164Z"
       }
     },
     {
@@ -1023,6 +1094,72 @@
       "score": 88
     },
     {
+      "id": "reg-kev-CVE-2026-58072",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58072",
+      "title": "CISA KEV Mandate: Veeam Service Provider Console (CVE-2026-58072) due 2026-12-19",
+      "excerpt": "Veeam Service Provider Console Path Traversal Vulnerability. Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution. Required action: Apply mitigations in…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "MSPs and enterprises using Veeam Service Provider Console must remediate path traversal and document BOD 26-04 compliance.",
+        "affectedRole": "Infrastructure Security Engineer",
+        "buyerRole": "CISO / VP of Infrastructure",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual patching and ad-hoc exposure spreadsheets",
+        "topic": "msp security compliance",
+        "consultingAngle": "Deliver emergency Veeam console hardening and BOD 26-04 compliance reporting.",
+        "productIdea": "Automated KEV remediation workflow and audit-ready BOD 26-04 evidence collector.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 87,
+      "marketRealityCheck": {
+        "existingCompetitors": "PatchManager (free GitHub script), Keen (open‑source), ManageEngine Patch Manager Plus (~$250/mo), Vanta ($99‑$299/mo), Drata ($299/mo), Secureframe ($299/mo)",
+        "pricingCliffGap": "GRC platforms lock API/export and multi‑entity sync behind $2k+/mo enterprise plans; OSS tools lack support and automation.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-16T18:42:24.164Z",
+        "sourceUrls": [
+          "https://github.com/ciaranwhiteside/PatchManager",
+          "https://news.ycombinator.com/item?id=50695999",
+          "https://news.ycombinator.com/item?id=46685040",
+          "https://news.ycombinator.com/item?id=50891739"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-58073",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-58073",
+      "title": "CISA KEV Mandate: Veeam Service Provider Console (CVE-2026-58073) due 2026-12-19",
+      "excerpt": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability. Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations using Veeam Service Provider Console must prevent agent impersonation and prove BOD 26-04 compliance by the deadline.",
+        "affectedRole": "Infrastructure Security Engineer",
+        "buyerRole": "CISO / VP of Infrastructure",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual credential rotation and patch verification",
+        "topic": "msp security compliance",
+        "consultingAngle": "Sell Veeam agent credential audit and mandatory KEV remediation services.",
+        "productIdea": "Continuous KEV exposure monitoring and automated compliance attestation tool.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 87
+    },
+    {
       "id": "reg-kev-CVE-2026-145693",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -1246,6 +1383,33 @@
       "score": 84
     },
     {
+      "id": "hn-50918031",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50918031",
+      "title": "AI attack tools are making margin calls on tech debt",
+      "excerpt": "The long term solution probably isn't business as usual (i.e. manually trying to keep up and react to stuff). The new normal should be automated monitoring and managing of infrastructure, including making sure everything is patched promptly and correctly as needed. You can either do that yourself…",
+      "postedAt": "2026-12-16T11:31:27.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Small B2B startups fail enterprise security reviews due to lack of automated patching evidence, audit logs, and compliance documentation.",
+        "affectedRole": "CTO/DevOps Lead",
+        "buyerRole": "CEO/Founder",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual spreadsheet tracking, ad-hoc compliance consulting",
+        "topic": "vendor risk management",
+        "consultingAngle": "Compliance readiness and security posture assessments for B2B startups targeting enterprise procurement cycles.",
+        "productIdea": "Automated vendor risk management portal that continuously audits infrastructure state and auto-generates compliance report artifacts.",
+        "targetPrice": "$299-$599/mo",
+        "confidence": 0.9
+      },
+      "score": 83
+    },
+    {
       "id": "hn-50893651",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -1397,6 +1561,87 @@
         "confidence": 0.87
       },
       "score": 82
+    },
+    {
+      "id": "reg-kev-CVE-2022-32793",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-32793",
+      "title": "CISA KEV Mandate: Apple Multiple Products (CVE-2022-32793) due 2026-12-19",
+      "excerpt": "Apple Multiple Products Out-of-Bounds Write Vulnerability. Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory. Required action: Apply mitigations in accordance with vendor…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must track, assess exposure, and remediate Apple GPU driver vulnerabilities before the CISA KEV deadline.",
+        "affectedRole": "IT Security Administrator",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual MDM patch tracking",
+        "topic": "kev vulnerability compliance",
+        "consultingAngle": "Audit Apple fleet exposure and automate BOD 26-04 remediation reporting",
+        "productIdea": "Automated CISA KEV tracker and Apple MDM patch compliance dashboard",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 81
+    },
+    {
+      "id": "reg-kev-CVE-2022-26771",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2022-26771",
+      "title": "CISA KEV Mandate: Apple Multiple Products (CVE-2022-26771) due 2026-12-19",
+      "excerpt": "Apple Multiple Products Out-of-Bounds Write Vulnerability. Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must remediate Apple IOSurfaceAccelerator kernel privilege escalation vulnerabilities under CISA BOD 26-04.",
+        "affectedRole": "IT Security Administrator",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual MDM patch tracking",
+        "topic": "kev vulnerability compliance",
+        "consultingAngle": "Deliver rapid Apple device vulnerability triage and compliance evidence",
+        "productIdea": "CISA KEV deadline alerting and automated Apple fleet patch verification tool",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 81
+    },
+    {
+      "id": "reg-kev-CVE-2024-3157",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-3157",
+      "title": "CISA KEV Mandate: Google Chromium (CVE-2024-3157) due 2026-12-30",
+      "excerpt": "Google Chromium Out-of-Bounds Write Vulnerability. Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must patch Chromium-based browsers across endpoints before the CISA KEV remediation deadline.",
+        "affectedRole": "Endpoint Security Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual browser version audits",
+        "topic": "browser patch compliance",
+        "consultingAngle": "Automate enterprise browser inventory and KEV compliance reporting",
+        "productIdea": "Cross-browser CISA KEV compliance monitor and forced-update orchestrator",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.9
+      },
+      "score": 81
     },
     {
       "id": "reg-kev-CVE-2026-140097",
@@ -1637,6 +1882,87 @@
         "confidence": 0.9
       },
       "score": 81
+    },
+    {
+      "id": "reg-kev-CVE-2025-29927",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-29927",
+      "title": "CISA KEV Mandate: Vercel Next.js (CVE-2025-29927) due 2026-12-19",
+      "excerpt": "Vercel Next.js Improper Authorization Vulnerability. \"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must identify, mitigate, and prove compliance for Next.js authorization bypasses before the CISA KEV federal deadline.",
+        "affectedRole": "Security Operations Engineer",
+        "buyerRole": "CISO / VP of Security",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual asset inventory and spreadsheet tracking",
+        "topic": "kev compliance automation",
+        "consultingAngle": "Offer rapid Next.js middleware audit and BOD 22-01 compliance attestation services.",
+        "productIdea": "Automated CISA KEV exposure scanner and compliance reporting dashboard for cloud web apps.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 80
+    },
+    {
+      "id": "reg-kev-CVE-2026-41225",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-41225",
+      "title": "CISA KEV Mandate: F5 BIG-IP (CVE-2026-41225) due 2026-12-19",
+      "excerpt": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability. F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Enterprises operating F5 BIG-IP must mitigate privileged API vulnerabilities and document BOD 26-04 compliance before the deadline.",
+        "affectedRole": "Network Security Engineer",
+        "buyerRole": "CISO / Director of Network Security",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual iControl REST access reviews and patching",
+        "topic": "network security compliance",
+        "consultingAngle": "Offer F5 BIG-IP configuration hardening and BOD 26-04 audit readiness.",
+        "productIdea": "Automated network appliance KEV tracker and compliance evidence generator.",
+        "targetPrice": "$249-$499/mo",
+        "confidence": 0.84
+      },
+      "score": 80
+    },
+    {
+      "id": "reg-kev-CVE-2025-54249",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-54249",
+      "title": "CISA KEV Mandate: Adobe Experience Manager (CVE-2025-54249) due 2026-12-30",
+      "excerpt": "Adobe Experience Manager Server-Side Request Forgery Vulnerability. Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access Required…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations running Adobe Experience Manager must remediate SSRF risks and complete BOD 26-04 triage before the deadline.",
+        "affectedRole": "Application Security Engineer",
+        "buyerRole": "CISO / VP of Engineering",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual AEM patch verification and log review",
+        "topic": "appsec compliance automation",
+        "consultingAngle": "Provide AEM security patching and BOD 26-04 forensics triage consulting.",
+        "productIdea": "Enterprise KEV mandate tracker with automated exposure checks and compliance exports.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.83
+      },
+      "score": 80
     },
     {
       "id": "hn-50831327",
@@ -1958,30 +2284,6 @@
         "topic": "Data Pipeline Reliability",
         "consultingAngle": "Inject DAG/model/git-SHA query labels into every warehouse job, enforce dry-run byte budgets in CI, and alert on scan-cost regressions.",
         "confidence": 0.89
-      },
-      "score": 77
-    },
-    {
-      "id": "opp-022",
-      "source": "stackexchange",
-      "sourceDetail": "Server Fault",
-      "url": "https://serverfault.com/questions/1163990",
-      "title": "Offboarding employees from 45 disconnected legacy tools without missing admin service accounts",
-      "excerpt": "Okta handles SSO for 25 apps, but we still have 20 legacy vendor portals, database accounts, and shared 1Password vaults that require a 32-step manual IT checklist every time someone leaves.",
-      "postedAt": "2026-11-25T15:25:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "IT teams face compliance exposure and manual toil during employee offboarding because dozens of non-SSO legacy apps and database accounts sit outside identity governance.",
-        "affectedRole": "IT Systems Administrator",
-        "buyerRole": "Director of IT / Security",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual Jira offboarding checklists assigned across IT, DevOps, and Finance with frequent missed items.",
-        "topic": "SaaS Spend & Offboarding",
-        "consultingAngle": "Consolidate non-SSO tools behind SCIM/webhook automation and automated HRIS-triggered revocation tickets with SLA escalation.",
-        "confidence": 0.85
       },
       "score": 77
     },
@@ -2315,6 +2617,33 @@
         "confidence": 0.85
       },
       "score": 73
+    },
+    {
+      "id": "reg-kev-CVE-2026-86934",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-86934",
+      "title": "CISA KEV Mandate: Claris FileMaker Server (CVE-2026-86934) due 2026-12-19",
+      "excerpt": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability. Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access…",
+      "postedAt": "2026-12-16T00:00:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations running FileMaker Server must assess internet exposure and complete BOD 26-04 forensics triage before the deadline.",
+        "affectedRole": "IT Systems Administrator",
+        "buyerRole": "CISO / IT Director",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual server checks and vendor patch tracking",
+        "topic": "vulnerability compliance tracking",
+        "consultingAngle": "Provide FileMaker Server exposure audits and BOD 26-04 forensics triage packages.",
+        "productIdea": "CISA KEV and BOD 26-04 automated asset exposure and patching evidence tracker.",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.82
+      },
+      "score": 72
     },
     {
       "id": "gh-6915149144",
@@ -3034,6 +3363,33 @@
         "confidence": 0.8
       },
       "score": 65
+    },
+    {
+      "id": "hn-50920072",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50920072",
+      "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
+      "excerpt": "I too have some JetKVMs as well as PiKVMs. They are nice devices overall at reasonable pricing, and have been kept updated, like the 0.5.11 release a couple of weeks ago added OS services for 4K video, clipboard support etc (though of course only after the OS boots for that stuff). I do have…",
+      "postedAt": "2026-12-16T14:22:35.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "IPKVMs used in data centers lack enterprise features like WebAuthn, RBAC, and audit logs, creating security gaps for remote management.",
+        "affectedRole": "Network Administrator",
+        "buyerRole": "IT Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "VPNs or expensive proprietary enterprise KVM hardware",
+        "topic": "data center security",
+        "consultingAngle": "Audit and harden remote management infrastructure to meet enterprise security compliance standards for physical server access.",
+        "productIdea": "A central secure gateway dashboard providing RBAC, WebAuthn, and audit logging for heterogeneous IPKVM fleets.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
     },
     {
       "id": "hn-50913126",
@@ -3903,31 +4259,6 @@
       "score": 55
     },
     {
-      "id": "se-serverfault-1201357",
-      "source": "stackexchange",
-      "sourceDetail": "Server Fault",
-      "url": "https://serverfault.com/questions/1201357/is-24gb-ram-on-a-mac-mini-enough-for-a-24-7-local-ai-agent-and-development-work",
-      "title": "Is 24GB RAM on a Mac mini Enough for a 24/7 Local AI Agent and Development Work?",
-      "excerpt": "I considering renting a cloud Mac mini from wesbytes to run a 24/7 AI agent for tasks such as automation scripts, browser activities, and local LLM inference using Ollama / LM Studio. Besides that, I also plan to use the same Mac mini for occasional development work, including VS Code, Docker…",
-      "postedAt": "2026-12-01T15:54:42.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Optimization and sizing challenges for deploying resource-intensive AI agents and development workloads in local or cloud-hosted environments.",
-        "affectedRole": "Developer",
-        "buyerRole": "IT Manager",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual hardware evaluation",
-        "topic": "ai infrastructure",
-        "consultingAngle": "Consulting on infrastructure capacity planning and hardware selection for enterprise AI agent deployments.",
-        "confidence": 0.7
-      },
-      "score": 55
-    },
-    {
       "id": "se-workplace-203950",
       "source": "stackexchange",
       "sourceDetail": "The Workplace Stack Exchange",
@@ -4155,6 +4486,206 @@
         "confidence": 0.7
       },
       "score": 45
+    },
+    {
+      "id": "gh-7060118310",
+      "source": "github",
+      "sourceDetail": "github.com/stablyai/orca",
+      "url": "https://github.com/stablyai/orca/issues/71544",
+      "title": "Support Orca-managed SSH access when creating or converting remote servers",
+      "excerpt": "### Problem or use case Orca-managed SSH access is currently treated as a post-pairing step rather than a first-class way to connect to a remote server. This creates two related gaps for loopback-only remote Orca servers: 1. **Initial creation is not possible through Orca-managed SSH.** The…",
+      "postedAt": "2026-12-16T18:42:31.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "### Problem or use case Orca-managed SSH access is currently treated as a post-pairing step rather than a first-class way to connect to a remote server. This creates two related gaps for loopback-only remote Orca servers: 1. **Initial creation is not possible through Orca-managed SSH.** The…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "gh-7060116836",
+      "source": "github",
+      "sourceDetail": "github.com/DanielssonThomas/Praxis",
+      "url": "https://github.com/DanielssonThomas/Praxis/issues/452",
+      "title": "PAX-131 Support independent MCP approvals, delegation limits and visible failure recovery",
+      "excerpt": "Reuse Activity and existing action owners. Scope access by client, workspace and operation. Cover request, inspect, decide, expire, revoke, retry and reconcile. Include PAX-124 through PAX-126 failure scenarios. ## Acceptance and verification Demonstrate an authorized reviewer deciding a pending…",
+      "postedAt": "2026-12-16T18:42:27.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Reuse Activity and existing action owners. Scope access by client, workspace and operation. Cover request, inspect, decide, expire, revoke, retry and reconcile. Include PAX-124 through PAX-126 failure scenarios. ## Acceptance and verification Demonstrate an authorized reviewer deciding a pending…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "gh-7060112835",
+      "source": "github",
+      "sourceDetail": "github.com/gominimal/minimal",
+      "url": "https://github.com/gominimal/minimal/issues/4517",
+      "title": "The stand-in proxy leaves the released VM program",
+      "excerpt": "## Task | slice | size | difficulty | model | who | estimated lines | |---|---|---|---|---|---| | no unused or test code shipped | L | needs care | strongest | an agent | 600 (180 code, 420 tests) | > Setting the old test variable on a released VM program does nothing. Covers: - ORP-030 Layers:…",
+      "postedAt": "2026-12-16T18:42:16.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "## Task | slice | size | difficulty | model | who | estimated lines | |---|---|---|---|---|---| | no unused or test code shipped | L | needs care | strongest | an agent | 600 (180 code, 420 tests) | > Setting the old test variable on a released VM program does nothing. Covers: - ORP-030 Layers:…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50923715",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50923715",
+      "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
+      "excerpt": "Same here. There's a good terraform provider and MCP server for Mikrotik. Recently I had Amazon Ergo migrate the home network from a CSR326 to a CRS418. Using Terranix (Terraform+Nix), it did 100+ tests to handle the cutover like it was a FAANG production network. It controlled the serial…",
+      "postedAt": "2026-12-16T18:28:44.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Same here. There's a good terraform provider and MCP server for Mikrotik. Recently I had Amazon Ergo migrate the home network from a CSR326 to a CRS418. Using Terranix (Terraform+Nix), it did 100+ tests to handle the cutover like it was a FAANG production network. It controlled the serial…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50923310",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50923310",
+      "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
+      "excerpt": "I'm very curious to hear what configuration change(s) were made to work around the malfunctioning SFP module. > I found mikrotik's WinBox confusing before (beyond my skill)... Did you ever try going through Microtik's \"Getting Started\" document? They've moved all their documentation around, but…",
+      "postedAt": "2026-12-16T18:03:05.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I'm very curious to hear what configuration change(s) were made to work around the malfunctioning SFP module. > I found mikrotik's WinBox confusing before (beyond my skill)... Did you ever try going through Microtik's \"Getting Started\" document? They've moved all their documentation around, but…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50920375",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50920375",
+      "title": "Ask HN: Is the mood tense?",
+      "excerpt": "You know how physicists are? Just an example, but their problems never leave their head. Every waking hour is spent on their research mentally speaking, whether they're eating dinner with their family, playing with their kids, etc. That's the sort of person that STEM requires. And you don't need…",
+      "postedAt": "2026-12-16T14:43:42.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "You know how physicists are? Just an example, but their problems never leave their head. Every waking hour is spent on their research mentally speaking, whether they're eating dinner with their family, playing with their kids, etc. That's the sort of person that STEM requires. And you don't need…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50918572",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50918572",
+      "title": "We call upon Congress to protect open source and open-weight A.I.",
+      "excerpt": "Gun dealers need a 4473, but not private P2P sales, and the end users don’t need a license. More importantly, the courts have ruled multiple times that a central registry of owners is not legal. Dealers must keep their own records. I guess it’s hard for me to imagine a world where home-scale AI…",
+      "postedAt": "2026-12-16T12:23:00.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Gun dealers need a 4473, but not private P2P sales, and the end users don’t need a license. More importantly, the courts have ruled multiple times that a central registry of owners is not legal. Dealers must keep their own records. I guess it’s hard for me to imagine a world where home-scale AI…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-50916379",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50916379",
+      "title": "Ask HN: Is the mood tense?",
+      "excerpt": "Man, this career is depressing. It’s not enough that you spend all day herding AI cats, you have to go home and try to do everything manually when it might be rendered even more pointless by ever stronger models in a few years? No thanks, I’d rather spend time with my family than compete with LLMs…",
+      "postedAt": "2026-12-16T08:06:07.000Z",
+      "collectedAt": "2026-12-16T18:42:24.164Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Man, this career is depressing. It’s not enough that you spend all day herding AI cats, you have to go home and try to do everything manually when it might be rendered even more pointless by ever stronger models in a few years? No thanks, I’d rather spend time with my family than compete with LLMs…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
     }
   ]
 }
