@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T06:54:37.904Z",
-  "itemCount": 177,
+  "generatedAt": "2026-12-17T18:42:20.951Z",
+  "itemCount": 181,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -600,6 +600,39 @@
       "score": 90
     },
     {
+      "id": "hn-50936177",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50936177",
+      "title": "Ask HN: Google disabled my company's billing mail out of the blue",
+      "excerpt": "Hey, Long time lurker here. I simply don't know where to ask for advice. My company's billing email, where ALL subscriptions and bills land, got disabled out of the blue by google. I can't login because of the broken SMS loop so I can't appeal. Called google one from my recovery email and it…",
+      "postedAt": "2026-12-17T14:24:41.000Z",
+      "collectedAt": "2026-12-17T18:42:20.951Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Businesses lose access to entire SaaS stacks when their primary OAuth/Email provider (e.g., Google Workspace) locks their account without recourse.",
+        "affectedRole": "IT Admin",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual backups, secondary domains",
+        "topic": "saas continuity",
+        "consultingAngle": "Audit and build SaaS disaster recovery plans including centralized license management and identity decoupling.",
+        "productIdea": "SaaS identity escrow and billing continuity platform that tracks and manages third-party software subscriptions independently.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.95
+      },
+      "score": 89,
+      "marketRealityCheck": {
+        "existingCompetitors": "Okta, OneLogin, Auth0, Blissfully, Zylo, Torii – identity or SaaS‑spend platforms, pricing $2‑$8/user/mo or $500‑$1,200/mo enterprise",
+        "pricingCliffGap": "No product offers independent subscription escrow; Okta/OneLogin lock features behind $2k‑$5k enterprise contracts; spend tools lack automated re‑provisioning.",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-17T18:42:20.951Z"
+      }
+    },
+    {
       "id": "proc-ukcf-ocds-b5fd17-cdb8dbf9-738e-4493-8f2e-b648bab37fc6",
       "source": "procurement",
       "sourceDetail": "UK Contracts Finder · Software RFP",
@@ -668,6 +701,78 @@
           "https://github.com/geguian/LandInfra-GPR",
           "https://github.com/olabisiabdulfatah-code/Railway-Design-Level-Calculator",
           "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-151754",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754",
+      "title": "CISA KEV Mandate: Barracuda Networks Email Security Gateway (ESG) (CVE-2026-151754) due 2026-12-20",
+      "excerpt": "Barracuda Email Security Gateway OS Command Injection Vulnerability. Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful…",
+      "postedAt": "2026-12-17T00:00:00.000Z",
+      "collectedAt": "2026-12-17T18:42:20.951Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Urgent compliance monitoring and automated patch reporting for CISA KEV mandates across diverse IT assets.",
+        "affectedRole": "Security Operations Analyst",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual tracking spreadsheets",
+        "topic": "cybersecurity compliance",
+        "consultingAngle": "Automated CISA compliance reporting and vulnerability management service",
+        "productIdea": "Automated patch-tracking dashboard mapped to CISA KEV alerts and BOD compliance reporting",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io (~$180/mo), Qualys VMDR (~$200/mo), Rapid7 InsightVM (~$170/mo), Ivanti Patch Management (~$150/mo), ServiceNow Vulnerability Response (~$300/mo), Patch My PC ($5/device/mo)",
+        "pricingCliffGap": "Full KEV feed and multi‑entity dashboards locked behind enterprise tiers >$2,000/mo; lower tiers lack automated reporting or API integration",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-17T18:42:20.951Z",
+        "sourceUrls": [
+          "https://github.com/ramilnamazov/VulnManagment_Powerbi"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-154269",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
+      "title": "CISA KEV Mandate: Drupal Core (CVE-2026-154269) due 2026-12-20",
+      "excerpt": "Drupal Core Missing Authorization Vulnerability. Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and…",
+      "postedAt": "2026-12-17T00:00:00.000Z",
+      "collectedAt": "2026-12-17T18:42:20.951Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Urgent compliance monitoring and automated patch reporting for CISA KEV mandates across diverse IT assets.",
+        "affectedRole": "Security Operations Analyst",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual tracking spreadsheets",
+        "topic": "cybersecurity compliance",
+        "consultingAngle": "Automated CISA compliance reporting and vulnerability management service",
+        "productIdea": "Automated patch-tracking dashboard mapped to CISA KEV alerts and BOD compliance reporting",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Qualys (from $45/asset/mo), Tenable.io (from $20/asset/mo), Rapid7 InsightVM (from $25/asset/mo), ServiceNow Vulnerability Response (enterprise quote), Ivanti Patch Management (from $30/asset/mo), Vanta (from $199/mo), Drata (from $299/mo)",
+        "pricingCliffGap": "Most vendors require per‑asset pricing or enterprise contracts; lower tiers lack automated CISA KEV feed integration and multi‑entity dashboard, pushing $2k+/mo for full feature set.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-17T18:42:20.951Z",
+        "sourceUrls": [
+          "https://github.com/ramilnamazov/VulnManagment_Powerbi"
         ]
       }
     },
@@ -1594,6 +1699,33 @@
         "confidence": 0.87
       },
       "score": 82
+    },
+    {
+      "id": "hn-50939304",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50939304",
+      "title": "Ask HN: Google disabled my company's billing mail out of the blue",
+      "excerpt": "This is why the Google Cloud services are the worst platform for any company. It doesn't matter if the tech is good or the prices are low. The risk of a blocked account for any reason with no recourse is just too high for any standard company.",
+      "postedAt": "2026-12-17T17:35:52.000Z",
+      "collectedAt": "2026-12-17T18:42:20.951Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Sudden, unexplained enterprise account suspensions by major cloud providers (e.g., Google) with no recourse, halting all business operations.",
+        "affectedRole": "CTO",
+        "buyerRole": "CEO",
+        "orgSizeSignal": "department",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual migration/recovery attempts",
+        "topic": "cloud continuity",
+        "consultingAngle": "Disaster recovery planning for SaaS and cloud-dependent enterprises.",
+        "productIdea": "SaaS platform for automated cloud identity/data backup and rapid cross-provider migration to prevent vendor lockout.",
+        "targetPrice": "$299-$599/mo",
+        "confidence": 0.9
+      },
+      "score": 81
     },
     {
       "id": "reg-kev-CVE-2022-32793",
@@ -2731,6 +2863,60 @@
         "confidence": 0.85
       },
       "score": 73
+    },
+    {
+      "id": "gh-7085462162",
+      "source": "github",
+      "sourceDetail": "github.com/hrzlgnm/tca",
+      "url": "https://github.com/hrzlgnm/tca/issues/268",
+      "title": "fix(tracking): check Absences for the submitted booking span, not just the shown week",
+      "excerpt": "## Problem Statement tca refuses to book work on a day covered by a non-working Absence (sick day, holiday, overtime reduction), but it only knows the Absences of the week currently shown. The booking dialog and the Absence form both let the user move the span to another day: with the week of Dec…",
+      "postedAt": "2026-12-17T18:42:00.000Z",
+      "collectedAt": "2026-12-17T18:42:20.951Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Time tracking software fails to account for absences outside the current calendar view, leading to erroneous labor entries and potential payroll discrepancies.",
+        "affectedRole": "Project Manager",
+        "buyerRole": "Finance Manager",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual cross-referencing of leave calendars vs. time trackers.",
+        "topic": "time tracking compliance",
+        "consultingAngle": "Audit and fix payroll/time-off integration logic for mid-market service firms.",
+        "productIdea": "Middleware syncing HRIS absence calendars with project time-trackers to prevent invalid bookings.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 72
+    },
+    {
+      "id": "hn-50937147",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50937147",
+      "title": "Ask HN: Google disabled my company's billing mail out of the blue",
+      "excerpt": "This is why I completely avoid Google &#x2F; Gemini models no matter how good people they say they are. The blast radius on any problems is just too huge and impactful and Google does not adequately separate AI usage and bans from general account usage &#x2F; bans.",
+      "postedAt": "2026-12-17T15:23:12.000Z",
+      "collectedAt": "2026-12-17T18:42:20.951Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Collateral damage where auxiliary AI service violations lead to total loss of core enterprise identity and email access.",
+        "affectedRole": "IT Administrator",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "none",
+        "topic": "platform risk",
+        "consultingAngle": "IT architecture auditing for separation of concerns and identity risk mitigation.",
+        "productIdea": "Middleware that decouples corporate identity/login systems from high-risk AI or API service providers.",
+        "targetPrice": "$150-$400/mo",
+        "confidence": 0.85
+      },
+      "score": 72
     },
     {
       "id": "reg-kev-CVE-2026-86934",
@@ -4013,33 +4199,6 @@
       "score": 63
     },
     {
-      "id": "eco-community-n8n-io-333073",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/weekly-sitemap-health-watch-check-every-url-in-your-sitemap-get-one-email-with-only-the-problems/333073",
-      "title": "Weekly sitemap health watch: check every URL in your sitemap, get one email with only the problems",
-      "excerpt": "...a small automation studio doing n8n builds and data automation. Two of our public tools, if you want to see the kind of thing we build: Domain Health Audit ( https://apify.com/lightdata-tools/domain-health-audit ) and Redirect Migration Validator (…",
-      "postedAt": "2026-12-02T13:32:40.244Z",
-      "collectedAt": "2026-12-08T09:14:47.300Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Large organizations suffer from 'link rot' and broken sitemaps, which damage SEO and customer experience, yet monitoring is often ignored until it breaks.",
-        "affectedRole": "SEO Specialist",
-        "buyerRole": "Marketing Director",
-        "orgSizeSignal": "department",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual checks or enterprise-grade SEO suites like Semrush/Ahrefs",
-        "topic": "website health monitoring",
-        "consultingAngle": "Provide automated website health monitoring and broken link remediation services for mid-market e-commerce.",
-        "productIdea": "Continuous sitemap health and broken link monitor with automated incident alerts for enterprise websites.",
-        "targetPrice": "$99-$299/mo",
-        "confidence": 0.7
-      },
-      "score": 63
-    },
-    {
       "id": "hn-50798770",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -4870,31 +5029,6 @@
         "confidence": 0.7
       },
       "score": 45
-    },
-    {
-      "id": "gh-7071655452",
-      "source": "github",
-      "sourceDetail": "github.com/SujanixPvtLtd/utinix-v1",
-      "url": "https://github.com/SujanixPvtLtd/utinix-v1/issues/130",
-      "title": "feat(web): connect chat and admin to the real API end to end (pull latest main; endpoints, test users, questions)",
-      "excerpt": "Both web apps run on mock data (MSW or the Prism mock on :4010) and are **not connected to anything real**. The backend for the P0 path now runs on Spark A: sign-in through Keycloak, sessions, chat with streamed, cited answers, and ingestion. The next step is **end to end**: the real app, the real…",
-      "postedAt": "2026-12-17T06:54:50.000Z",
-      "collectedAt": "2026-12-17T06:54:37.904Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Both web apps run on mock data (MSW or the Prism mock on :4010) and are **not connected to anything real**. The backend for the P0 path now runs on Spark A: sign-in through Keycloak, sessions, chat with streamed, cited answers, and ingestion. The next step is **end to end**: the real app, the real…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
