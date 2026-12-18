@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T18:42:20.951Z",
-  "itemCount": 181,
+  "generatedAt": "2026-12-18T06:54:24.803Z",
+  "itemCount": 186,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -154,6 +154,42 @@
           "https://github.com/FARICJH59/git-clone-https-github.com-your-username-urban-monitoring-platform.git-cd-urban-monitoring-platform",
           "https://github.com/ncreighton/45b25752-indie-hacker-saas-compliance",
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
+        ]
+      }
+    },
+    {
+      "id": "hn-50946011",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50946011",
+      "title": "Magnolia, a free post-quantum CA operated in Europe",
+      "excerpt": "This is great. There's a lot of smoke around the PQC transition but very little fire. I run a TLS certificate automation platform and we're itching to test automation with MTCs and real ML-DSA certificates. I'm very hopeful these folks can move fast and start issuing live certificates and…",
+      "postedAt": "2026-12-18T02:07:37.000Z",
+      "collectedAt": "2026-12-18T06:54:24.803Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Organizations struggle with manual certificate tracking/automation, especially for non-web infrastructure, facing imminent compliance risks from upcoming PQC transitions.",
+        "affectedRole": "IT Systems Administrator",
+        "buyerRole": "CTO / IT Director",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual calendar reminders and spreadsheets",
+        "topic": "pki infrastructure compliance",
+        "consultingAngle": "Audit and migrate non-web PKI infrastructure to automated standards for PQC compliance.",
+        "productIdea": "Enterprise certificate automation platform specifically targeting non-web infrastructure (firewalls, load balancers, legacy appliances).",
+        "targetPrice": "$299-$999/mo",
+        "confidence": 0.9
+      },
+      "score": 98,
+      "marketRealityCheck": {
+        "existingCompetitors": "Venafi (≈$2,500/mo), DigiCert CertCentral ($199‑$1,200/mo), Keyfactor ($2,000/mo), AppViewX ($1,000/mo), HashiCorp Vault Enterprise (~$20‑$30/mo per node), Sectigo Certificate Manager ($299/mo)",
+        "pricingCliffGap": "Enterprise tiers (> $2k/mo) unlock full device inventory sync and automated PQC key rotation; lower tiers lack non‑web appliance support and multi‑entity governance.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-18T06:54:24.803Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=46313634"
         ]
       }
     },
@@ -1521,6 +1557,83 @@
       "score": 84
     },
     {
+      "id": "hn-50943808",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50943808",
+      "title": "Pipedream Workflows will not be restored",
+      "excerpt": "Received a few minutes ago in my email: ———————— Pipedream Workflows Deprecation Thank you for being a Pipedream customer and for your patience during the downtime of Workflows. We wanted to reach out to let you know that unfortunately, Pipedream Workflows will not be coming back online. We have…",
+      "postedAt": "2026-12-17T22:24:27.000Z",
+      "collectedAt": "2026-12-18T06:54:24.803Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Pipedream sunsetting their Workflows product forces users to migrate critical business automations to new infrastructure.",
+        "affectedRole": "DevOps Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual migration to alternatives",
+        "topic": "workflow automation",
+        "consultingAngle": "Migration services to move business workflows from Pipedream to n8n, Zapier, or custom infrastructure.",
+        "productIdea": "Automated migration tool that imports and converts Pipedream workflows into n8n or generic JSON schemas.",
+        "targetPrice": "$299-$999/one-time",
+        "confidence": 0.9
+      },
+      "score": 83,
+      "marketRealityCheck": {
+        "existingCompetitors": "n8n Cloud (Pro $20/mo, Enterprise $200/mo), Make (Basic $9/mo, Enterprise $299/mo), Zapier (Starter $20/mo, Professional $125/mo), Tray.io ($595/mo Enterprise), Workato ($2,495/mo Enterprise)",
+        "pricingCliffGap": "n8n/Make bulk import only in Enterprise ($200/mo or $299/mo); lower tiers lack API for automated migration.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-18T06:54:24.803Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=45033237",
+          "https://github.com/Sfedfcv/redesigned-pancake",
+          "https://github.com/plainform/zapier-to-n8n-shopify"
+        ]
+      }
+    },
+    {
+      "id": "eco-community-n8n-io-337627",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/pattern-why-n8n-error-trigger-alone-loses-client-webhooks-a-3-node-postgres-dead-letter-queue-dlq-for-zero-loss-replays/337627",
+      "title": "Pattern: Why n8n Error Trigger alone loses client webhooks — a 3-node Postgres Dead-Letter Queue (DLQ) for zero-loss replays",
+      "excerpt": "...at 2am, and the execution payload expires under n8n's EXECUTIONS_DATA_MAX_AGE pruning before anyone manually replays it. A downstream API (CRM, Xero, Shopify, Airtable) returns 429 / 502 mid-batch , leaving half the order written with no clean replay cursor. The 3-Node Zero-Loss Dead-Letter…",
+      "postedAt": "2026-12-17T20:01:57.203Z",
+      "collectedAt": "2026-12-18T06:54:24.803Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Webhook data loss and transaction failures in low-code automation stacks causes revenue/sync leakage.",
+        "affectedRole": "Automation Architect",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual retries and log auditing",
+        "topic": "webhook reliability",
+        "consultingAngle": "Architecting reliable, fault-tolerant low-code automation ecosystems.",
+        "productIdea": "Guaranteed webhook delivery middleware with automated DLQ and replay capabilities.",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.9
+      },
+      "score": 83,
+      "marketRealityCheck": {
+        "existingCompetitors": "Hookdeck ($49‑$199/mo), Svix ($49‑$199/mo), Pipedream ($19‑$299/mo), Webhook Relay ($15‑$149/mo), Postman Monitors (free‑$99/mo)",
+        "pricingCliffGap": "Advanced DLQ/replay only in $199+/Enterprise tiers; lower plans lack guaranteed at‑least‑once delivery or multi‑tenant isolation.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-18T06:54:24.803Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=43904511",
+          "https://github.com/rezilobz/hook-relay",
+          "https://github.com/color-lamp/Webhook-Reliability-Gateway",
+          "https://github.com/ethereum-webhooks/ethereum-webhooks"
+        ]
+      }
+    },
+    {
       "id": "hn-50918031",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -2282,6 +2395,33 @@
       "score": 80
     },
     {
+      "id": "eco-discuss-frappe-io-166430",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/how-we-give-ai-agents-safe-limited-access-to-erpnext-a-practical-setup-no-core-changes/166430",
+      "title": "How we give AI agents safe, limited access to ERPNext (a practical setup, no core changes)",
+      "excerpt": "This is close to how I would do it too. Two additions from the ERP side: Role permissions alone are not enough in multi-company or multi-warehouse setups. I would also add User Permissions for the agent user, for example Company and Warehouse, so even a correct role cannot rea...",
+      "postedAt": "2026-12-18T03:54:59.164Z",
+      "collectedAt": "2026-12-18T06:54:24.803Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of granular, context-aware RBAC controls for AI agents accessing multi-company/warehouse ERP systems.",
+        "affectedRole": "ERP Administrator",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Hard-coded restricted API keys or manual user permission management",
+        "topic": "erp ai security",
+        "consultingAngle": "Auditing and hardening ERP permission schemas for AI-first enterprise architecture.",
+        "productIdea": "Middleware proxy ensuring granular ACLs for AI agents accessing ERPNext APIs.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 79
+    },
+    {
       "id": "gh-6865136220",
       "source": "github",
       "sourceDetail": "github.com/Qunsultant/cfagent",
@@ -2451,6 +2591,33 @@
         "confidence": 0.89
       },
       "score": 77
+    },
+    {
+      "id": "eco-community-n8n-io-337620",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/built-a-71-node-shopify-wismo-refund-abuse-shield-in-n8n-native-shopify-api-gmail-sendandwait-safe-drafts/337620",
+      "title": "Built a 71-node Shopify WISMO & Refund Abuse Shield in n8n (Native Shopify API + Gmail sendAndWait + Safe Drafts)",
+      "excerpt": "...he shipping delay alerts and Gmail draft approach are also useful for keeping store owners informed and in control. I work on business automation and Shopify-related workflows at OmniEngine AI Studio. One question: Have you tested this workflow with a live Shopify store, or is it currently…",
+      "postedAt": "2026-12-17T18:55:40.299Z",
+      "collectedAt": "2026-12-18T06:54:24.803Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "High operational cost and fraud risk in e-commerce WISMO (Where Is My Order) and refund management.",
+        "affectedRole": "Customer Support Manager",
+        "buyerRole": "Head of E-commerce",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual support tickets and spreadsheet tracking",
+        "topic": "ecommerce ops",
+        "consultingAngle": "Designing automated fraud detection and support response workflows for Shopify.",
+        "productIdea": "Automated WISMO and refund abuse detection middleware for Shopify merchants.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.9
+      },
+      "score": 76
     },
     {
       "id": "eco-community-n8n-io-333778",
@@ -3800,6 +3967,33 @@
       "score": 65
     },
     {
+      "id": "hn-50947039",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50947039",
+      "title": "Halucination is still golden in SOTA LLMs",
+      "excerpt": "Quite a few people keep telling me hallucination is a kind of solved problem when I keep pushing back, they said try latest version of XYZ but here is the reality, majority of the world is either on free version or on the basic plan. I ran a super simple experiment to see how LLMS are handling…",
+      "postedAt": "2026-12-18T04:37:53.000Z",
+      "collectedAt": "2026-12-18T06:54:24.803Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "LLMs hallucinate web search results and links, causing unreliable output for automated research/SEO workflows.",
+        "affectedRole": "SEO Specialist",
+        "buyerRole": "Marketing Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual verification",
+        "topic": "ai reliability",
+        "consultingAngle": "Build verification pipelines for LLM-driven research agents to ensure fact-checked outputs.",
+        "productIdea": "LLM output verification and source attribution gateway to filter and validate search-backed AI results.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
       "id": "hn-50920072",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -4245,31 +4439,6 @@
         "topic": "cloud run repair",
         "consultingAngle": "Diagnose and unblock release approval workflow for Cloud Run",
         "confidence": 0.7
-      },
-      "score": 62
-    },
-    {
-      "id": "se-softwareengineering-462691",
-      "source": "stackexchange",
-      "sourceDetail": "Software Engineering Stack Exchange",
-      "url": "https://softwareengineering.stackexchange.com/questions/462691/multiple-applications-one-shared-slack-integration-how-would-you-design-it",
-      "title": "Multiple Applications, One Shared Slack Integration — How Would You Design It?",
-      "excerpt": "I’ve been working on an interesting system design problem lately and wanted to get some perspectives from the engineering community. Imagine an enterprise platform where multiple applications use a single shared Slack integration. Each application needs to automatically generate personalized daily…",
-      "postedAt": "2026-12-03T04:17:49.000Z",
-      "collectedAt": "2026-12-08T07:53:45.731Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Architecting a multi-tenant Slack integration where multiple internal applications need to share a single integration point.",
-        "affectedRole": "Software Architect",
-        "buyerRole": "Engineering Manager",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "system architecture",
-        "consultingAngle": "Designing scalable enterprise middleware and message routing architecture.",
-        "confidence": 0.8
       },
       "score": 62
     },
