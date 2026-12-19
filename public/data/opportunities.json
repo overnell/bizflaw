@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T18:45:23.293Z",
-  "itemCount": 185,
+  "generatedAt": "2026-12-19T06:48:17.955Z",
+  "itemCount": 188,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -1451,6 +1451,45 @@
       "score": 87
     },
     {
+      "id": "gh-7117790779",
+      "source": "github",
+      "sourceDetail": "github.com/Jxdenr/Switch-platform",
+      "url": "https://github.com/Jxdenr/Switch-platform/issues/164",
+      "title": "Voice: a call from one portal's Supplier can be taken by another portal's number",
+      "excerpt": "**Found by:** Claude break-it round, 19 Dec 06:36 UTC (tenant isolation, voice). **What happens:** a call from a Supplier origination IP that belongs to **portal A**, to a number held in **portal B**, is connected to portal B's Client and recorded/billed in portal B against B's Supplier, whenever…",
+      "postedAt": "2026-12-19T06:38:53.000Z",
+      "collectedAt": "2026-12-19T06:48:17.955Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Multi-tenant platforms risk cross-tenant routing and billing leakage, where platform traffic is misattributed to incorrect tenant billing accounts.",
+        "affectedRole": "Platform Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual routing logic patching and complex unit testing",
+        "topic": "multi-tenant security",
+        "consultingAngle": "Audit multi-tenant SaaS architecture for tenant isolation and billing leakage vulnerabilities.",
+        "productIdea": "Automated tenant-isolation and billing integrity testing suite for multi-tenant VoIP and CPaaS platforms.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 86,
+      "marketRealityCheck": {
+        "existingCompetitors": "Chargebee (starts $299/mo, $2,999/yr), CloudZero (starts $500/mo), Apigee (Enterprise $2,000/mo) – all focus on billing/analytics, not automated isolation testing.",
+        "pricingCliffGap": "Usage‑based billing analytics locked behind $2k+/mo enterprise tiers; no built‑in automated tenant‑routing validation.",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-19T06:48:17.955Z",
+        "sourceUrls": [
+          "https://github.com/YusufKosarDev/ciftlik-pro",
+          "https://github.com/SaiPratap414/fde-multi-tenant-saas",
+          "https://github.com/Albert-Jokelin/multi-tenant-saas-platform",
+          "https://github.com/pdatla18/multi-tenant-saas-platform"
+        ]
+      }
+    },
+    {
       "id": "opp-006",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -1959,6 +1998,39 @@
         "confidence": 0.9
       },
       "score": 81
+    },
+    {
+      "id": "eco-discuss-frappe-io-166344",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/what-do-you-think-about-adding-an-operations-research-optimization-module-to-erpnext/166344",
+      "title": "What do you think about adding an Operations Research & Optimization module to ERPNext?",
+      "excerpt": "Hello everyone! I’ve been thinking about an idea that could potentially make ERPNext even more powerful, especially for manufacturing, logistics, supply chain, and operations management. What about introducing an Operations Research & Optimization module in ERPNext? The idea is to bring…",
+      "postedAt": "2026-12-12T14:24:31.121Z",
+      "collectedAt": "2026-12-19T06:48:17.955Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "ERPNext lacks advanced mathematical operations research and supply chain optimization modules required for efficient manufacturing and logistics planning.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "COO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Exporting data to Excel for manual optimization models or buying expensive specialized software.",
+        "topic": "erp manufacturing optimization",
+        "consultingAngle": "Implementing bespoke linear programming models using existing ERP data to improve operational efficiency.",
+        "productIdea": "Plug-and-play optimization module for ERPNext performing linear programming for production scheduling.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 81,
+      "marketRealityCheck": {
+        "existingCompetitors": "Katana MRP ($99‑$299 mo), Odoo Manufacturing ($24 per user mo), MRPeasy ($99 mo), Plex Manufacturing Cloud (≈$1,200 mo), Optessa (enterprise ≈$2,000 mo), Coupa Llamasoft (custom > $10k mo)",
+        "pricingCliffGap": "Advanced linear‑programming and multi‑plant sync locked in enterprise tiers; e.g., Optessa requires $2k+/mo, Plex needs $5k+/mo, Coupa only via custom high‑value contracts",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-19T06:48:17.955Z"
+      }
     },
     {
       "id": "reg-kev-CVE-2026-140097",
@@ -3365,6 +3437,33 @@
         "confidence": 0.95
       },
       "score": 67
+    },
+    {
+      "id": "hn-50961092",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50961092",
+      "title": "Ask HN: How can one help improve open models?",
+      "excerpt": "Evals are probably the highest-leverage thing an individual can contribute. Open models don't just need better weights; they need public, reproducible failure cases that show exactly where a model breaks. A useful contribution looks like: a small task set (even 50-100 cases) with a deterministic…",
+      "postedAt": "2026-12-19T03:33:03.000Z",
+      "collectedAt": "2026-12-19T06:48:17.955Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI agents fail silently on tool-use errors; teams lack reproducible regression suites for edge-case failures.",
+        "affectedRole": "AI Engineer",
+        "buyerRole": "Head of Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual script testing",
+        "topic": "ai evaluation",
+        "consultingAngle": "Build custom automated evaluation pipelines and failure analysis reporting for specific enterprise agent deployments.",
+        "productIdea": "Regression testing platform for LLM agent tool-use sequences and custom error-handling logic.",
+        "targetPrice": "$299-$599/mo",
+        "confidence": 0.9
+      },
+      "score": 66
     },
     {
       "id": "eco-community-n8n-io-336977",
