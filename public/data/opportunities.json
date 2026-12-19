@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T06:48:17.955Z",
-  "itemCount": 188,
+  "generatedAt": "2026-12-19T18:37:17.335Z",
+  "itemCount": 187,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -776,6 +776,45 @@
           "https://github.com/geguian/LandInfra-GPR",
           "https://github.com/olabisiabdulfatah-code/Railway-Design-Level-Calculator",
           "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
+        ]
+      }
+    },
+    {
+      "id": "gh-7125868105",
+      "source": "github",
+      "sourceDetail": "github.com/EyK-26/strata",
+      "url": "https://github.com/EyK-26/strata/issues/580",
+      "title": "MFA and credentials: SSO/SCIM accounts cannot enroll, MFA cannot be disabled or recovered, first sign-in after enrollment is refused",
+      "excerpt": "## Summary Gaps in multi-factor and credential management in the generated app. Tested on a 9.0.0 app generated with every auth feature (React, RLS, OIDC, SAML, SCIM, passkeys, API tokens) against Keycloak 26. Okta and Entra ID were not reachable; their request bodies were taken from the vendors'…",
+      "postedAt": "2026-12-19T18:36:53.000Z",
+      "collectedAt": "2026-12-19T18:37:17.335Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Missing self-service MFA management and SSO credential handling for B2B SaaS apps.",
+        "affectedRole": "Security Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual support tickets for password/MFA resets",
+        "topic": "identity management",
+        "consultingAngle": "Security audit and Auth architecture design for SaaS platforms.",
+        "productIdea": "B2B SaaS Auth middleware handling edge cases for SCIM/SSO credential management.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Okta ($2-$8/user/mo), Auth0 (Free-$23/mo for up to 7k MAU), Azure AD Premium P1 ($6/user/mo), Duo MFA ($3/user/mo), JumpCloud ($4/user/mo), Ping Identity (custom >$2k/mo), FusionAuth ($199/mo Pro)",
+        "pricingCliffGap": "Self‑service MFA reset only in enterprise tiers; SSO credential bulk edit locked behind $2k/mo plans; per‑user models make flat $299-$499/mo impossible for mid‑size",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-19T18:37:17.335Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=29376567",
+          "https://news.ycombinator.com/item?id=39135679",
+          "https://news.ycombinator.com/item?id=35091293",
+          "https://news.ycombinator.com/item?id=21993174"
         ]
       }
     },
@@ -1633,6 +1672,39 @@
         "confidence": 0.86
       },
       "score": 84
+    },
+    {
+      "id": "gh-7125868361",
+      "source": "github",
+      "sourceDetail": "github.com/VocaDev/UMIB-Kontabiliteti-CashCode",
+      "url": "https://github.com/VocaDev/UMIB-Kontabiliteti-CashCode/issues/392",
+      "title": "After 29 Dec: what a first real customer still needs",
+      "excerpt": "Assignee: VocaDev. No code here. Found in the full test of 19 Dec. These aren't needed for the presentation, but a real business would miss them. After 29 Dec each one becomes its own issue. **The invoice** - [ ] Quantity and price per unit on every line (the table already has both columns, the…",
+      "postedAt": "2026-12-19T18:36:54.000Z",
+      "collectedAt": "2026-12-19T18:37:17.335Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Small businesses lack integrated accounting features for payroll, asset depreciation, and local EDI tax compliance, forcing reliance on inefficient manual workarounds.",
+        "affectedRole": "Accountant",
+        "buyerRole": "CFO",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual entry and Excel spreadsheet tracking",
+        "topic": "accounting compliance software",
+        "consultingAngle": "Implement specialized accounting middleware to automate EDI reporting and payroll tax compliance for SMEs.",
+        "productIdea": "Accounting middleware connector for automated local EDI tax reporting, asset depreciation, and payroll synchronization.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 83,
+      "marketRealityCheck": {
+        "existingCompetitors": "QuickBooks Online Advanced $125/mo, Xero Established $62/mo, Sage Intacct $4,000/mo, NetSuite ERP $1,000+/mo, Gusto Core $39/mo, ADP Workforce Now custom, Avalara AvaTax $100/mo, TaxJar $69/mo, Workato $2,500/mo",
+        "pricingCliffGap": "Multi‑entity sync, automated EDI tax filing, and depreciation schedules are locked behind enterprise tiers (e.g., Sage Intacct $4k/mo, NetSuite $1k+/mo, Workato $2.5k/mo).",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-19T18:37:17.335Z"
+      }
     },
     {
       "id": "hn-50943808",
@@ -2654,30 +2726,6 @@
         "confidence": 0.87
       },
       "score": 78
-    },
-    {
-      "id": "opp-035",
-      "source": "github",
-      "sourceDetail": "github.com/apache/airflow",
-      "url": "https://github.com/apache/airflow/issues/44108",
-      "title": "Pinpointing which Airflow DAG task caused a $6,000 BigQuery full-table scan overnight",
-      "excerpt": "Somebody removed a partition filter in a refactored SQL model. Airflow ran it hourly for 36 hours on a 90TB event table before billing alerts fired, and GCP billing couldn't tell us which DAG did it.",
-      "postedAt": "2026-11-28T09:45:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Data teams cannot trace sudden BigQuery scan overages back to the specific Airflow DAG, dbt model, or PR commit that dropped a partition filter.",
-        "affectedRole": "Senior Data Engineer",
-        "buyerRole": "Head of Data",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "explicit",
-        "existingWorkaround": "Manual SQL archaeology through INFORMATION_SCHEMA.JOBS_BY_PROJECT after receiving a billing spike alert.",
-        "topic": "Data Pipeline Reliability",
-        "consultingAngle": "Inject DAG/model/git-SHA query labels into every warehouse job, enforce dry-run byte budgets in CI, and alert on scan-cost regressions.",
-        "confidence": 0.89
-      },
-      "score": 77
     },
     {
       "id": "eco-community-n8n-io-337620",
@@ -4507,31 +4555,6 @@
       "score": 62
     },
     {
-      "id": "se-serverfault-1201374",
-      "source": "stackexchange",
-      "sourceDetail": "Server Fault",
-      "url": "https://serverfault.com/questions/1201374/how-do-you-apply-the-first-cloud-run-repair-when-the-release-approval-system-is",
-      "title": "How do you apply the first Cloud Run repair when the release approval system is blocked?",
-      "excerpt": "We’ve hit a structural problem in a system we’ve been building for a long time. We’ve spent three days and hundreds of back-and-forth exchanges looking for a way forward, without success. We’re asking for help from people with more Google Cloud experience who may have dealt with something similar.…",
-      "postedAt": "2026-12-04T16:27:01.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "groq/openai/gpt-oss-20b",
-      "analysis": {
-        "problemSummary": "Resolve blocked release approval system preventing Cloud Run repairs",
-        "affectedRole": "devops engineer",
-        "buyerRole": "CTO",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "none",
-        "topic": "cloud run repair",
-        "consultingAngle": "Diagnose and unblock release approval workflow for Cloud Run",
-        "confidence": 0.7
-      },
-      "score": 62
-    },
-    {
       "id": "hn-50798424",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -5058,31 +5081,6 @@
         "confidence": 0.7
       },
       "score": 55
-    },
-    {
-      "id": "se-workplace-203950",
-      "source": "stackexchange",
-      "sourceDetail": "The Workplace Stack Exchange",
-      "url": "https://workplace.stackexchange.com/questions/203950/how-to-report-technical-debt-and-bad-practices-to-my-manager-without-having-the",
-      "title": "How to report technical debt and bad practices to my manager without having the fixes assigned to me?",
-      "excerpt": "I work as an IT Ops engineer at a mid-sized company. Over the past two years, I've built strong trust with my manager by being proactive, flagging blockers early, and managing my own workload without micromanagement. Currently, my plate is full with several ongoing projects. However, I continue to…",
-      "postedAt": "2026-12-04T16:49:25.000Z",
-      "collectedAt": "2026-12-08T07:53:45.731Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "An engineer needs a framework for reporting technical debt and risks effectively without becoming solely responsible for remediation.",
-        "affectedRole": "IT Ops Engineer",
-        "buyerRole": "Engineering Manager",
-        "orgSizeSignal": "department",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "technical debt",
-        "consultingAngle": "Advisory on technical governance, risk management frameworks, and team process optimization.",
-        "confidence": 0.7
-      },
-      "score": 53
     },
     {
       "id": "hn-50798228",
