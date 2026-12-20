@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T06:50:09.858Z",
+  "generatedAt": "2026-12-20T18:45:51.426Z",
   "itemCount": 198,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
@@ -1707,6 +1707,45 @@
       "score": 84
     },
     {
+      "id": "hn-50978361",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50978361",
+      "title": "Ask HN: Best Payment gateway for my SaaS app to accept Int. Payment in India",
+      "excerpt": "I have built a SAAS app and website. I want to accept International Payment from India. But I don't have a Import&#x2F;Export Code yet or GST. How do I accept payments for subscriptions as a lot of my subscriptions are getting failed due to payment failure. Current setup is Razorpay but it is not…",
+      "postedAt": "2026-12-20T16:12:07.000Z",
+      "collectedAt": "2026-12-20T18:45:51.426Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Indian SaaS founders lack a compliant, frictionless way to accept international credit card payments without complex local regulatory registrations.",
+        "affectedRole": "Founder",
+        "buyerRole": "CEO",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual payment links or failing payments",
+        "topic": "saas payments",
+        "consultingAngle": "Navigating payment compliance and international merchant account setup.",
+        "productIdea": "Payment gateway orchestrator managing international compliance and cross-border checkout specifically for Indian startups.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.9
+      },
+      "score": 83,
+      "marketRealityCheck": {
+        "existingCompetitors": "Stripe, Razorpay, PayU, Paddle, Chargebee, Recurly, FastSpring",
+        "pricingCliffGap": "Stripe/PayPal lack built‑in GST, multi‑entity payouts; advanced compliance and settlement features require custom enterprise contracts typically $2,000+/mo, beyond $99‑$299 range.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-20T18:45:51.426Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=32960473",
+          "https://news.ycombinator.com/item?id=9568170",
+          "https://news.ycombinator.com/item?id=40887925",
+          "https://news.ycombinator.com/item?id=45930570"
+        ]
+      }
+    },
+    {
       "id": "hn-50973003",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -2929,30 +2968,6 @@
       }
     },
     {
-      "id": "opp-026",
-      "source": "github",
-      "sourceDetail": "github.com/keycloak/keycloak",
-      "url": "https://github.com/keycloak/keycloak/issues/35112",
-      "title": "Enterprise SAML/SCIM self-serve onboarding still requiring live 1-hour calls with backend engineers",
-      "excerpt": "Every mid-market customer IT admin gets stuck configuring Okta/Entra attribute mappings and ACS URLs. Our senior engineers waste 6 hours a week babysitting SSO setup Zoom calls.",
-      "postedAt": "2026-11-29T09:00:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "B2B SaaS engineering teams get pulled into repetitive customer support calls because enterprise IT admins struggle to self-configure SAML and SCIM provisioning.",
-        "affectedRole": "Senior Backend Engineer",
-        "buyerRole": "VP of Engineering / Head of CS",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Live screen-share debugging sessions with customer IT admins and engineering inspecting raw XML SAML assertions.",
-        "topic": "Identity & Access Governance",
-        "consultingAngle": "Build an interactive self-serve SSO/SCIM setup portal with live XML assertion diagnostics, test-login sandboxes, and Okta/Entra-specific step-by-step guides.",
-        "confidence": 0.86
-      },
-      "score": 76
-    },
-    {
       "id": "hn-50907324",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -3302,31 +3317,58 @@
       "score": 73
     },
     {
-      "id": "eco-community-n8n-io-331821",
+      "id": "eco-community-n8n-io-338610",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/hey-did-that-automation-run-last-week-the-message-every-n8n-builder-dreads-what-was-yours/331821",
-      "title": "\"Hey, did that automation run last week?\" The message every n8n builder dreads. What was yours?",
-      "excerpt": "...anecdote to add, but there's a fourth shape of quiet failure that execution monitoring structurally cannot see, and it's the one I check for on every audit. It's worth adding to your collection because it is green on both sides. The shape: a webhook writes a lead row into Supabase and returns…",
-      "postedAt": "2026-11-29T12:26:57.817Z",
-      "collectedAt": "2026-12-08T09:14:47.300Z",
+      "url": "https://community.n8n.io/t/your-rag-pipeline-updates-documents-but-does-it-forget-the-old-ones/338610",
+      "title": "Your RAG pipeline updates documents. But does it forget the old ones?",
+      "excerpt": "...etions easier to handle: if a source document disappears, you can mark its chunks inactive first and clean them up afterwards, rather than hoping the sync notices a missing file. A simple test I like is to change one obvious fact in a document (for example a price or opening time), run the…",
+      "postedAt": "2026-12-20T15:20:02.391Z",
+      "collectedAt": "2026-12-20T18:45:51.426Z",
       "status": "scored",
       "scoredBy": "gemini/gemini-3.1-flash-lite",
       "analysis": {
-        "problemSummary": "Silent failure detection in automation webhooks where triggers return 200 OK but the downstream business logic fails to execute.",
-        "affectedRole": "Operations Manager",
-        "buyerRole": "Head of Operations",
+        "problemSummary": "RAG pipelines lack automated synchronization to remove outdated or deleted source documents from vector databases, causing stale AI responses.",
+        "affectedRole": "AI Engineer",
+        "buyerRole": "CTO",
         "orgSizeSignal": "department",
         "painSeverity": 4,
         "budgetSignal": "implied",
-        "existingWorkaround": "Manual auditing of spreadsheets and CRM logs",
-        "topic": "automation monitoring",
-        "consultingAngle": "Conducting automation audits to find ghost failures in critical revenue-generating workflows",
-        "productIdea": "Observability platform for low-code tools that verifies true downstream state changes beyond simple webhook success",
-        "targetPrice": "$149-$399/mo",
-        "confidence": 0.85
+        "existingWorkaround": "manual script cleanup",
+        "topic": "rag data sync",
+        "consultingAngle": "Implementing automated ETL pipelines for vector database consistency.",
+        "productIdea": "Middleware that automatically detects source document deletions and triggers vector database index cleanup.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.8
       },
-      "score": 73
+      "score": 72
+    },
+    {
+      "id": "hn-50975620",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50975620",
+      "title": "PromptLayer AI provider API keys exposed and abused",
+      "excerpt": "Yesterday I received an email from OpenAI that they had noticed suspicious activity on one of my API keys. This turned out to be a key that I used with PromptLayer in the past. A couple of hours later I received an email from PromptLayer about an incident. I'm sharing it below, as it seems that…",
+      "postedAt": "2026-12-20T11:11:20.000Z",
+      "collectedAt": "2026-12-20T18:45:51.426Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Companies using AI middleware lack secure, automated rotation and scoping for third-party API keys stored in third-party SaaS services.",
+        "affectedRole": "DevOps Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual rotation, security auditing, and revocation post-incident.",
+        "topic": "ai security ops",
+        "consultingAngle": "Performing security architecture audits for generative AI workflows and API key management policies.",
+        "productIdea": "Secure API proxy/vault that enforces short-lived, scoped credentials for AI model API integrations.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 72
     },
     {
       "id": "eco-community-n8n-io-337742",
@@ -5192,33 +5234,6 @@
         "existingWorkaround": "manual re-reviews",
         "topic": "ai code quality",
         "consultingAngle": "Fine-tuning AI reviewer prompts and logic to minimize redundant findings and false blocking.",
-        "confidence": 0.8
-      },
-      "score": 57
-    },
-    {
-      "id": "eco-community-n8n-io-333734",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/how-to-pull-verified-european-b2b-leads-lawyers-doctors-auditors-installers-into-n8n-without-paying-100-mo-for-apollo/333734",
-      "title": "How to Pull Verified European B2B Leads (Lawyers, Doctors, Auditors, Installers) into n8n Without Paying $100/mo for Apollo",
-      "excerpt": "...TP Request node). Example 3-Node n8n Workflow (Takes 2 Minutes) Apify Node ( Run an Actor ): Trigger a registry Actor with JSON filters (e.g., German audit firms with direct email in Frankfurt, or French RGE solar installers by postal code). Filter / Deduplicate Node: Keep only records with…",
-      "postedAt": "2026-12-05T15:30:41.049Z",
-      "collectedAt": "2026-12-08T09:14:47.300Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Companies need verified B2B lead generation from niche European registries without paying expensive subscriptions for premium data providers like Apollo.",
-        "affectedRole": "Sales Development Representative",
-        "buyerRole": "Sales Manager",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual research or expensive subscription platforms",
-        "topic": "lead generation automation",
-        "consultingAngle": "Develop custom data scraping and cleaning pipelines for specific European industrial sectors.",
-        "productIdea": "Automated B2B lead enrichment tool targeting niche European business registries (e.g., RGE, audit firms) for outreach.",
-        "targetPrice": "$99-$299/mo",
         "confidence": 0.8
       },
       "score": 57
