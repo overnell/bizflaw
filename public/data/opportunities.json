@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T18:37:17.335Z",
-  "itemCount": 187,
+  "generatedAt": "2026-12-20T06:50:09.858Z",
+  "itemCount": 198,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -649,6 +649,39 @@
         "confidence": 0.9
       },
       "score": 91
+    },
+    {
+      "id": "eco-community-n8n-io-336930",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/zero-llm-crm-lead-list-cleaner-fuzzy-deduplication-e-164-phones-disposable-email-quarantine/336930",
+      "title": "Zero-LLM CRM & Lead List Cleaner: Fuzzy Deduplication, E.164 Phones & Disposable Email Quarantine",
+      "excerpt": "Hey everyone! If you sync outbound lists, webhook signups, or CSV exports into HubSpot, Pipedrive, Airtable, or Google Sheets , you have probably hit the classic CRM hygiene h...",
+      "postedAt": "2026-12-16T03:20:33.618Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "CRM data decay: duplicates, incorrect phone formatting (E.164), and disposable email addresses ruin automated outreach effectiveness.",
+        "affectedRole": "Revenue Operations Manager",
+        "buyerRole": "VP of Sales Operations",
+        "orgSizeSignal": "department",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual cleaning or expensive enterprise CRM cleanup tools",
+        "topic": "crm data hygiene",
+        "consultingAngle": "Audit and restructure CRM data pipelines to ensure lead quality and compliance.",
+        "productIdea": "Middleware that sanitizes/normalizes incoming lead data and auto-purges junk contacts before hitting CRM.",
+        "targetPrice": "$149-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 90,
+      "marketRealityCheck": {
+        "existingCompetitors": "RingLead ($199‑$999/mo), Cloudingo ($149‑$599/mo), Openprise (starts $2,000/mo), DemandTools (≈$1,200/mo annual), NeverBounce (pay‑as‑you‑go $0.008/email, $199/mo plan), Insycle ($299‑$1,199/mo)",
+        "pricingCliffGap": "Openprise’s API & real‑time sync locked behind $2k/mo enterprise tier; Cloudingo batch only, no webhook; RingLead limits to 10k records below $199 tier",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-20T06:50:09.858Z"
+      }
     },
     {
       "id": "opp-003",
@@ -1674,6 +1707,43 @@
       "score": 84
     },
     {
+      "id": "hn-50973003",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50973003",
+      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "excerpt": "Anthropic models are the models that tend to have wild goose chases to burn a lot of money. Moreso than the latest Google models, which actually talk back to you and will stay on-task and never try to one-shot. Like the top post today says, if you are paying for Anthropic API pricing, your company…",
+      "postedAt": "2026-12-20T03:06:40.000Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Difficulty managing LLM spend and model selection/governance across multiple AI providers in enterprise applications.",
+        "affectedRole": "Engineering Lead",
+        "buyerRole": "CTO / Finance Manager",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual provider switching or hardcoded model selection",
+        "topic": "llm governance ops",
+        "consultingAngle": "Audit and architecture services for enterprise LLM cost optimization and model routing strategies.",
+        "productIdea": "Enterprise-grade AI gateway for automated model routing and centralized spend reporting across providers.",
+        "targetPrice": "$199-$599/mo",
+        "confidence": 0.85
+      },
+      "score": 83,
+      "marketRealityCheck": {
+        "existingCompetitors": "AgentFinOps (Enterprise tier ~ $2,000/mo), PromptLayer ($49/mo), LangChain Hub (free/paid plans $0‑$199), LlamaIndex (open‑source), AI21 Studio (pay‑as‑you‑go)",
+        "pricingCliffGap": "AgentFinOps hides full routing & multi‑tenant budgeting behind $2k/mo enterprise tier; PromptLayer lacks cross‑provider routing and spend aggregation.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-20T06:50:09.858Z",
+        "sourceUrls": [
+          "https://github.com/open-agentpay/AgentFinOps",
+          "https://github.com/priyankabanda2202/ai-ops-incident-commander"
+        ]
+      }
+    },
+    {
       "id": "gh-7125868361",
       "source": "github",
       "sourceDetail": "github.com/VocaDev/UMIB-Kontabiliteti-CashCode",
@@ -1780,6 +1850,44 @@
           "https://github.com/rezilobz/hook-relay",
           "https://github.com/color-lamp/Webhook-Reliability-Gateway",
           "https://github.com/ethereum-webhooks/ethereum-webhooks"
+        ]
+      }
+    },
+    {
+      "id": "eco-community-n8n-io-337500",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/voice-agents-for-several-clients-do-you-book-calendars-with-n8n-nodes-a-service-or-your-own-code/337500",
+      "title": "Voice agents for several clients: do you book calendars with n8n nodes, a service, or your own code?",
+      "excerpt": "I’m trying to understand how people here handle the booking side once they run voice or chat agents for more than a couple of clients. Disclosure first: I build Saybooked, a booking API for voice agents, so I have a horse in this race. I’m not looking for customers in this thread; I want to learn…",
+      "postedAt": "2026-12-17T09:55:42.863Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Agencies deploying AI agents lack unified infrastructure for reliable calendar booking across fragmented client platforms (Google, Outlook, etc.).",
+        "affectedRole": "AI Agency Founder",
+        "buyerRole": "Operations Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "fragmented manual integrations per client or custom code maintenance",
+        "topic": "ai booking infrastructure",
+        "consultingAngle": "Build specialized scheduling middleware for AI agencies to unify client calendar access.",
+        "productIdea": "Multi-tenant booking API for AI agents handling timezones, CRM sync, and conflict resolution.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.9
+      },
+      "score": 83,
+      "marketRealityCheck": {
+        "existingCompetitors": "Calendly (Team $12‑$15/user/mo), Chili Piper (Growth $99/mo), Cronofy API ($99/mo), Nylas Calendar API ($99‑$399/mo), Timekit API ($199/mo), Microsoft Bookings (included in O365), 10to8 ($12/mo)",
+        "pricingCliffGap": "API access & multi‑entity sync locked in enterprise tiers (e.g., Nylas >$2k/mo, Calendly API only Enterprise), limiting agencies needing per‑client isolation.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-20T06:50:09.858Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=47433599",
+          "https://news.ycombinator.com/item?id=41426998",
+          "https://news.ycombinator.com/item?id=36431004"
         ]
       }
     },
@@ -1914,6 +2022,33 @@
         "confidence": 0.91
       },
       "score": 83
+    },
+    {
+      "id": "eco-community-n8n-io-336793",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/building-an-ai-receptionist-in-n8n-the-part-that-breaks-is-not-the-ai/336793",
+      "title": "Building an AI receptionist in n8n? The part that breaks is not the AI",
+      "excerpt": "I build voice and WhatsApp agents for businesses. The AI part is the easy part. What breaks in production: callers interrupt and the agent talks over them, the calendar check is too slow so the agent goes silent, and nobody logs the conversation so the business cannot see what was booked. My…",
+      "postedAt": "2026-12-15T15:17:00.588Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI voice/chat receptionists fail in production due to lack of robust state management, latency-sensitive CRM lookups, and poor error handling.",
+        "affectedRole": "AI Automation Architect",
+        "buyerRole": "Business Owner",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "complex, brittle custom workflows with high failure rates",
+        "topic": "ai receptionist reliability",
+        "consultingAngle": "Consult on building resilient AI agent pipelines that prioritize state management and reliable CRM integration.",
+        "productIdea": "Reliability layer for AI agents that handles conversation logging, pre-check scheduling, and error recovery.",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.85
+      },
+      "score": 82
     },
     {
       "id": "opp-010",
@@ -3194,6 +3329,33 @@
       "score": 73
     },
     {
+      "id": "eco-community-n8n-io-337742",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/built-a-34-node-ai-lead-pipeline-tally-gemini-hubspot-eliminated-webhook-timeouts-with-http-202/337742",
+      "title": "Built a 34-Node AI Lead Pipeline (Tally → Gemini → HubSpot) & Eliminated Webhook Timeouts with HTTP 202",
+      "excerpt": "Just benchmarked a live 0→1 inbound lead run in RevFlow Engine: Tally form → Gemini 6D evidence scoring → HubSpot Contact/Company/Task sync → Gmail draft (never auto-sent) → Slack alert. 34/34 nodes passed in 23.22s. Profiling showed 72% of latency sits in Gemini + 7 HubSpot calls, so we upgraded…",
+      "postedAt": "2026-12-18T06:26:31.903Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "High-latency AI lead pipelines suffer from webhook timeouts, inconsistent state, and duplicate entries without dedicated async processing and idempotency middleware.",
+        "affectedRole": "RevOps Engineer",
+        "buyerRole": "Head of Operations",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual custom scripting, complex webhook splitting and queue management",
+        "topic": "revops automation",
+        "consultingAngle": "Audit lead pipelines to implement reliable idempotent queues and reduce webhook timeout failure rates.",
+        "productIdea": "Async observability and idempotency middleware for AI-driven CRM and lead management workflows.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 72
+    },
+    {
       "id": "gh-7085462162",
       "source": "github",
       "sourceDetail": "github.com/hrzlgnm/tca",
@@ -3408,6 +3570,33 @@
       "score": 70
     },
     {
+      "id": "eco-community-n8n-io-338123",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/3-free-n8n-workflows-batch-branded-social-testimonial-og-pngs-via-synchronous-edge-http-request-no-polling/338123",
+      "title": "3 Free n8n Workflows: Batch Branded Social, Testimonial & OG PNGs via Synchronous Edge HTTP Request (No Polling)",
+      "excerpt": "...al graphics, and blog OpenGraph images inside n8n: Generative image models (DALL-E / Midjourney) garble text and shift brand margins across batches. Async image APIs require polling loops (submit job → Wait node → poll status → fetch URL) or $49+/mo recurring plans even for small spiky…",
+      "postedAt": "2026-12-19T12:40:22.332Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Automated generation of branded social and OpenGraph images at scale without relying on expensive, high-latency polling APIs.",
+        "affectedRole": "Social Media Manager",
+        "buyerRole": "Marketing Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "expensive SaaS image generators or manual design work",
+        "topic": "marketing automation",
+        "consultingAngle": "Develop high-performance, cost-effective image generation pipelines for SaaS/e-commerce brands to improve social CTR.",
+        "productIdea": "Low-latency API service for programmatic image generation that avoids polling loops via synchronous request/response patterns.",
+        "targetPrice": "$49-$149/mo",
+        "confidence": 0.8
+      },
+      "score": 67
+    },
+    {
       "id": "hn-50930585",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -3485,6 +3674,60 @@
         "confidence": 0.95
       },
       "score": 67
+    },
+    {
+      "id": "hn-50968837",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50968837",
+      "title": "Ask HN: What is your experience with Software Factories?",
+      "excerpt": "Hi HN, If your team is using software factory, can you share your experience with using it? Are you just creating tickets, and they are getting picked up by agents? or are you still using Claude Code to build ticket by ticket I am curious about where we are headed towards and some teams can be far…",
+      "postedAt": "2026-12-19T19:12:34.000Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "High friction in automated AI coding pipelines where ticket-to-PR workflows fail to match quality/speed of local manual agent work.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual local agent usage and back-and-forth PR comments",
+        "topic": "devops agent orchestration",
+        "consultingAngle": "Implementation of AI-driven developer workflow orchestration to reduce PR cycle time.",
+        "productIdea": "Agent orchestration platform that handles multi-file code PR generation with pre-commit quality validation.",
+        "targetPrice": "$299-$999/mo",
+        "confidence": 0.9
+      },
+      "score": 66
+    },
+    {
+      "id": "eco-community-n8n-io-338423",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/how-would-you-sync-stock-levels-from-a-supplier-sheet-to-a-storefront-without-overwriting-manual-edits/338423",
+      "title": "How would you sync stock levels from a supplier sheet to a storefront without overwriting manual edits?",
+      "excerpt": "...yas BilalIlyas: Would you store a hash or timestamp per SKU in a separate table, or is there a cleaner n8n pattern for this kind of two-way inventory sync? Separate table, yes — but the order you update it matters as much as what you store. Advance the sync-state row for a SKU only after the…",
+      "postedAt": "2026-12-19T15:20:45.117Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Synchronizing inventory levels from disparate supplier sheets to storefronts while preserving manual overrides without overwriting data.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "E-commerce Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual spreadsheet updates or brittle custom scripts",
+        "topic": "inventory sync",
+        "consultingAngle": "Implement robust inventory middleware to prevent stockouts and overselling for multi-channel e-commerce retailers.",
+        "productIdea": "E-commerce inventory middleware that handles partial syncs and respects manual overrides via immutable audit logs.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 66
     },
     {
       "id": "hn-50961092",
@@ -3807,6 +4050,33 @@
       "score": 66
     },
     {
+      "id": "eco-community-n8n-io-338149",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/six-workflows-for-reading-data-from-a-pc-including-a-stock-sync-that-catches-duplicate-skus/338149",
+      "title": "Six workflows for reading data from a PC, including a stock sync that catches duplicate SKUs",
+      "excerpt": "What should a Google Sheets sync do if a shop PC returns the same SKU twice with different stock counts? I went with holding the whole batch. The workflow makes one GET, trims and up...",
+      "postedAt": "2026-12-19T12:41:26.428Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Handling duplicate SKU entries and conflicting stock counts during batch API synchronization between warehouse/retail systems.",
+        "affectedRole": "Supply Chain Manager",
+        "buyerRole": "IT/Operations Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual batch review or brittle custom code",
+        "topic": "inventory sync",
+        "consultingAngle": "Build reliable data cleansing middleware for inventory management systems to prevent inventory record corruption.",
+        "productIdea": "Standalone inventory deduplication API that standardizes SKU data from multiple sources before storefront ingestion.",
+        "targetPrice": "$250-$500/mo",
+        "confidence": 0.85
+      },
+      "score": 65
+    },
+    {
       "id": "hn-50914214",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -4100,6 +4370,33 @@
         "confidence": 0.8
       },
       "score": 65
+    },
+    {
+      "id": "hn-50971843",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50971843",
+      "title": "Ask HN: Freshbooks Outage, and Alternatives",
+      "excerpt": "I really feel this guy's pain - Ive been a long term user of freshbooks (im a small user, but have been with them for almost 5 years now). I can say in my small use case, the reason I went with FreshBooks was at the time they were the only provider that offered recurring invoices, but on a custom…",
+      "postedAt": "2026-12-20T00:08:53.000Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "SaaS billing platforms lack flexibility for custom recurring invoice schedules, forcing small businesses into manual processes or expensive, over-provisioned enterprise software.",
+        "affectedRole": "Small Business Owner",
+        "buyerRole": "Small Business Owner",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual invoice generation and calendar tracking",
+        "topic": "billing automation",
+        "consultingAngle": "Custom automation of complex recurring billing cycles connecting CRM data to payment processors.",
+        "productIdea": "Middleware that enables custom, date-specific recurring invoicing logic across standard accounting/payment platforms.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
+      },
+      "score": 64
     },
     {
       "id": "hn-50953613",
@@ -5029,6 +5326,33 @@
         "confidence": 0.9
       },
       "score": 56
+    },
+    {
+      "id": "eco-community-n8n-io-337035",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/daily-sec-form-d-startup-funding-alerts-to-slack-5-node-plain-http-workflow/337035",
+      "title": "Daily SEC Form D Startup Funding Alerts to Slack (5-Node Plain-HTTP Workflow)",
+      "excerpt": "...aper SEC EDGAR & Form D Startup Funding Scraper ) with excludePooledInvestmentFunds: true , includeAmendments: false , minAmountSoldUsd: 500000 , and syncKey + onlyNew: true . Has New Funding Rounds? (IF node): Stops the run cleanly on weekends or US federal holidays when zero new filings…",
+      "postedAt": "2026-12-16T06:35:08.827Z",
+      "collectedAt": "2026-12-20T06:50:09.858Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Sales teams lack a filtered, automated stream of SEC Form D filings to identify newly funded startups for outreach.",
+        "affectedRole": "Sales Development Representative",
+        "buyerRole": "Head of Sales",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual monitoring of EDGAR or custom-coded scripts",
+        "topic": "sales lead gen",
+        "consultingAngle": "Setup automated high-intent lead identification workflows using proprietary SEC data pipelines.",
+        "productIdea": "SaaS delivering real-time, filtered SEC Form D alerts via Slack/CRM with specific funding thresholds.",
+        "targetPrice": "$99-$249/mo",
+        "confidence": 0.7
+      },
+      "score": 55
     },
     {
       "id": "hn-50908326",
