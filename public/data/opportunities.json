@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T18:45:51.426Z",
-  "itemCount": 198,
+  "generatedAt": "2026-12-21T14:54:33.598Z",
+  "itemCount": 203,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -1586,6 +1586,45 @@
       "score": 86
     },
     {
+      "id": "proc-ukcf-ocds-b5fd17-b7174dfc-6c8e-44af-9497-99d895e53b88",
+      "source": "procurement",
+      "sourceDetail": "UK Contracts Finder · Software RFP",
+      "url": "https://www.contractsfinder.service.gov.uk/Notice/9395a3a9-6c94-4ff6-acb5-b027701ec127",
+      "title": "CA18816 - Wigan & Leigh College HR & Payroll Software (GBP 275k)",
+      "excerpt": "Buyer organization: Wigan and Leigh College. Estimated contract value: GBP 275,000. Submission deadline: 2027-01-28. HR & Payroll Software service requirement for Wigan & Leigh College. To access this competition: Registered: Login to https://suppliers.multiquote.com and view the opportunity…",
+      "postedAt": "2026-12-21T13:21:07.000Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "scored",
+      "scoredBy": "groq/openai/gpt-oss-120b",
+      "analysis": {
+        "problemSummary": "Need for comprehensive HR and payroll management system for college staff.",
+        "affectedRole": "HR manager",
+        "buyerRole": "Finance director",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual spreadsheets and legacy payroll system",
+        "topic": "hr payroll",
+        "consultingAngle": "Implement and customize SaaS HR/payroll platform with integration to existing HRIS.",
+        "productIdea": "Cloud HR & payroll SaaS with UK compliance, self‑service, and integration APIs.",
+        "targetPrice": "$199-$399/mo",
+        "confidence": 0.95
+      },
+      "score": 85,
+      "marketRealityCheck": {
+        "existingCompetitors": "Personio (€8‑€12/emp/mo), PayFit (£12/emp/mo), Sage HR (£25/emp/mo), BambooHR ($6/emp/mo), Rippling ($8/emp/mo), ADP Workforce Now (custom, >$2k/mo)",
+        "pricingCliffGap": "Most charge per‑employee fees; flat $199‑$399/mo tier lacks; enterprise plans lock multi‑entity sync and UK tax compliance behind $2k+/mo",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-21T14:54:33.598Z",
+        "sourceUrls": [
+          "https://github.com/Kazim68/Work-Nexus-Frontend",
+          "https://github.com/acconova/Acconova.in",
+          "https://github.com/PawanYN/amdox-erp",
+          "https://github.com/Mas-Hanafi/h-one-hris"
+        ]
+      }
+    },
+    {
       "id": "opp-007",
       "source": "stackexchange",
       "sourceDetail": "Server Fault",
@@ -2136,6 +2175,45 @@
         "confidence": 0.87
       },
       "score": 82
+    },
+    {
+      "id": "hn-50987275",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50987275",
+      "title": "It took me 13 years to build a successor to Excel VBA",
+      "excerpt": "I’m 100% behind replacing VBA and the need for a better coding wrap for spreadsheets. While my work is now more like 13 weeks rather than 13 years, I’ve been making progress on OMX … a custom spreadsheet language for the AI era. See the guide at…",
+      "postedAt": "2026-12-21T07:47:00.000Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Legacy VBA in Excel is brittle and difficult to maintain for business-critical financial modeling, creating high technical debt.",
+        "affectedRole": "Financial Analyst",
+        "buyerRole": "CFO",
+        "orgSizeSignal": "department",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Brittle VBA macros, massive spreadsheets, or custom Python scripts.",
+        "topic": "financial data automation",
+        "consultingAngle": "Migrating complex, fragile VBA-heavy Excel workbooks to modern, version-controlled data automation platforms.",
+        "productIdea": "Platform for building version-controlled, testable spreadsheet logic that serves as a robust alternative to VBA macros.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 81,
+      "marketRealityCheck": {
+        "existingCompetitors": "DataRails, Workiva, Anaplan, Spreadsheet.com, Coda, Airtable, Aggregate Finance",
+        "pricingCliffGap": "DataRails/Workiva/Anaplan start >$2,000/mo enterprise; Spreadsheet.com caps at $20‑$40 per user, lacking built‑in version control testing for finance models",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-21T14:54:33.598Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=36257291",
+          "https://news.ycombinator.com/item?id=50371992",
+          "https://news.ycombinator.com/item?id=39706253",
+          "https://news.ycombinator.com/item?id=36225520"
+        ]
+      }
     },
     {
       "id": "hn-50939304",
@@ -2750,6 +2828,45 @@
         "confidence": 0.84
       },
       "score": 80
+    },
+    {
+      "id": "hn-50982371",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50982371",
+      "title": "Let the Agent Work",
+      "excerpt": "https:&#x2F;&#x2F;www.decapodlabs.ai&#x2F;ltaw One question I’ve been wrestling with is whether we should be benchmarking agent infrastructure against successive generations of models with progressively less infrastructure. Take a representative engineering workload, hold the acceptance criteria…",
+      "postedAt": "2026-12-20T22:08:44.000Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI agent stacks are bloated with redundant orchestration layers that increase latency, costs, and complexity without providing clear performance benefits.",
+        "affectedRole": "AI Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom manual logging and ad-hoc latency testing.",
+        "topic": "ai ops performance",
+        "consultingAngle": "Auditing AI agent architectures to prune inefficient scaffolding and reduce infrastructure costs.",
+        "productIdea": "SaaS platform to benchmark and visualize AI agent execution efficiency to identify and remove unnecessary orchestration.",
+        "targetPrice": "$299-$899/mo",
+        "confidence": 0.8
+      },
+      "score": 79,
+      "marketRealityCheck": {
+        "existingCompetitors": "LangSmith (by LangChain) $99‑$299/mo, Arize AI $0‑$2k/mo, Evidently AI hosted $0‑$250/mo, PromptLayer $49‑$199/mo, New Relic APM AI add‑on $120‑$1,200/mo",
+        "pricingCliffGap": "LangSmith’s advanced multi‑tenant dashboards and custom SLAs only in $2k/mo Enterprise tier; Arize AI’s full model‑level latency tracing starts at $2k/mo, limiting mid‑market",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-21T14:54:33.598Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=41486161",
+          "https://news.ycombinator.com/item?id=36480230",
+          "https://github.com/ZemaEthio/zema-db-ops-ai",
+          "https://github.com/maaz-io/WebOps-Limited"
+        ]
+      }
     },
     {
       "id": "eco-discuss-frappe-io-166430",
@@ -3693,31 +3810,6 @@
       "score": 67
     },
     {
-      "id": "opp-039",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Show HN",
-      "url": "https://news.ycombinator.com/item?id=42080412",
-      "title": "Ask HN: Comparing hardware BOM cost rollups across Altium, Arena PLM, and QuickBooks",
-      "excerpt": "Hardware startups with 300-part assemblies spend days manually updating resistor/IC unit prices from Octopart into Arena PLM and QuickBooks every quarter to get accurate unit economics.",
-      "postedAt": "2026-12-05T19:00:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Hardware startups manually sync component pricing between Octopart, PLM, and QuickBooks, wasting engineering time and risking inaccurate unit economics.",
-        "affectedRole": "Hardware Engineer",
-        "buyerRole": "VP of Engineering",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual data entry",
-        "topic": "supply chain automation",
-        "consultingAngle": "Develop custom integration middleware between Octopart, Arena, and QuickBooks to automate BOM cost rollups.",
-        "confidence": 0.95
-      },
-      "score": 67
-    },
-    {
       "id": "hn-50968837",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -4062,31 +4154,6 @@
         "existingWorkaround": "Broken open-source scripts",
         "topic": "security compliance",
         "consultingAngle": "Audit and implement secure, compliant bastion host logging solutions that maintain terminal protocol integrity.",
-        "confidence": 0.9
-      },
-      "score": 66
-    },
-    {
-      "id": "se-workplace-203958",
-      "source": "stackexchange",
-      "sourceDetail": "The Workplace Stack Exchange",
-      "url": "https://workplace.stackexchange.com/questions/203958/how-do-companies-handle-urgent-laptop-replacements-when-using-it-asset-managemen",
-      "title": "How do companies handle urgent laptop replacements when using IT asset management services?",
-      "excerpt": "For anyone managing a distributed workforce, I'd be interested in how you handle situations where an employee's laptop suddenly stops working. We are looking at different ways to handle this, but as our people work across multiple locations, managing all the equipment can be too much for our IT…",
-      "postedAt": "2026-12-06T10:45:15.000Z",
-      "collectedAt": "2026-12-08T07:53:45.731Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Organization struggles to manage rapid, distributed hardware replacement and IT asset logistics for remote employees.",
-        "affectedRole": "IT Manager",
-        "buyerRole": "CTO or IT Director",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "none",
-        "topic": "it asset management",
-        "consultingAngle": "Implementation of hardware lifecycle management services or automated logistics solutions.",
         "confidence": 0.9
       },
       "score": 66
@@ -4840,31 +4907,6 @@
         "topic": "security vulnerability management",
         "consultingAngle": "Automate security dependency scanning and remediation strategy to protect production environments.",
         "confidence": 0.9
-      },
-      "score": 63
-    },
-    {
-      "id": "se-serverfault-1201382",
-      "source": "stackexchange",
-      "sourceDetail": "Server Fault",
-      "url": "https://serverfault.com/questions/1201382/can-openssh-have-multiple-host-keys-of-the-same-type",
-      "title": "Can OpenSSH have multiple host keys of the same type?",
-      "excerpt": "In the face of recent announcements wrt possible weakness in some key types, I would like to phase out 256-bit ECDSA host keys and replace them with 384-bit (as per the new OpenSSH default) or 521-bit ones. This is fine for internal systems, I can just replace the key with a larger one and…",
-      "postedAt": "2026-12-06T01:25:46.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "groq/openai/gpt-oss-20b",
-      "analysis": {
-        "problemSummary": "Replace weak ECDSA host keys with stronger ones across internal systems",
-        "affectedRole": "sysadmin",
-        "buyerRole": "IT security manager",
-        "orgSizeSignal": "department",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "none",
-        "topic": "ssh key management",
-        "consultingAngle": "Audit and upgrade SSH host key infrastructure to meet security standards",
-        "confidence": 0.7
       },
       "score": 63
     },
@@ -5624,6 +5666,131 @@
         "confidence": 0.7
       },
       "score": 45
+    },
+    {
+      "id": "eco-discuss-frappe-io-166472",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/leave-application-posting-date-accepts-future-dates-no-validation-in-hrms-v16/166472",
+      "title": "Leave Application: posting_date accepts future dates, no validation in HRMS v16",
+      "excerpt": "...y made? If it is, which field is the reliable record of when the employee applied? The creation timestamp looks like the only candidate. It cannot be edited, which is both its strength and its limitation when HR enters paperwork late. Would a check rejecting a Posting Date later than the…",
+      "postedAt": "2026-12-21T10:36:26.304Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "...y made? If it is, which field is the reliable record of when the employee applied? The creation timestamp looks like the only candidate. It cannot be edited, which is both its strength and its limitation when HR enters paperwork late. Would a check rejecting a Posting Date later than the…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "eco-discuss-frappe-io-166463",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/still-doing-these-by-hand-in-erpnext-a-deskeasy-refresher/166463",
+      "title": "Still doing these by hand in ERPNext? A DeskEasy refresher",
+      "excerpt": "...own Gemini, OpenAI or Claude key The one I use most: Teleport with review Paste opens the copied records in a grid before anything is saved. You can edit any cell, change one field in every row at once, or untick rows. Values that don't exist on the site show in red. It works within the same…",
+      "postedAt": "2026-12-20T11:40:47.540Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "...own Gemini, OpenAI or Claude key The one I use most: Teleport with review Paste opens the copied records in a grid before anything is saved. You can edit any cell, change one field in every row at once, or untick rows. Values that don't exist on the site show in red. It works within the same…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "eco-discuss-frappe-io-166404",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/introducing-frappe-provisioning-configuration-as-code-for-frappe-apps/166404",
+      "title": "Introducing Frappe Provisioning — configuration as code for Frappe apps",
+      "excerpt": "...e dependencies between resources, such as creating a Custom Field before writing a document that uses it. Each resource can create a missing default, reconcile selected values when they drift, or validate the site's current state. You can install it as a Frappe app and run it through Bench, or…",
+      "postedAt": "2026-12-16T19:33:42.535Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "...e dependencies between resources, such as creating a Custom Field before writing a document that uses it. Each resource can create a missing default, reconcile selected values when they drift, or validate the site's current state. You can install it as a Frappe app and run it through Bench, or…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "eco-discuss-frappe-io-166399",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/introducing-jarvis-an-ai-teammate-inside-erpnext-v15-and-v16/166399",
+      "title": "Introducing Jarvis: An AI Teammate Inside ERPNext (v15 and v16)",
+      "excerpt": "Hi everyone, While working with ERPNext, we kept seeing the same thing: the answer is already in the system, but getting it takes three reports, an export, and a spreadsheet. By the time it's ready, the decision may already be made. On top of that, hours go into repetitive, mundane tasks, such as...",
+      "postedAt": "2026-12-16T19:33:11.802Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Hi everyone, While working with ERPNext, we kept seeing the same thing: the answer is already in the system, but getting it takes three reports, an export, and a spreadsheet. By the time it's ready, the decision may already be made. On top of that, hours go into repetitive, mundane tasks, such as...",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "eco-discuss-frappe-io-166394",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/bank-reconciliation-at-scale-how-are-you-handling-bank-feeds-in-erpnext/166394",
+      "title": "Bank reconciliation at scale: How are you handling bank feeds in ERPNext?",
+      "excerpt": "There are no reliable public figures I know of for your first two questions, so treat the numbers below as rules of thumb, not survey data. Manual CSV import. It depends mostly on the bank and country, not on ERPNext. Where there's no usable bank feed, which is common in Pakistan and much of the ...",
+      "postedAt": "2026-12-16T16:05:55.417Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "There are no reliable public figures I know of for your first two questions, so treat the numbers below as rules of thumb, not survey data. Manual CSV import. It depends mostly on the bank and country, not on ERPNext. Where there's no usable bank feed, which is common in Pakistan and much of the ...",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
     }
   ]
 }
