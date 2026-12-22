@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T14:54:33.598Z",
-  "itemCount": 203,
+  "generatedAt": "2026-12-22T00:23:10.503Z",
+  "itemCount": 202,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -155,6 +155,39 @@
           "https://github.com/ncreighton/45b25752-indie-hacker-saas-compliance",
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
         ]
+      }
+    },
+    {
+      "id": "hn-50993427",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50993427",
+      "title": "Eqvista Cap Table Software?",
+      "excerpt": "Has anyone used the Eqvista cap table software here? After the equity giant Pulley shut down this dec 8, I have been working on migration and I came to know about this cap table software. Anyone here used it before?",
+      "postedAt": "2026-12-21T17:08:34.000Z",
+      "collectedAt": "2026-12-22T00:23:10.503Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Urgent need for cap table management software migration due to sudden vendor sunsetting.",
+        "affectedRole": "CFO",
+        "buyerRole": "CEO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "spreadsheets and manual legal firm intervention",
+        "topic": "equity management",
+        "consultingAngle": "Managing compliance and data integrity during critical financial platform migrations.",
+        "productIdea": "Automated migration software to import equity data from sunsetting platforms to standard cap table systems.",
+        "targetPrice": "$150-$500/mo",
+        "confidence": 0.9
+      },
+      "score": 98,
+      "marketRealityCheck": {
+        "existingCompetitors": "Carta $250‑$1,000/mo, Capshare $300/mo, Pulley $250/mo, Eqvista $99/mo, Gust $100/mo, Capdesk $200/mo",
+        "pricingCliffGap": "Multi‑entity sync & automated migration only in $2k+/mo enterprise plans; lower tiers lack migration tools.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-22T00:23:10.503Z"
       }
     },
     {
@@ -509,6 +542,39 @@
       "score": 92
     },
     {
+      "id": "eco-discuss-frappe-io-166399",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/introducing-jarvis-an-ai-teammate-inside-erpnext-v15-and-v16/166399",
+      "title": "Introducing Jarvis: An AI Teammate Inside ERPNext (v15 and v16)",
+      "excerpt": "Hi everyone, While working with ERPNext, we kept seeing the same thing: the answer is already in the system, but getting it takes three reports, an export, and a spreadsheet. By the time it's ready, the decision may already be made. On top of that, hours go into repetitive, mundane tasks, such as...",
+      "postedAt": "2026-12-16T19:33:11.802Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "ERP data is trapped in static, fragmented reports that require manual spreadsheet consolidation to generate actionable business insights.",
+        "affectedRole": "Financial Analyst",
+        "buyerRole": "CFO",
+        "orgSizeSignal": "department",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual report exports, VLOOKUPs in Excel, and custom SQL reporting scripts",
+        "topic": "erp business intelligence",
+        "consultingAngle": "Building custom reporting dashboards and automated insight workflows for mid-market ERP users to improve decision speed.",
+        "productIdea": "LLM-powered conversational analytics agent that queries raw ERP databases to answer complex natural language business questions.",
+        "targetPrice": "$299-$999/mo",
+        "confidence": 0.95
+      },
+      "score": 91,
+      "marketRealityCheck": {
+        "existingCompetitors": "Power BI (Pro $9.99/user/mo), Tableau (Creator $70/mo), Looker (starting $3000/mo enterprise), ThoughtSpot (starting $1500/mo), Sigma (starting $500/mo), Domo (starting $2500/mo), Jedox (starting $300/mo), Sisense (starting $2000/mo)",
+        "pricingCliffGap": "Most tools lock natural‑language query or multi‑entity sync behind enterprise tiers >$1500/mo; lower tiers lack LLM conversational UI",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-22T00:23:10.503Z"
+      }
+    },
+    {
       "id": "proc-ukcf-ocds-b5fd17-e13a32f3-687d-4fcb-9468-898c376d246a",
       "source": "procurement",
       "sourceDetail": "UK Contracts Finder · Software RFP",
@@ -649,6 +715,39 @@
         "confidence": 0.9
       },
       "score": 91
+    },
+    {
+      "id": "eco-discuss-frappe-io-166394",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/bank-reconciliation-at-scale-how-are-you-handling-bank-feeds-in-erpnext/166394",
+      "title": "Bank reconciliation at scale: How are you handling bank feeds in ERPNext?",
+      "excerpt": "There are no reliable public figures I know of for your first two questions, so treat the numbers below as rules of thumb, not survey data. Manual CSV import. It depends mostly on the bank and country, not on ERPNext. Where there's no usable bank feed, which is common in Pakistan and much of the ...",
+      "postedAt": "2026-12-16T16:05:55.417Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Businesses in non-major markets lack native bank API feeds, resulting in tedious manual reconciliation of CSV bank statements.",
+        "affectedRole": "Accountant",
+        "buyerRole": "CFO",
+        "orgSizeSignal": "department",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual CSV file imports and manual mapping of transactions to ledger accounts",
+        "topic": "automated bank reconciliation",
+        "consultingAngle": "Implementing automated reconciliation workflows and custom banking integration middleware for global finance teams.",
+        "productIdea": "Middleware for universal bank feed ingestion that auto-maps heterogeneous bank statement formats to standard ERP journals.",
+        "targetPrice": "$249-$599/mo",
+        "confidence": 0.9
+      },
+      "score": 90,
+      "marketRealityCheck": {
+        "existingCompetitors": "Hubdoc ($20/mo), Dext Prepare ($25/mo), AutoEntry ($30/mo), Plaid (pay‑per‑transaction, enterprise $2k+/mo), Yodlee (custom), Codat ($199/mo), BankFeeds.io ($149/mo)",
+        "pricingCliffGap": "API access & multi‑entity sync locked behind $2k+/mo enterprise tiers; lower plans lack auto‑mapping across heterogeneous CSV formats",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-22T00:23:10.503Z"
+      }
     },
     {
       "id": "eco-community-n8n-io-336930",
@@ -2102,6 +2201,33 @@
       "score": 83
     },
     {
+      "id": "gh-7170403613",
+      "source": "github",
+      "sourceDetail": "github.com/fabian-martinez/collaborative-saving",
+      "url": "https://github.com/fabian-martinez/collaborative-saving/issues/412",
+      "title": "[EPIC] Sistema Documental, Firma Electrónica Nativa y Archivado en Google Drive",
+      "excerpt": "## 📌 Visión General Épica para implementar el **Sistema Documental, Firma Electrónica Nativa (PAdES / SHA-256) y Archivado en Google Drive** en Collaborative Saving, manteniendo el costo de infraestructura en **\\$0/mes** sobre el stack actual (**NestJS en Render Free 512 MB + Neon Serverless…",
+      "postedAt": "2026-12-22T00:22:48.000Z",
+      "collectedAt": "2026-12-22T00:23:10.503Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of compliant, native e-signature and document archival integration for specific regional legal requirements.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Third-party integrations (DocuSeal) that incur extra costs or complexity.",
+        "topic": "legal tech",
+        "consultingAngle": "Implementation of compliant, automated digital signature workflows for regulated industries.",
+        "productIdea": "White-label e-signature and automated document archival API for regional compliance (PAdES/SHA-256).",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 82
+    },
+    {
       "id": "eco-community-n8n-io-336793",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -2830,6 +2956,33 @@
       "score": 80
     },
     {
+      "id": "hn-50993369",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50993369",
+      "title": "Ask HN: How ontology should be implemented?",
+      "excerpt": "I was recently researching about DataBricks, NVIDIA ontologies. One thing I was really curious about is how these ontologies are actually getting deployed or collected. Is most of this job done by FDEs, or just connecting your data to get this sorted? And what's the bottleneck you think ontologies…",
+      "postedAt": "2026-12-21T17:04:21.000Z",
+      "collectedAt": "2026-12-22T00:23:10.503Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Manual, high-friction process for collecting, mapping, and implementing enterprise data ontologies between business stakeholders.",
+        "affectedRole": "Data Engineer",
+        "buyerRole": "CDO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual stakeholder interviews and scattered documentation",
+        "topic": "data engineering",
+        "consultingAngle": "Designing scalable data ontology frameworks and knowledge graph implementation strategies.",
+        "productIdea": "Collaborative SaaS platform for modeling, visualizing, and standardizing enterprise data ontologies.",
+        "targetPrice": "$299-$500/mo",
+        "confidence": 0.8
+      },
+      "score": 79
+    },
+    {
       "id": "hn-50982371",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -3083,6 +3236,33 @@
           "https://github.com/jiannanjiang021-glitch/ai-tutorial-presenter-video"
         ]
       }
+    },
+    {
+      "id": "eco-discuss-frappe-io-166463",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · Frappe / ERPNext",
+      "url": "https://discuss.frappe.io/t/still-doing-these-by-hand-in-erpnext-a-deskeasy-refresher/166463",
+      "title": "Still doing these by hand in ERPNext? A DeskEasy refresher",
+      "excerpt": "...own Gemini, OpenAI or Claude key The one I use most: Teleport with review Paste opens the copied records in a grid before anything is saved. You can edit any cell, change one field in every row at once, or untick rows. Values that don't exist on the site show in red. It works within the same…",
+      "postedAt": "2026-12-20T11:40:47.540Z",
+      "collectedAt": "2026-12-21T14:54:33.598Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "ERP systems lack efficient bulk editing grids, forcing teams to perform slow, manual data entry or error-prone CSV imports.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "Operations Director",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Export to Excel, manual cleaning, and re-importing via CSV",
+        "topic": "erp data entry",
+        "consultingAngle": "Streamlining enterprise data operations, automating bulk imports, and reducing manual clerical overhead for ERP teams.",
+        "productIdea": "Excel-like bulk grid editor integration for ERP systems with validation and direct push-back sync.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 74
     },
     {
       "id": "hn-50907324",
@@ -3675,33 +3855,6 @@
       "score": 72
     },
     {
-      "id": "eco-discuss-frappe-io-166113",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/has-anyone-actually-pushed-past-50-back-office-automation-on-erpnext-beyond-basic-ocr-chat/166113",
-      "title": "Has anyone actually pushed past 50% back-office automation on ERPNext (beyond basic OCR/chat)?",
-      "excerpt": "Curious what other accounting firms, agencies, or multi-entity service businesses running ERPNext have actually gotten working reliably in production. Wiring up basic invoice OCR or an LLM chat helper over DocTypes seems to cover the clean 25-30% pretty quickly, and then almost every team I talk…",
-      "postedAt": "2026-11-30T22:20:08.965Z",
-      "collectedAt": "2026-12-09T07:47:02.914Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "Accounting firms on ERPNext struggle to automate messy supplier PDFs, split bank wires, and missing client documents.",
-        "affectedRole": "Senior Bookkeeper / Controller",
-        "buyerRole": "Managing Partner / CFO",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual bookkeeper exception handling and basic OCR",
-        "topic": "back-office reconciliation",
-        "consultingAngle": "Build custom exception-handling and multi-entity bank reconciliation workflows for ERPNext.",
-        "productIdea": "Automated exception-handling and multi-entity wire reconciliation add-on for ERPNext.",
-        "targetPrice": "$199-$499/mo",
-        "confidence": 0.82
-      },
-      "score": 72
-    },
-    {
       "id": "gh-7035139127",
       "source": "github",
       "sourceDetail": "github.com/deeplethe/utopia",
@@ -4134,31 +4287,6 @@
       "score": 66
     },
     {
-      "id": "opp-037",
-      "source": "stackexchange",
-      "sourceDetail": "Unix & Linux Stack Exchange",
-      "url": "https://unix.stackexchange.com/questions/786210",
-      "title": "Standardizing SSH session recording for PCI-DSS compliance without breaking tmux workflows",
-      "excerpt": "Looking for clean ways to log all production bastion SSH sessions with user attribution for our upcoming PCI audit. Open-source scripts keep mangling terminal escape codes.",
-      "postedAt": "2026-12-06T22:10:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Need for audit-compliant SSH session logging that doesn't break terminal functionality (tmux), hindering security compliance efforts.",
-        "affectedRole": "DevOps Engineer",
-        "buyerRole": "CISO",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Broken open-source scripts",
-        "topic": "security compliance",
-        "consultingAngle": "Audit and implement secure, compliant bastion host logging solutions that maintain terminal protocol integrity.",
-        "confidence": 0.9
-      },
-      "score": 66
-    },
-    {
       "id": "eco-community-n8n-io-338149",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -4479,6 +4607,33 @@
         "confidence": 0.8
       },
       "score": 65
+    },
+    {
+      "id": "hn-50994326",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=50994326",
+      "title": "Ask HN: What are you using to analyze traces for your RL Env?",
+      "excerpt": "People working on RL env and post-training. What are you using to analyze traces and debug your environments and training runs?",
+      "postedAt": "2026-12-21T18:11:12.000Z",
+      "collectedAt": "2026-12-22T00:23:10.503Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of standardized, purpose-built tools for tracing and debugging reinforcement learning (RL) training runs.",
+        "affectedRole": "ML Engineer",
+        "buyerRole": "Head of AI",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual logging and repurposed tensorboard hacks",
+        "topic": "mlops tooling",
+        "consultingAngle": "Helping teams build custom observability dashboards for specific RL training environments.",
+        "productIdea": "Specialized visual trace analysis suite for debugging reinforcement learning agent policy training logs.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
     },
     {
       "id": "hn-50971843",
@@ -4827,33 +4982,6 @@
         "consultingAngle": "Implementing AI-driven remediation pipelines and automated PR validation strategies.",
         "productIdea": "CI/CD integration that converts AI bug reports into reproducible tests and submitted PRs.",
         "targetPrice": "$299-$499/mo",
-        "confidence": 0.8
-      },
-      "score": 64
-    },
-    {
-      "id": "eco-community-n8n-io-333933",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/automated-tiktok-shop-us-ai-ugc-product-feed-3-asset-studio-shot-briefs-26-nodes-0-25-run/333933",
-      "title": "Automated TikTok Shop US AI UGC Product Feed + 3-Asset Studio Shot Briefs (26 nodes, <=$0.25/run)",
-      "excerpt": "...sets, and strictly blocks regulated categories (supplements, weight-loss, skincare, medical claims) before any AI prompt runs. Storefront Credibility Audit ( $0.10 cap) + OpenAI 3-Asset Studio Shot Briefs: Enriches shortlisted sellers via TikTok Shop Seller Store Scraper (…",
-      "postedAt": "2026-12-06T15:21:25.000Z",
-      "collectedAt": "2026-12-08T09:14:47.300Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "E-commerce brands struggle to generate compliant, high-conversion TikTok Shop UGC briefs automatically, requiring manual vetting of restricted categories and creative assets.",
-        "affectedRole": "E-commerce Manager",
-        "buyerRole": "Marketing Director",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual creative briefing and vetting",
-        "topic": "ecommerce marketing automation",
-        "consultingAngle": "Build specialized UGC briefing workflows for TikTok Shop sellers ensuring compliance and performance optimization.",
-        "productIdea": "Automated TikTok Shop UGC creative brief generator with built-in regulatory compliance and storefront audit features.",
-        "targetPrice": "$199-$499/mo",
         "confidence": 0.8
       },
       "score": 64
@@ -5666,131 +5794,6 @@
         "confidence": 0.7
       },
       "score": 45
-    },
-    {
-      "id": "eco-discuss-frappe-io-166472",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/leave-application-posting-date-accepts-future-dates-no-validation-in-hrms-v16/166472",
-      "title": "Leave Application: posting_date accepts future dates, no validation in HRMS v16",
-      "excerpt": "...y made? If it is, which field is the reliable record of when the employee applied? The creation timestamp looks like the only candidate. It cannot be edited, which is both its strength and its limitation when HR enters paperwork late. Would a check rejecting a Posting Date later than the…",
-      "postedAt": "2026-12-21T10:36:26.304Z",
-      "collectedAt": "2026-12-21T14:54:33.598Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "...y made? If it is, which field is the reliable record of when the employee applied? The creation timestamp looks like the only candidate. It cannot be edited, which is both its strength and its limitation when HR enters paperwork late. Would a check rejecting a Posting Date later than the…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "eco-discuss-frappe-io-166463",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/still-doing-these-by-hand-in-erpnext-a-deskeasy-refresher/166463",
-      "title": "Still doing these by hand in ERPNext? A DeskEasy refresher",
-      "excerpt": "...own Gemini, OpenAI or Claude key The one I use most: Teleport with review Paste opens the copied records in a grid before anything is saved. You can edit any cell, change one field in every row at once, or untick rows. Values that don't exist on the site show in red. It works within the same…",
-      "postedAt": "2026-12-20T11:40:47.540Z",
-      "collectedAt": "2026-12-21T14:54:33.598Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "...own Gemini, OpenAI or Claude key The one I use most: Teleport with review Paste opens the copied records in a grid before anything is saved. You can edit any cell, change one field in every row at once, or untick rows. Values that don't exist on the site show in red. It works within the same…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "eco-discuss-frappe-io-166404",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/introducing-frappe-provisioning-configuration-as-code-for-frappe-apps/166404",
-      "title": "Introducing Frappe Provisioning — configuration as code for Frappe apps",
-      "excerpt": "...e dependencies between resources, such as creating a Custom Field before writing a document that uses it. Each resource can create a missing default, reconcile selected values when they drift, or validate the site's current state. You can install it as a Frappe app and run it through Bench, or…",
-      "postedAt": "2026-12-16T19:33:42.535Z",
-      "collectedAt": "2026-12-21T14:54:33.598Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "...e dependencies between resources, such as creating a Custom Field before writing a document that uses it. Each resource can create a missing default, reconcile selected values when they drift, or validate the site's current state. You can install it as a Frappe app and run it through Bench, or…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "eco-discuss-frappe-io-166399",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/introducing-jarvis-an-ai-teammate-inside-erpnext-v15-and-v16/166399",
-      "title": "Introducing Jarvis: An AI Teammate Inside ERPNext (v15 and v16)",
-      "excerpt": "Hi everyone, While working with ERPNext, we kept seeing the same thing: the answer is already in the system, but getting it takes three reports, an export, and a spreadsheet. By the time it's ready, the decision may already be made. On top of that, hours go into repetitive, mundane tasks, such as...",
-      "postedAt": "2026-12-16T19:33:11.802Z",
-      "collectedAt": "2026-12-21T14:54:33.598Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Hi everyone, While working with ERPNext, we kept seeing the same thing: the answer is already in the system, but getting it takes three reports, an export, and a spreadsheet. By the time it's ready, the decision may already be made. On top of that, hours go into repetitive, mundane tasks, such as...",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "eco-discuss-frappe-io-166394",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/bank-reconciliation-at-scale-how-are-you-handling-bank-feeds-in-erpnext/166394",
-      "title": "Bank reconciliation at scale: How are you handling bank feeds in ERPNext?",
-      "excerpt": "There are no reliable public figures I know of for your first two questions, so treat the numbers below as rules of thumb, not survey data. Manual CSV import. It depends mostly on the bank and country, not on ERPNext. Where there's no usable bank feed, which is common in Pakistan and much of the ...",
-      "postedAt": "2026-12-16T16:05:55.417Z",
-      "collectedAt": "2026-12-21T14:54:33.598Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "There are no reliable public figures I know of for your first two questions, so treat the numbers below as rules of thumb, not survey data. Manual CSV import. It depends mostly on the bank and country, not on ERPNext. Where there's no usable bank feed, which is common in Pakistan and much of the ...",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
