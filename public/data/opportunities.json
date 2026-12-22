@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T00:23:10.503Z",
-  "itemCount": 202,
+  "generatedAt": "2026-12-22T13:51:06.506Z",
+  "itemCount": 215,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -482,6 +482,45 @@
       "score": 94
     },
     {
+      "id": "gh-7186533635",
+      "source": "github",
+      "sourceDetail": "github.com/rohansanjeevk/4PL-OS",
+      "url": "https://github.com/rohansanjeevk/4PL-OS/issues/939",
+      "title": "ML bench 4: unusual carrier invoices",
+      "excerpt": "Part of #935. Carrier invoices whose billing pattern is unlike their peers'. - An isolation forest on billing patterns (amount per kg against the lane and carrier, share of extras, number of lines, days from delivery to invoice). The audit's own variance and status are **not** inputs, since the…",
+      "postedAt": "2026-12-22T13:51:11.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Difficulty identifying anomalous carrier invoices leads to hidden operational overspending and manual dispute resolution overhead.",
+        "affectedRole": "logistics manager",
+        "buyerRole": "vp supply chain",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual spreadsheets and spot checks",
+        "topic": "freight invoice audit",
+        "consultingAngle": "Implement automated freight audit and payment systems to recover overcharges and optimize carrier spend.",
+        "productIdea": "Automated freight invoice anomaly detector that flags billing patterns deviating from historical carrier benchmarks.",
+        "targetPrice": "$299-$999/mo",
+        "confidence": 0.95
+      },
+      "score": 92,
+      "marketRealityCheck": {
+        "existingCompetitors": "Project44, FourKites, MercuryGate, Kuebix, Freightos, Descartes; pricing $500‑$2,500 /mo (audit often $2k+ enterprise tier)",
+        "pricingCliffGap": "Audit modules locked behind $2k+/mo enterprise plans; lower tiers miss multi‑carrier benchmarks, API sync, and automated dispute workflow",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-22T13:51:06.506Z",
+        "sourceUrls": [
+          "https://github.com/Rohan0108/billing-anomaly-detection",
+          "https://github.com/Joshitha-Uppalapati/invoice-matchai",
+          "https://github.com/laganmehra875/Vendor-Invoice-Intelligence-System",
+          "https://github.com/yadavchandan26/Freidge-Project"
+        ]
+      }
+    },
+    {
       "id": "proc-ukcf-ocds-b5fd17-b7092576-b6a0-417d-9601-c8bb7a73bc36",
       "source": "procurement",
       "sourceDetail": "UK Contracts Finder · Software RFP",
@@ -715,6 +754,42 @@
         "confidence": 0.9
       },
       "score": 91
+    },
+    {
+      "id": "hn-51000581",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51000581",
+      "title": "Ask HN: So, where is all the improvement?",
+      "excerpt": "On the contrary, the larger you are, the easier it is, because you can afford to run the infrastructure and have engineers. When it comes to most SaaS, it usually falls into two categories: 1. Does one really tiny thing well. 2. Does everything ever for everyone, including use cases you would…",
+      "postedAt": "2026-12-22T01:51:43.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Employees struggle to use bloated, complex enterprise software for simple, high-frequency workflows.",
+        "affectedRole": "operations manager",
+        "buyerRole": "cto",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Internal tools teams building custom one-off scripts and fragile UI wrappers.",
+        "topic": "enterprise ux",
+        "consultingAngle": "Design and build task-specific headless UIs that automate the 0.01% of workflows users actually need in ERP/CRM systems.",
+        "productIdea": "Headless workflow automation platform providing streamlined UI interfaces on top of complex SAP or Salesforce deployments.",
+        "targetPrice": "$499-$2000/mo",
+        "confidence": 0.85
+      },
+      "score": 90,
+      "marketRealityCheck": {
+        "existingCompetitors": "UiPath ($399/mo robot), Workato ($2,500/mo), Tray.io ($595/mo), Zapier ($49/mo), Skuid (≈$2,000/mo), SAP Build Process Automation (custom), Pega (custom)",
+        "pricingCliffGap": "Workato’s $2,500/mo tier required for multi‑entity SAP sync; UiPath needs per‑robot license; Skuid’s full UI builder locked at ≈$2k; Zapier lacks native SAP connectors.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-22T13:51:06.506Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=33521560"
+        ]
+      }
     },
     {
       "id": "eco-discuss-frappe-io-166394",
@@ -3963,6 +4038,33 @@
       "score": 67
     },
     {
+      "id": "hn-51003835",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51003835",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "excerpt": "I am busy out here hating OpenAI that Daybreak Blue is not good enough and creates a weird asymmetrical security where attackers &#x2F; \"trusted researchers\" can hammer everyone while the defenders are stuck... But I still do not agree here. I can at least use Daybreak Blue (5.6 Sol &#x2F; 6 Sol)…",
+      "postedAt": "2026-12-22T09:12:42.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI security tools refuse to perform legitimate vulnerability audits due to safety guardrails, blocking security teams.",
+        "affectedRole": "security engineer",
+        "buyerRole": "ciso",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual validation or cumbersome prompt engineering",
+        "topic": "security tooling",
+        "consultingAngle": "Provide custom LLM security agents tuned for authorized audit workflows without refusal policies.",
+        "productIdea": "Security-focused AI wrapper/proxy that bypasses standard LLM refusal rails for authorized pentesting and audit workflows.",
+        "targetPrice": "$299-$999/mo",
+        "confidence": 0.9
+      },
+      "score": 66
+    },
+    {
       "id": "hn-50968837",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -4256,33 +4358,6 @@
         "productIdea": "Multi-tenant n8n client workflow registry with automated silence and failure alerting.",
         "targetPrice": "$79-$249/mo",
         "confidence": 0.88
-      },
-      "score": 66
-    },
-    {
-      "id": "eco-community-n8n-io-334140",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/how-do-you-detect-silent-failures-in-successful-n8n-workflows/334140",
-      "title": "How do you detect silent failures in successful n8n workflows?",
-      "excerpt": "Hi everyone, I’m interested in how developers handle automation reliability beyond standard execution status. A successful workflow execution doesn’t necessarily mean that the expected business outcome has been achieved. For example: A scheduled data synchronization completes with fewer records…",
-      "postedAt": "2026-12-07T11:40:35.929Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "Automated workflows report execution success even when outputs are missing, incomplete, or stale.",
-        "affectedRole": "Operations Engineer",
-        "buyerRole": "VP of Engineering",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual IF-node checks and ad-hoc alerting workflows",
-        "topic": "workflow observability",
-        "consultingAngle": "Audit and instrument production automations with data-freshness and completeness checks.",
-        "productIdea": "Observability monitor for n8n that detects silent failures, stale data, and missing outputs.",
-        "targetPrice": "$79-$249/mo",
-        "confidence": 0.9
       },
       "score": 66
     },
@@ -4607,6 +4682,60 @@
         "confidence": 0.8
       },
       "score": 65
+    },
+    {
+      "id": "se-security-289537",
+      "source": "stackexchange",
+      "sourceDetail": "Information Security Stack Exchange",
+      "url": "https://security.stackexchange.com/questions/289537/how-would-you-restrict-a-table-qr-ordering-page-to-people-physically-in-the-venu",
+      "title": "How would you restrict a table QR ordering page to people physically in the venue, with zero extra steps?",
+      "excerpt": "We're designing a QR-at-the-table ordering system for restaurants. The QR is printed and fixed on each table, customers scan, order from their phone, staff only deliver and take payment. No app, no account, no PIN if we can avoid it, because every extra step loses orders and staff can't print a…",
+      "postedAt": "2026-12-22T12:51:54.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "scored",
+      "scoredBy": "groq/openai/gpt-oss-120b",
+      "analysis": {
+        "problemSummary": "Ensuring QR‑based restaurant ordering works only for patrons physically present without extra steps",
+        "affectedRole": "restaurant staff",
+        "buyerRole": "restaurant owner",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "static QR codes, manual verification",
+        "topic": "qr ordering",
+        "consultingAngle": "Implement geofencing integration for existing ordering platforms",
+        "productIdea": "Location‑verified ordering gateway that ties QR scans to venue Wi‑Fi or GPS",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.78
+      },
+      "score": 64
+    },
+    {
+      "id": "hn-50994868",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=50994868",
+      "title": "Ask HN: So, where is all the improvement?",
+      "excerpt": ">>But it’s hard to get visibility because they’re being dismissed as “vibecoded”. FWIW, there are additional components that are related to \"vibecoding\" stigma but not the same. Primary is unfortunately the timeline itself: If something was made quickly and recently, as a user, I am not…",
+      "postedAt": "2026-12-21T18:48:19.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Inability to trust new, rapidly developed AI/open-source tools due to lack of automated security/integrity vetting.",
+        "affectedRole": "devsecops engineer",
+        "buyerRole": "head of engineering",
+        "orgSizeSignal": "department",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Slow manual code review or rejecting new tools completely.",
+        "topic": "supply chain security",
+        "consultingAngle": "Offer automated third-party vetting and security scorecards for rapidly developed niche software/libraries.",
+        "productIdea": "Automated vetting platform that scans and audits third-party code for security backdoors and reliability issues.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.75
+      },
+      "score": 64
     },
     {
       "id": "hn-50994326",
@@ -5170,6 +5299,33 @@
       "score": 58
     },
     {
+      "id": "hn-51002942",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51002942",
+      "title": "Ask HN: Has anyone found a decent way of immortalising 'chats' alongside code?",
+      "excerpt": "My dev process is fairly vanilla: write code -> commit to git -> push live. AI 'chats' are stored i) if I manually copy&#x2F;paste bits into a markdown file inside docs&#x2F; or ii) by the model provider itself. The first approach is scrappy and laborious. The second isn't great: ending your…",
+      "postedAt": "2026-12-22T07:27:28.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Developers lack a unified, version-controlled system to archive and retrieve AI-generated coding sessions, leading to lost context and fragmented knowledge.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "Engineering Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual copy-pasting into Markdown files or fragmented vendor-specific cloud logs",
+        "topic": "developer tooling",
+        "consultingAngle": "Implement centralized knowledge management and AI-audit trails for engineering teams.",
+        "productIdea": "Git-integrated AI chat logger that saves session history as searchable, commit-linked markdown documentation.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
+      },
+      "score": 57
+    },
+    {
       "id": "hn-50931488",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -5617,33 +5773,6 @@
       "score": 51
     },
     {
-      "id": "eco-community-n8n-io-334185",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/website-quote-request-draft-estimate-in-quickbooks-online-self-hosted-at-the-client-lessons-learned/334185",
-      "title": "Website quote request → draft estimate in QuickBooks Online, self-hosted at the client (lessons learned)",
-      "excerpt": "I built this for a lawn care and snow removal company in the Quebec City area. Every quote request from their website used to be retyped into QuickBooks Online before the owner could price it. How it works now The website form posts to an n8n webhook (no mailbox access needed). n8n finds or…",
-      "postedAt": "2026-12-07T11:47:13.171Z",
-      "collectedAt": "2026-12-09T07:47:02.914Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Automating quote-to-invoice workflows for service businesses by integrating website forms directly to accounting systems like QuickBooks.",
-        "affectedRole": "Business Owner",
-        "buyerRole": "Business Owner",
-        "orgSizeSignal": "individual",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "manual data re-entry",
-        "topic": "field service automation",
-        "consultingAngle": "No-code automation consulting for small trade businesses to eliminate administrative overhead.",
-        "productIdea": "Pre-built automation template connecting web forms to Quickbooks for automated draft invoice creation.",
-        "targetPrice": "$49-$99/mo",
-        "confidence": 0.9
-      },
-      "score": 49
-    },
-    {
       "id": "gh-6865731329",
       "source": "github",
       "sourceDetail": "github.com/BWBama85/ai-dev-baseline",
@@ -5794,6 +5923,231 @@
         "confidence": 0.7
       },
       "score": 45
+    },
+    {
+      "id": "hn-51005068",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51005068",
+      "title": "Ask HN: What is your proudest build in 2026",
+      "excerpt": "Hey HNers, As we are approaching the end of 2026, let's celebrate what we have built and shipped over the last 12 months. My proudest built is a jobfitworks.com It is a tool that I built to scratch my itch during my job search. I am proud of it because it satisfyingly scratched that itch for me.…",
+      "postedAt": "2026-12-22T11:26:42.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Hey HNers, As we are approaching the end of 2026, let's celebrate what we have built and shipped over the last 12 months. My proudest built is a jobfitworks.com It is a tool that I built to scratch my itch during my job search. I am proud of it because it satisfyingly scratched that itch for me.…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51004879",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51004879",
+      "title": "Ask HN: How to review code before merge?",
+      "excerpt": "Do you use tools like CodeRabbit or Greptile? Is there any skill which can do this with Codex or Claude sub? I'm searching something works with these !!!",
+      "postedAt": "2026-12-22T11:07:46.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Do you use tools like CodeRabbit or Greptile? Is there any skill which can do this with Codex or Claude sub? I'm searching something works with these !!!",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51004152",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51004152",
+      "title": "Astra Refuses to Write Code",
+      "excerpt": "This is my fourth month developing MARK, my SAT solver, with ChatGPT, DS and GIN. Today, I had an idea about approaching the problem of polynomial time from a different perspective. We worked through the mathematics, wrote experimental code, and ran preliminary tests. I uploaded the working code…",
+      "postedAt": "2026-12-22T09:46:26.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "This is my fourth month developing MARK, my SAT solver, with ChatGPT, DS and GIN. Today, I had an idea about approaching the problem of polynomial time from a different perspective. We worked through the mathematics, wrote experimental code, and ran preliminary tests. I uploaded the working code…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51004044",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51004044",
+      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+      "excerpt": "Just to filter AI-related discussions off and go back to the variety we used to enjoy on this site.",
+      "postedAt": "2026-12-22T09:36:14.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Just to filter AI-related discussions off and go back to the variety we used to enjoy on this site.",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51002983",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51002983",
+      "title": "I'm canceling my Anthropic Max subscription",
+      "excerpt": "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer contribute to its revenue.",
+      "postedAt": "2026-12-22T07:34:38.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer contribute to its revenue.",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51002971",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51002971",
+      "title": "Ask HN: What will you use going forward for agentic coding?",
+      "excerpt": "With all of the news about the various things Anthropic is doing to drive people away, where do you plan to go now if moving away from the Anthropic models? I know many will move to Codex, but I'm curious, for people who don't like either at this point, where are you going?",
+      "postedAt": "2026-12-22T07:33:00.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "With all of the news about the various things Anthropic is doing to drive people away, where do you plan to go now if moving away from the Anthropic models? I know many will move to Codex, but I'm curious, for people who don't like either at this point, where are you going?",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51002896",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "excerpt": "For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What harness do you use?…",
+      "postedAt": "2026-12-22T07:21:28.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What harness do you use?…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51002839",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51002839",
+      "title": "My Instagram tech blog with over 60k followers was taken down by Meta",
+      "excerpt": "i had my instagram account for over 10 years. for the last two, i posted about software dev workflows and made jokes about working in tech. the account was @vlada.asana and maybe you’ve seen one of my memes too. in the last six months, it finally started taking off. brands started paying to make…",
+      "postedAt": "2026-12-22T07:12:49.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "i had my instagram account for over 10 years. for the last two, i posted about software dev workflows and made jokes about working in tech. the account was @vlada.asana and maybe you’ve seen one of my memes too. in the last six months, it finally started taking off. brands started paying to make…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51002170",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51002170",
+      "title": "Ask HN: Does Levent Alpoge not have un-guardrailed Claude?",
+      "excerpt": "https:&#x2F;&#x2F;x.com&#x2F;__alpoge__&#x2F;status&#x2F;2134034224642773475?1 Why is Alpöge running into safeguards?",
+      "postedAt": "2026-12-22T05:25:52.000Z",
+      "collectedAt": "2026-12-22T13:51:06.506Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "https:&#x2F;&#x2F;x.com&#x2F;__alpoge__&#x2F;status&#x2F;2134034224642773475?1 Why is Alpöge running into safeguards?",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
     }
   ]
 }
