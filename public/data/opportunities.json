@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T13:51:06.506Z",
-  "itemCount": 215,
+  "generatedAt": "2026-12-22T22:56:05.760Z",
+  "itemCount": 208,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -154,6 +154,45 @@
           "https://github.com/FARICJH59/git-clone-https-github.com-your-username-urban-monitoring-platform.git-cd-urban-monitoring-platform",
           "https://github.com/ncreighton/45b25752-indie-hacker-saas-compliance",
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-145459",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459",
+      "title": "CISA KEV Mandate: Apple iOS and iPadOS (CVE-2026-145459) due 2026-12-25",
+      "excerpt": "Apple iOS and iPadOS SQL Injection Vulnerability. Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. Required action: Apply mitigations in accordance with vendor…",
+      "postedAt": "2026-12-22T00:00:00.000Z",
+      "collectedAt": "2026-12-22T22:56:05.760Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Organizations struggle to continuously track, remediate, and report on specific CISA KEV mandates across diverse IT infrastructure to ensure compliance.",
+        "affectedRole": "IT Security Analyst",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual spreadsheets and ad-hoc vulnerability scanning",
+        "topic": "compliance automation",
+        "consultingAngle": "Compliance audit and automated remediation workflow setup for federal mandate adherence.",
+        "productIdea": "Compliance dashboard monitoring CISA KEV status across assets with automated remediation proof reports.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 98,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io Vulnerability Management (≈$45/asset/mo, enterprise >$2k/mo), Qualys VMDR (custom pricing ~ $1.5k/mo), Rapid7 InsightVM (≈$20/asset/mo), Orca Security (≈$30/asset/mo), Axonius (≈$15/asset/mo), Assertly (free tier, paid $15/mo)",
+        "pricingCliffGap": "KEV dashboard & automated remediation proof locked behind enterprise tiers ($2k‑$3k/mo) or require full VMDR suite, leaving mid‑size budgets uncovered",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-22T22:56:05.760Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=46585502",
+          "https://news.ycombinator.com/item?id=41456371",
+          "https://news.ycombinator.com/item?id=45943156",
+          "https://news.ycombinator.com/item?id=41486161"
         ]
       }
     },
@@ -880,6 +919,45 @@
         "confidence": 0.9
       },
       "score": 90
+    },
+    {
+      "id": "reg-kev-CVE-2026-138442",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
+      "title": "CISA KEV Mandate: ServiceNow ServiceNow AI Platform (CVE-2026-138442) due 2026-12-25",
+      "excerpt": "ServiceNow AI Platform Unsafe Reflection Vulnerability. ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code…",
+      "postedAt": "2026-12-22T00:00:00.000Z",
+      "collectedAt": "2026-12-22T22:56:05.760Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must remediate a critical ServiceNow AI Platform vulnerability and document BOD 26-04 compliance before the CISA KEV deadline.",
+        "affectedRole": "Security Operations Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual asset exposure checks and spreadsheet tracking of BOD 26-04 patching guidelines",
+        "topic": "vulnerability compliance",
+        "consultingAngle": "Sell rapid ServiceNow KEV remediation, exposure assessment, and BOD 26-04 audit readiness packages.",
+        "productIdea": "Automated CISA KEV and BOD 26-04 compliance tracker with ServiceNow exposure scanning and triage workflows.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.94
+      },
+      "score": 89,
+      "marketRealityCheck": {
+        "existingCompetitors": "Qualys VM, Tenable.io, Rapid7 InsightVM, Kenna Security, ServiceNow Vulnerability Response, Snyk, Axonius",
+        "pricingCliffGap": "ServiceNow integration and automated KEV feed locked behind $2,000‑$3,000/mo enterprise tiers; lower plans lack real‑time BOD 26‑04 triage and multi‑entity sync",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-22T22:56:05.760Z",
+        "sourceUrls": [
+          "https://github.com/okanyildiz/WindowsSecurityAudit",
+          "https://github.com/bernardoforcillo/ward",
+          "https://github.com/capetron/vulnerability-assessment-template",
+          "https://github.com/GautamTalksDev/cra-clock"
+        ]
+      }
     },
     {
       "id": "hn-50936177",
@@ -4038,6 +4116,33 @@
       "score": 67
     },
     {
+      "id": "gh-7199679008",
+      "source": "github",
+      "sourceDetail": "github.com/PlaybookMediaLLC/shots",
+      "url": "https://github.com/PlaybookMediaLLC/shots/issues/976",
+      "title": "Build a release demo from verified evidence and pin the approved cut in the release kit",
+      "excerpt": "**P2 · Feature proposal** ## Customer impact A release lead wants a 30-second “what changed” video with a verifiable source for every feature shown. When one feature slips, the team needs to know which seconds and posts require revision. ## What the audit found Shots already has release claim…",
+      "postedAt": "2026-12-22T22:56:24.000Z",
+      "collectedAt": "2026-12-22T22:56:05.760Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Difficulty verifying and linking product feature demos to source code evidence for release reporting.",
+        "affectedRole": "release lead",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual curation of screenshots/clips",
+        "topic": "release engineering",
+        "consultingAngle": "Audit release demo workflows to ensure compliance and traceability for technical product marketing.",
+        "productIdea": "An automated pipeline linking feature code commits to validated video evidence for release notes.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 66
+    },
+    {
       "id": "hn-51003835",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -4362,6 +4467,33 @@
       "score": 66
     },
     {
+      "id": "hn-51011456",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51011456",
+      "title": "Does software architecture still matter when AI writes all the code?",
+      "excerpt": "By distilling all the architecture rules that you care about into software-based correctness gates, aka architecture tests. And yes, it makes a lot of sense to use Coding Agents for writing these. In my codebases, Agents can’t code one inch left or right from the lane I’ve defined through cold…",
+      "postedAt": "2026-12-22T19:02:13.000Z",
+      "collectedAt": "2026-12-22T22:56:05.760Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Development teams lack automated enforcement for coding standards and architecture rules within AI-generated code, leading to messy, non-compliant codebases.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "Engineering Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual code review and custom brittle scripts",
+        "topic": "ai governance code",
+        "consultingAngle": "Implementing automated architecture gating and AI-agent policy enforcement for enterprise development teams",
+        "productIdea": "SaaS platform that enforces custom architectural rules and linting gates on AI agent PRs",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 65
+    },
+    {
       "id": "eco-community-n8n-io-338149",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -4682,6 +4814,33 @@
         "confidence": 0.8
       },
       "score": 65
+    },
+    {
+      "id": "gh-7199665857",
+      "source": "github",
+      "sourceDetail": "github.com/akhdanfadh/amplop",
+      "url": "https://github.com/akhdanfadh/amplop/issues/196",
+      "title": "Recover a member who lost their authenticator and backup codes",
+      "excerpt": "**Problem.** A member with two-factor authentication who loses both their authenticator and every backup code can never sign in again, and nobody can help them: - a password reset keeps two-factor authentication on; - turning it off needs a signed-in member and a code; - deactivating and…",
+      "postedAt": "2026-12-22T22:55:46.000Z",
+      "collectedAt": "2026-12-22T22:56:05.760Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of self-service account recovery for 2FA-locked users causes high support overhead and critical account access issues.",
+        "affectedRole": "System Administrator",
+        "buyerRole": "CTO / Head of IT",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual database manipulation by admins",
+        "topic": "iam security",
+        "consultingAngle": "Implement secure, audited identity recovery workflows that reduce IT support ticket volume.",
+        "productIdea": "An authenticated 2FA recovery portal integration for enterprise IAM systems that delegates access restoration securely.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
     },
     {
       "id": "se-security-289537",
@@ -5168,56 +5327,6 @@
       "score": 63
     },
     {
-      "id": "hn-50798770",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50798770",
-      "title": "Ask HN: Google stop showing my new site after 12 days, why?",
-      "excerpt": "What could be wrong? I launched the site on november 9. On november 11 impressions started, about 2500 a day on average, and from 11th to he 24th I got 22k impressions and 62 clicks. I thought, how great it is going, I could not believe it.But on the 24th everithing fell, and I do not understand…",
-      "postedAt": "2026-12-07T18:41:39.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "groq/openai/gpt-oss-20b",
-      "analysis": {
-        "problemSummary": "Site lost Google impressions after 12 days, likely due to algorithm penalty.",
-        "affectedRole": "SEO specialist",
-        "buyerRole": "Marketing director",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "none",
-        "topic": "seo traffic loss",
-        "consultingAngle": "Provide SEO audit and recovery strategy to regain visibility.",
-        "confidence": 0.8
-      },
-      "score": 62
-    },
-    {
-      "id": "hn-50798424",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50798424",
-      "title": "How to Defeat Copyright Abuse Serving Content via JavaScript?",
-      "excerpt": "Someone copied my site wholesale and is now serving the content via javascript in a non-deterministic way so that it isn't possible to point Google to a URL to show copyright abuse. Content is not straightforward text in that it is not words and the text is intermingled with other visual elements…",
-      "postedAt": "2026-12-07T18:15:07.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "groq/openai/gpt-oss-20b",
-      "analysis": {
-        "problemSummary": "Site owner facing copyright abuse via JavaScript obfuscation, making enforcement difficult.",
-        "affectedRole": "Content manager",
-        "buyerRole": "Legal counsel",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "none",
-        "topic": "copyright protection",
-        "consultingAngle": "Develop IP enforcement and technical detection solutions.",
-        "confidence": 0.7
-      },
-      "score": 60
-    },
-    {
       "id": "gh-7021188648",
       "source": "github",
       "sourceDetail": "github.com/itxshakil/laravel-form-shield",
@@ -5297,6 +5406,33 @@
         "confidence": 0.85
       },
       "score": 58
+    },
+    {
+      "id": "gh-7199670960",
+      "source": "github",
+      "sourceDetail": "github.com/kubestellar/docs",
+      "url": "https://github.com/kubestellar/docs/issues/8187",
+      "title": "[quality] runbooks/scorecard-monitoring.md has no drift guard - the only weekly-scan runbook with a confirmed drift history (issue #6962) that no test suite reads",
+      "excerpt": "## Finding runbooks/scorecard-monitoring.md is one of 7 runbooks in the 31-member runbooks/ catalog that no test suite reads at all (the other 6: ci-failure-label-stale-exemption.md, gh-aw-stop-time-monitoring.md, gh-aw-uncompiled-source-monitoring.md, gh-aw-workflow-disabled-monitoring.md…",
+      "postedAt": "2026-12-22T22:56:01.000Z",
+      "collectedAt": "2026-12-22T22:56:05.760Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Runbooks and operational documentation frequently drift from actual CI/CD and infrastructure configuration, causing compliance failures and outdated incident response procedures.",
+        "affectedRole": "DevOps Engineer",
+        "buyerRole": "Head of Platform Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual auditing of markdown files against CI workflows or ignored documentation",
+        "topic": "devops compliance automation",
+        "consultingAngle": "Audit and modernize enterprise documentation-as-code strategies to ensure automated sync with infrastructure state.",
+        "productIdea": "A CI/CD linter that validates markdown runbook content against actual repository infrastructure and workflow configuration files.",
+        "targetPrice": "$150-$400/mo",
+        "confidence": 0.8
+      },
+      "score": 57
     },
     {
       "id": "hn-51002942",
@@ -5748,31 +5884,6 @@
       "score": 55
     },
     {
-      "id": "hn-50798228",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50798228",
-      "title": "Ask HN: How do you give coding agent memory accross session",
-      "excerpt": "Ask HN: How do you give coding agent memory accross session",
-      "postedAt": "2026-12-07T17:59:26.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "groq/openai/gpt-oss-20b",
-      "analysis": {
-        "problemSummary": "Need persistent memory for coding AI agents across sessions.",
-        "affectedRole": "AI engineer",
-        "buyerRole": "CTO",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "none",
-        "topic": "ai agent memory",
-        "consultingAngle": "Design architecture for persistent memory in AI coding assistants.",
-        "confidence": 0.6
-      },
-      "score": 51
-    },
-    {
       "id": "gh-6865731329",
       "source": "github",
       "sourceDetail": "github.com/BWBama85/ai-dev-baseline",
@@ -5873,31 +5984,6 @@
       "score": 46
     },
     {
-      "id": "hn-50801102",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50801102",
-      "title": "Wazza OS – Talk to your agents. Watch them work in real apps (Linux)",
-      "excerpt": "Wazza OS is a Linux app that gives AI agents a computer of their own: a virtual machine with real apps in it. Excel and Google Sheets, Gmail and Teams, VSCodium, Blender, and any Linux app that runs on Ubuntu. • Parallel work: each agent in an app has its own tab, window, mouse and keyboard. •…",
-      "postedAt": "2026-12-07T21:47:51.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Organizations need secure, sandbox-ready environments for AI agents to interact with desktop applications safely, avoiding manual data handling.",
-        "affectedRole": "Automation Engineer",
-        "buyerRole": "Head of IT Operations",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "Manual AI prompting",
-        "topic": "ai agent infrastructure",
-        "consultingAngle": "Develop secure sandboxed environments for autonomous AI agents in enterprise workflows.",
-        "confidence": 0.75
-      },
-      "score": 46
-    },
-    {
       "id": "hn-50847563",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -5923,231 +6009,6 @@
         "confidence": 0.7
       },
       "score": 45
-    },
-    {
-      "id": "hn-51005068",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51005068",
-      "title": "Ask HN: What is your proudest build in 2026",
-      "excerpt": "Hey HNers, As we are approaching the end of 2026, let's celebrate what we have built and shipped over the last 12 months. My proudest built is a jobfitworks.com It is a tool that I built to scratch my itch during my job search. I am proud of it because it satisfyingly scratched that itch for me.…",
-      "postedAt": "2026-12-22T11:26:42.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Hey HNers, As we are approaching the end of 2026, let's celebrate what we have built and shipped over the last 12 months. My proudest built is a jobfitworks.com It is a tool that I built to scratch my itch during my job search. I am proud of it because it satisfyingly scratched that itch for me.…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51004879",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51004879",
-      "title": "Ask HN: How to review code before merge?",
-      "excerpt": "Do you use tools like CodeRabbit or Greptile? Is there any skill which can do this with Codex or Claude sub? I'm searching something works with these !!!",
-      "postedAt": "2026-12-22T11:07:46.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Do you use tools like CodeRabbit or Greptile? Is there any skill which can do this with Codex or Claude sub? I'm searching something works with these !!!",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51004152",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51004152",
-      "title": "Astra Refuses to Write Code",
-      "excerpt": "This is my fourth month developing MARK, my SAT solver, with ChatGPT, DS and GIN. Today, I had an idea about approaching the problem of polynomial time from a different perspective. We worked through the mathematics, wrote experimental code, and ran preliminary tests. I uploaded the working code…",
-      "postedAt": "2026-12-22T09:46:26.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "This is my fourth month developing MARK, my SAT solver, with ChatGPT, DS and GIN. Today, I had an idea about approaching the problem of polynomial time from a different perspective. We worked through the mathematics, wrote experimental code, and ran preliminary tests. I uploaded the working code…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51004044",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51004044",
-      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-      "excerpt": "Just to filter AI-related discussions off and go back to the variety we used to enjoy on this site.",
-      "postedAt": "2026-12-22T09:36:14.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Just to filter AI-related discussions off and go back to the variety we used to enjoy on this site.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51002983",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51002983",
-      "title": "I'm canceling my Anthropic Max subscription",
-      "excerpt": "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer contribute to its revenue.",
-      "postedAt": "2026-12-22T07:34:38.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer contribute to its revenue.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51002971",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51002971",
-      "title": "Ask HN: What will you use going forward for agentic coding?",
-      "excerpt": "With all of the news about the various things Anthropic is doing to drive people away, where do you plan to go now if moving away from the Anthropic models? I know many will move to Codex, but I'm curious, for people who don't like either at this point, where are you going?",
-      "postedAt": "2026-12-22T07:33:00.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "With all of the news about the various things Anthropic is doing to drive people away, where do you plan to go now if moving away from the Anthropic models? I know many will move to Codex, but I'm curious, for people who don't like either at this point, where are you going?",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51002896",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51002896",
-      "title": "Ask HN: Where did you move to from Claude Code",
-      "excerpt": "For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What harness do you use?…",
-      "postedAt": "2026-12-22T07:21:28.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "For the past year I’ve been paying Anthropic for a max subscription, and was very happy with the results. With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What harness do you use?…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51002839",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51002839",
-      "title": "My Instagram tech blog with over 60k followers was taken down by Meta",
-      "excerpt": "i had my instagram account for over 10 years. for the last two, i posted about software dev workflows and made jokes about working in tech. the account was @vlada.asana and maybe you’ve seen one of my memes too. in the last six months, it finally started taking off. brands started paying to make…",
-      "postedAt": "2026-12-22T07:12:49.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "i had my instagram account for over 10 years. for the last two, i posted about software dev workflows and made jokes about working in tech. the account was @vlada.asana and maybe you’ve seen one of my memes too. in the last six months, it finally started taking off. brands started paying to make…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51002170",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51002170",
-      "title": "Ask HN: Does Levent Alpoge not have un-guardrailed Claude?",
-      "excerpt": "https:&#x2F;&#x2F;x.com&#x2F;__alpoge__&#x2F;status&#x2F;2134034224642773475?1 Why is Alpöge running into safeguards?",
-      "postedAt": "2026-12-22T05:25:52.000Z",
-      "collectedAt": "2026-12-22T13:51:06.506Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "https:&#x2F;&#x2F;x.com&#x2F;__alpoge__&#x2F;status&#x2F;2134034224642773475?1 Why is Alpöge running into safeguards?",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
