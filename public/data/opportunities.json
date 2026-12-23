@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T13:33:59.084Z",
-  "itemCount": 213,
+  "generatedAt": "2026-12-23T22:48:36.320Z",
+  "itemCount": 203,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -2531,6 +2531,44 @@
       "score": 82
     },
     {
+      "id": "reg-kev-CVE-2026-156442",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+      "title": "CISA KEV Mandate: Quantum CatDV (CVE-2026-156442) due 2026-12-26",
+      "excerpt": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability. Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application…",
+      "postedAt": "2026-12-23T00:00:00.000Z",
+      "collectedAt": "2026-12-23T22:48:36.320Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must remediate Quantum CatDV SQL injection vulnerability and document BOD 26-04 compliance before the CISA KEV deadline.",
+        "affectedRole": "Security Operations / IT Administrator",
+        "buyerRole": "CISO / VP of Information Security",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual asset exposure checks, vendor patching, and spreadsheet-based compliance tracking.",
+        "topic": "kev compliance",
+        "consultingAngle": "Offer rapid CISA KEV remediation, BOD 26-04 risk prioritization, and forensics triage readiness audits.",
+        "productIdea": "Automated CISA KEV asset exposure scanner and BOD 26-04 compliance reporting dashboard.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.88
+      },
+      "score": 81,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io $20/asset/mo (~$240/asset/yr), Qualys VMDR $2,500/yr, Rapid7 InsightVM $2,000/yr, Kenna Security custom >$10k/yr, Axonius $30/asset/mo, Open‑source GitHub scanners free.",
+        "pricingCliffGap": "Most vendors lock KEV enrichment behind enterprise tiers >$2,000/mo and lack built‑in BOD 26‑04 compliance dashboards, forcing manual reporting.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-23T22:48:36.320Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=50891739",
+          "https://github.com/kvmukilan/ics-supply-chain-scanner",
+          "https://github.com/alexmontejodeluna/vuln-risk-prioritizer"
+        ]
+      }
+    },
+    {
       "id": "hn-50987275",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -2951,6 +2989,111 @@
       "score": 81
     },
     {
+      "id": "reg-kev-CVE-2026-156441",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156441",
+      "title": "CISA KEV Mandate: Quantum CatDV (CVE-2026-156441) due 2026-12-26",
+      "excerpt": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability. Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the…",
+      "postedAt": "2026-12-23T00:00:00.000Z",
+      "collectedAt": "2026-12-23T22:48:36.320Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must identify exposed Quantum CatDV servers and prove BOD 26-04 compliance before the CISA KEV deadline.",
+        "affectedRole": "IT Security Manager",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual asset inventory checks and vendor patch tracking",
+        "topic": "security compliance",
+        "consultingAngle": "CISA BOD 26-04 vulnerability triage, exposure assessment, and remediation auditing services.",
+        "productIdea": "Automated CISA KEV asset exposure scanner and BOD 26-04 compliance tracker.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 80,
+      "marketRealityCheck": {
+        "existingCompetitors": "Kexa.io (free core, Premium UI/AI $199 / mo), Qualys VMDR (~$2,000 / mo), Tenable.io (~$2,200 / mo), Rapid7 InsightVM (~$2,500 / mo), ward (open‑source free)",
+        "pricingCliffGap": "Enterprise‑grade scanners lock CISA KEV + BOD 26‑04 reporting behind $2k+/mo tiers; Kexa’s free tier lacks automated multi‑entity sync and audit‑ready reporting",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-23T22:48:36.320Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=45438318",
+          "https://news.ycombinator.com/item?id=45525554",
+          "https://news.ycombinator.com/item?id=43844665",
+          "https://news.ycombinator.com/item?id=45590894"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-125615",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615",
+      "title": "CISA KEV Mandate: Six Apart Movable Type (CVE-2026-125615) due 2026-12-26",
+      "excerpt": "Six Apart Movable Type OS Command Injection Vulnerability. Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request. Required action…",
+      "postedAt": "2026-12-23T00:00:00.000Z",
+      "collectedAt": "2026-12-23T22:48:36.320Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must detect vulnerable Six Apart Movable Type instances and document BOD 26-04 remediation before the deadline.",
+        "affectedRole": "IT Security Manager",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual asset inventory checks and vendor patch tracking",
+        "topic": "security compliance",
+        "consultingAngle": "CISA BOD 26-04 vulnerability triage, exposure assessment, and remediation auditing services.",
+        "productIdea": "Automated CISA KEV asset exposure scanner and BOD 26-04 compliance tracker.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 80,
+      "marketRealityCheck": {
+        "existingCompetitors": "Qualys VM, Tenable.io, Rapid7 InsightVM, Vanta, Secureframe, Kexa.io (free/paid), ward (open‑source)",
+        "pricingCliffGap": "Multi‑entity sync & compliance reporting locked at $2,000+/mo enterprise tiers; Kexa.io premium UI starts ~ $99/mo but lacks BOD‑26‑04 specific tracker",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-23T22:48:36.320Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=45438318",
+          "https://news.ycombinator.com/item?id=45525554",
+          "https://news.ycombinator.com/item?id=43844665",
+          "https://news.ycombinator.com/item?id=45590894"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-144980",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144980",
+      "title": "CISA KEV Mandate: Six Apart Movable Type (CVE-2026-144980) due 2026-12-26",
+      "excerpt": "Six Apart Movable Type Observable Discrepancy Vulnerability. Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints. Required action: Apply mitigations in…",
+      "postedAt": "2026-12-23T00:00:00.000Z",
+      "collectedAt": "2026-12-23T22:48:36.320Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must locate exposed Movable Type Data APIs and verify BOD 26-04 compliance before the CISA KEV deadline.",
+        "affectedRole": "IT Security Manager",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual asset inventory checks and vendor patch tracking",
+        "topic": "security compliance",
+        "consultingAngle": "CISA BOD 26-04 vulnerability triage, exposure assessment, and remediation auditing services.",
+        "productIdea": "Automated CISA KEV asset exposure scanner and BOD 26-04 compliance tracker.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 80
+    },
+    {
       "id": "reg-kev-CVE-2025-29927",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -3367,30 +3510,6 @@
       "score": 79
     },
     {
-      "id": "opp-029",
-      "source": "github",
-      "sourceDetail": "github.com/dependabot/dependabot-core",
-      "url": "https://github.com/dependabot/dependabot-core/issues/10872",
-      "title": "Security teams drowning in 3,000+ unreachability-unchecked container CVE alerts",
-      "excerpt": "Wiz and Trivy flag 400 Critical/High CVEs per service every week, 90% of which sit in unused OS packages or unreachable code paths. Engineers ignore the backlog until compliance freezes deploys.",
-      "postedAt": "2026-12-02T14:50:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "AppSec and platform teams suffer alert fatigue from thousands of container vulnerability findings that lack runtime reachability context, causing deploy freezes.",
-        "affectedRole": "Application Security Engineer",
-        "buyerRole": "CISO / VP of Engineering",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 4,
-        "budgetSignal": "explicit",
-        "existingWorkaround": "Manually filing Jira exception waivers every 30 days to unblock release pipelines.",
-        "topic": "DevSecOps & CI Bottlenecks",
-        "consultingAngle": "Migrate workloads to minimal distroless/Chainguard base images and wire VEX/runtime reachability filtering into Jira triage.",
-        "confidence": 0.87
-      },
-      "score": 78
-    },
-    {
       "id": "eco-community-n8n-io-337620",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -3615,33 +3734,6 @@
         "productIdea": "An AI gateway proxy that enforces granular usage quotas and cost-tracking per team/department.",
         "targetPrice": "$199-$499/mo",
         "confidence": 0.95
-      },
-      "score": 74
-    },
-    {
-      "id": "eco-discuss-frappe-io-166158",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/how-to-prevent-cash-account-balance-from-going-negative-in-erpnext-16/166158",
-      "title": "How to Prevent Cash Account Balance from Going Negative in ERPNext 16?",
-      "excerpt": "Hello everyone, I’m using ERPNext 16 and I have a question regarding cash account balances. Currently, ERPNext allows users to submit purchase invoices and payment entries even when the available cash balance is insufficient. This can result in a negative balance in the cash account. For example…",
-      "postedAt": "2026-12-02T15:26:12.371Z",
-      "collectedAt": "2026-12-09T07:47:02.914Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Requirement to enforce cash account balance validation to prevent negative balances before transaction submission.",
-        "affectedRole": "Accountant",
-        "buyerRole": "CFO",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "manual review of account balances",
-        "topic": "financial control automation",
-        "consultingAngle": "Building custom accounting validation scripts for ERPNext to ensure financial integrity.",
-        "productIdea": "ERPNext plugin to enforce hard validation on account balances before payment entry submission.",
-        "targetPrice": "$50-$150/mo",
-        "confidence": 0.9
       },
       "score": 74
     },
@@ -4911,33 +5003,6 @@
       "score": 65
     },
     {
-      "id": "eco-community-n8n-io-334608",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/handing-an-n8n-workflow-to-a-client-what-breaks-after-import/334608",
-      "title": "Handing an n8n workflow to a client: what breaks after import",
-      "excerpt": "Export, client imports, done. That’s what I thought the first time. Then nothing ran. Here’s what doesn’t come along with the workflow JSON, and what I do about each one now. Credentials. The export only has the credential name and id, no secrets, which is right. The client has to create their own…",
-      "postedAt": "2026-12-08T21:05:08.162Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "Exporting and importing n8n workflows to client instances causes silent failures due to missing credentials, inactive schedules, and broken webhook URLs.",
-        "affectedRole": "Automation Engineer",
-        "buyerRole": "Agency Owner",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual handover runbooks and live calls with clients to re-bind credentials and URLs",
-        "topic": "workflow deployment",
-        "consultingAngle": "Sell standardized n8n CI/CD and client handoff retainers for automation agencies.",
-        "productIdea": "Automated n8n workflow handoff tool that validates credentials, rewrites webhooks, and activates schedules.",
-        "targetPrice": "$79-$249/mo",
-        "confidence": 0.85
-      },
-      "score": 65
-    },
-    {
       "id": "gh-7217353991",
       "source": "github",
       "sourceDetail": "github.com/aigengame/skills",
@@ -5365,60 +5430,6 @@
         "consultingAngle": "Help studios optimize rendering pipelines and background process management to reduce downtime and hardware costs.",
         "productIdea": "SaaS agent that manages local proxy/cache limits and prioritizes foreground editor resources across workstations.",
         "targetPrice": "$99-$299/mo",
-        "confidence": 0.8
-      },
-      "score": 64
-    },
-    {
-      "id": "eco-community-n8n-io-334578",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/shopify-order-xero-invoice-no-duplicates-in-my-tests-and-a-stop-when-the-totals-dont-add-up/334578",
-      "title": "Shopify order → Xero invoice: no duplicates in my tests, and a stop when the totals don't add up",
-      "excerpt": "Testing both guards together proves the pair works, but it leaves each guard unproven on its own. Run the same order three times with only the lookup active, then only the key active, so a failure in one guard shows up before a real order depends on it. Log which guard stopped each duplicate, loo...",
-      "postedAt": "2026-12-08T16:56:09.018Z",
-      "collectedAt": "2026-12-09T07:47:02.914Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Need for robust middleware validation (duplicate prevention and data integrity) in Shopify-to-Xero order syncing integrations.",
-        "affectedRole": "E-commerce Manager",
-        "buyerRole": "Operations Manager",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "manual reconciliation",
-        "topic": "ecommerce accounting sync",
-        "consultingAngle": "Building reliable, audit-ready middleware for high-volume ecommerce-to-ERP integrations.",
-        "productIdea": "Middleware service that provides transactional consistency and duplicate prevention for Shopify-Xero accounting syncing.",
-        "targetPrice": "$150-$400/mo",
-        "confidence": 0.8
-      },
-      "score": 64
-    },
-    {
-      "id": "hn-50808922",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50808922",
-      "title": "Asked coding agents to record the problems while working, they recorded nothing",
-      "excerpt": "I have had a lot of success with this. I think it all depends on setting up a solid plan or spec as well as giving the agent the output to its work. If its totally reliant on you checking things manually for every change or update, there is going to be a disconnect. Just like the old times, good…",
-      "postedAt": "2026-12-08T14:38:03.000Z",
-      "collectedAt": "2026-12-08T18:59:43.167Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Engineering teams lack reliable, automated workflows to transition AI-detected bug reports into validated, branch-ready pull requests.",
-        "affectedRole": "Software Engineer",
-        "buyerRole": "CTO",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual triage of AI suggestions, custom shell scripts, and manual validation loops.",
-        "topic": "automated devops",
-        "consultingAngle": "Implementing AI-driven remediation pipelines and automated PR validation strategies.",
-        "productIdea": "CI/CD integration that converts AI bug reports into reproducible tests and submitted PRs.",
-        "targetPrice": "$299-$499/mo",
         "confidence": 0.8
       },
       "score": 64
@@ -5962,231 +5973,6 @@
         "confidence": 0.7
       },
       "score": 45
-    },
-    {
-      "id": "gh-7217360650",
-      "source": "github",
-      "sourceDetail": "github.com/Jarrel-web/JobTracker",
-      "url": "https://github.com/Jarrel-web/JobTracker/issues/81",
-      "title": "[T01.05] Seed synthetic data and mock LLM; run bounded real inference tests",
-      "excerpt": "**Planned milestone:** M6 Release candidate **Category:** task, area:testing, priority:P0 **Parent work package:** #10 ## Objective Seed synthetic data and mock LLM; run bounded real inference tests. **PRD work package:** T01 — Quality engineering **Milestone:** M6 Release candidate…",
-      "postedAt": "2026-12-23T13:34:16.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "**Planned milestone:** M6 Release candidate **Category:** task, area:testing, priority:P0 **Parent work package:** #10 ## Objective Seed synthetic data and mock LLM; run bounded real inference tests. **PRD work package:** T01 — Quality engineering **Milestone:** M6 Release candidate…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "gh-7217357538",
-      "source": "github",
-      "sourceDetail": "github.com/Jarrel-web/JobTracker",
-      "url": "https://github.com/Jarrel-web/JobTracker/issues/80",
-      "title": "[T01.02] Testcontainers PostgreSQL and SQS emulator integration tests",
-      "excerpt": "**Planned milestone:** M6 Release candidate **Category:** task, area:testing, priority:P0 **Parent work package:** #10 ## Objective Testcontainers PostgreSQL and SQS emulator integration tests. **PRD work package:** T01 — Quality engineering **Milestone:** M6 Release candidate **Prerequisites:**…",
-      "postedAt": "2026-12-23T13:34:09.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "**Planned milestone:** M6 Release candidate **Category:** task, area:testing, priority:P0 **Parent work package:** #10 ## Objective Testcontainers PostgreSQL and SQS emulator integration tests. **PRD work package:** T01 — Quality engineering **Milestone:** M6 Release candidate **Prerequisites:**…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "gh-7217356194",
-      "source": "github",
-      "sourceDetail": "github.com/nikhilsoman/synlynk",
-      "url": "https://github.com/nikhilsoman/synlynk/issues/6123",
-      "title": "[Onboarding] Collaborator join yields no synced state.db: choose sync model",
-      "excerpt": "## Summary A collaborator who clones and runs synlynk join gets no usable central state: their state.db has none of the workspace's goals, stories, decisions or roles. The first real lane dispatch on ceeborg (#6107) failed with preflight failed: no linked GOVERNS goal (dry-run passed, real run…",
-      "postedAt": "2026-12-23T13:34:06.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "## Summary A collaborator who clones and runs synlynk join gets no usable central state: their state.db has none of the workspace's goals, stories, decisions or roles. The first real lane dispatch on ceeborg (#6107) failed with preflight failed: no linked GOVERNS goal (dry-run passed, real run…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "gh-7217355852",
-      "source": "github",
-      "sourceDetail": "github.com/Jarrel-web/JobTracker",
-      "url": "https://github.com/Jarrel-web/JobTracker/issues/79",
-      "title": "[T01.01] JUnit/Mockito, Pytest, Vitest unit suites",
-      "excerpt": "**Planned milestone:** M6 Release candidate **Category:** task, area:testing, priority:P0 **Parent work package:** #10 ## Objective JUnit/Mockito, Pytest, Vitest unit suites. **PRD work package:** T01 — Quality engineering **Milestone:** M6 Release candidate **Prerequisites:** See parent work…",
-      "postedAt": "2026-12-23T13:34:05.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "**Planned milestone:** M6 Release candidate **Category:** task, area:testing, priority:P0 **Parent work package:** #10 ## Objective JUnit/Mockito, Pytest, Vitest unit suites. **PRD work package:** T01 — Quality engineering **Milestone:** M6 Release candidate **Prerequisites:** See parent work…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51020318",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=51020318",
-      "title": "New York governor vetoes threat to the open web",
-      "excerpt": "Many people have a page for that on their personal website&#x2F;blog. I also have a list of other blogs I follow, it is very little effort. I just manually add a few <li>s every now and then.",
-      "postedAt": "2026-12-23T08:53:58.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Many people have a page for that on their personal website&#x2F;blog. I also have a list of other blogs I follow, it is very little effort. I just manually add a few <li>s every now and then.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51020187",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=51020187",
-      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
-      "excerpt": "Then they shouldn't have lent their name and credibility to it. They should have refused and&#x2F;or negotiated. AFAICT, OpenAI wasn't a client. OpenAI had asked them to investigate an incident; investigators in real litigation related contexts often have set hard boundaries and rules of…",
-      "postedAt": "2026-12-23T08:37:08.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Then they shouldn't have lent their name and credibility to it. They should have refused and&#x2F;or negotiated. AFAICT, OpenAI wasn't a client. OpenAI had asked them to investigate an incident; investigators in real litigation related contexts often have set hard boundaries and rules of…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51018544",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=51018544",
-      "title": "Ask HN: Are you going to stop using Claude at work?",
-      "excerpt": "Yes, if I can help it. Those decisions are made two levels above, and the planned direction until this week seemed to be dropping a certain provider that allowed for a wide choice of inference models, including many open weight ones, and keeping only the Claude Enterprise, since the provider was…",
-      "postedAt": "2026-12-23T04:56:48.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Yes, if I can help it. Those decisions are made two levels above, and the planned direction until this week seemed to be dropping a certain provider that allowed for a wide choice of inference models, including many open weight ones, and keeping only the Claude Enterprise, since the provider was…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51018155",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=51018155",
-      "title": "Christianity as an alignment technology",
-      "excerpt": "> You are really attacking parallel arguments that I never made and never presented and checkmating me in your head. You are the one who literally started with this beyond absurd statement: >Just the proposition itself is so bizarre it isn't even worth considering. I think treating artificial…",
-      "postedAt": "2026-12-23T03:56:25.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "> You are really attacking parallel arguments that I never made and never presented and checkmating me in your head. You are the one who literally started with this beyond absurd statement: >Just the proposition itself is so bizarre it isn't even worth considering. I think treating artificial…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51016880",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=51016880",
-      "title": "Ask HN: Best book you read in 2026?",
-      "excerpt": "I'm re-reading Georges Perec's Life a User's Manual slowly in French, having read it 35+ years ago in English. (But it was great in translation as well.) Every chapter takes place in a different location in a Paris apartment building at a single moment in time, telling a few interlocking stories…",
-      "postedAt": "2026-12-23T01:15:45.000Z",
-      "collectedAt": "2026-12-23T13:33:59.084Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I'm re-reading Georges Perec's Life a User's Manual slowly in French, having read it 35+ years ago in English. (But it was great in translation as well.) Every chapter takes place in a different location in a Paris apartment building at a single moment in time, telling a few interlocking stories…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
