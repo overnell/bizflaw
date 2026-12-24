@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T13:40:20.632Z",
-  "itemCount": 198,
+  "generatedAt": "2026-12-24T22:44:18.523Z",
+  "itemCount": 197,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -4196,6 +4196,33 @@
       "score": 72
     },
     {
+      "id": "hn-51042375",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51042375",
+      "title": "Ask HN: What AI provider lets you do security work?",
+      "excerpt": "I've written a (soon to be open source) library and I want to review some critical parts using AI. Neither Astra&#x2F;Fable will accept the work. I can skirt around their refusal to some extent with dumb tricks like asking them things like, “implement a version without any security issues” and…",
+      "postedAt": "2026-12-24T20:26:45.000Z",
+      "collectedAt": "2026-12-24T22:44:18.523Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Security researchers and developers cannot use mainstream LLMs for code auditing due to restrictive guardrails flagging legitimate security analysis as 'harmful'.",
+        "affectedRole": "Security Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Prompt engineering hacks or custom-hosted open-source models with high infrastructure maintenance costs",
+        "topic": "ai code security",
+        "consultingAngle": "Configure and audit private, air-gapped LLM deployments for dev teams that need un-censored code security analysis.",
+        "productIdea": "An IDE-integrated secure LLM gateway with specialized, un-restricted prompts for vulnerability scanning and code audit tasks.",
+        "targetPrice": "$199-$399/mo",
+        "confidence": 0.75
+      },
+      "score": 71
+    },
+    {
       "id": "gh-7217348951",
       "source": "github",
       "sourceDetail": "github.com/masoudghanbarii/spiral",
@@ -4380,6 +4407,33 @@
         "consultingAngle": "Automate ledger entry processes and document validation for accounting firms.",
         "productIdea": "API-first financial statement parser with deterministic validation for high-accuracy ledger data.",
         "targetPrice": "$149-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 66
+    },
+    {
+      "id": "eco-community-n8n-io-338528",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/5-zero-antibot-n8n-v2-workflows-for-b2b-lead-enrichment-ats-hiring-signals-shopify-audits-n8n-cloud-ready/338528",
+      "title": "5 Zero-Antibot n8n v2 Workflows for B2B Lead Enrichment, ATS Hiring Signals & Shopify Audits (n8n Cloud Ready)",
+      "excerpt": "Spot on about both $env breaking on n8n Cloud and skipping headless browsers whenever public JSON endpoints exist. For the ATS hiring-signals workflow in particular, one subtle gotcha when diffing daily runs across Greenhouse, Lever, and Ashby: if a single company's endpoint times out or returns ...",
+      "postedAt": "2026-12-20T04:22:48.055Z",
+      "collectedAt": "2026-12-24T22:44:18.523Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Recruiting and Ops teams struggle with flaky APIs and timeouts when syncing data across Greenhouse, Lever, and Ashby for lead and candidate tracking.",
+        "affectedRole": "Revenue Operations Manager",
+        "buyerRole": "Head of People Operations",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual CSV exports or fragile self-hosted n8n/Zapier scripts that frequently break",
+        "topic": "recruitment data sync",
+        "consultingAngle": "Build resilient, fault-tolerant middleware for ATS-to-CRM pipelines to ensure 100% data fidelity for recruiting metrics.",
+        "productIdea": "An ATS middleware API that standardizes Greenhouse/Lever/Ashby data with built-in retry logic and anti-bot mitigation.",
+        "targetPrice": "$299-$499/mo",
         "confidence": 0.9
       },
       "score": 66
@@ -4871,60 +4925,6 @@
       "score": 65
     },
     {
-      "id": "eco-community-n8n-io-334973",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/how-are-you-handling-duplicate-webhook-deliveries-in-production-stripe-telegram-form-retries-creating-double-records/334973",
-      "title": "How are you handling duplicate webhook deliveries in production? (Stripe / Telegram / form retries creating double records)",
-      "excerpt": "Describe the problem/error/question Something I keep running into on client workflows: the same webhook arrives twice. Stripe, Telegram and most form tools retry when they don’t get a response fast enough, so a slow execution or a short network blip turns one event into two contacts, two bookings…",
-      "postedAt": "2026-12-09T17:21:19.922Z",
-      "collectedAt": "2026-12-15T07:54:08.794Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "Automation teams face duplicate contacts, bookings, and invoices when Stripe, Telegram, and form webhooks retry.",
-        "affectedRole": "Automation Engineer",
-        "buyerRole": "VP of Operations",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Custom Postgres unique constraint table with manual payload hashing",
-        "topic": "webhook idempotency",
-        "consultingAngle": "Audit and harden client automation workflows against duplicate webhook retries and race conditions.",
-        "productIdea": "Managed webhook idempotency proxy that deduplicates retries, acknowledges fast, and buffers payloads.",
-        "targetPrice": "$49-$199/mo",
-        "confidence": 0.85
-      },
-      "score": 65
-    },
-    {
-      "id": "eco-community-n8n-io-334826",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/best-practices-for-ai-agent-workflows-in-n8n-approvals-error-handling-and-testing-in-production/334826",
-      "title": "Best practices for AI Agent workflows in n8n: approvals, error handling and testing in production?",
-      "excerpt": "Hi everyone, I’m building AI agent workflows in n8n for business processes (document handling, support triage, internal requests), and I’d like to learn how others run them in production. The agent part works well in testing, but I want to be sure it stays reliable and safe once real data flows…",
-      "postedAt": "2026-12-09T14:53:05.212Z",
-      "collectedAt": "2026-12-14T08:17:46.514Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
-      "analysis": {
-        "problemSummary": "Teams struggle to safely run AI agent workflows in production with reliable human approvals, error handling, and testing.",
-        "affectedRole": "Automation Engineer",
-        "buyerRole": "Head of Operations",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Custom Slack/Gmail wait nodes and separate error workflows",
-        "topic": "ai agent governance",
-        "consultingAngle": "Implement production-grade AI agent guardrails, approval gates, and dead-letter queues.",
-        "productIdea": "Standalone human-in-the-loop approval, testing, and guardrail layer for n8n AI agents.",
-        "targetPrice": "$99-$299/mo",
-        "confidence": 0.85
-      },
-      "score": 65
-    },
-    {
       "id": "hn-51031898",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -5325,33 +5325,6 @@
         "consultingAngle": "Building automated inbound lead filtering and CRM hygiene workflows for marketing teams.",
         "productIdea": "Managed API that filters human-written cold outreach and SEO solicitations from enterprise contact forms.",
         "targetPrice": "$49-$199/mo",
-        "confidence": 0.9
-      },
-      "score": 59
-    },
-    {
-      "id": "eco-community-n8n-io-334816",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/shopify-orders-to-quickbooks-online-without-duplicates-pattern-i-use-for-client-syncs/334816",
-      "title": "Shopify orders to QuickBooks Online without duplicates (pattern I use for client syncs)",
-      "excerpt": "...r client order syncs, shared in case it helps someone. The problem: Shopify retries webhooks, so the same order can reach n8n two or three times, and QuickBooks ends up with duplicate invoices. The flow: Webhook node receives the Shopify order. Look up the order ID in a small \"processed\" table…",
-      "postedAt": "2026-12-09T14:51:17.710Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Webhook duplication in Shopify-to-QuickBooks sync leads to duplicate invoices, requiring an external idempotency layer.",
-        "affectedRole": "Operations Manager",
-        "buyerRole": "IT Director",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Custom Postgres/Airtable deduplication table",
-        "topic": "ecommerce integration",
-        "consultingAngle": "Setting up robust, idempotent middleware for Shopify accounting integrations.",
-        "productIdea": "Idempotent middleware service that prevents duplicate transactions in accounting platforms for ecommerce webhooks.",
-        "targetPrice": "$49-$99/mo",
         "confidence": 0.9
       },
       "score": 59
