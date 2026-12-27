@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T12:59:53.543Z",
-  "itemCount": 197,
+  "generatedAt": "2026-12-27T22:04:35.543Z",
+  "itemCount": 196,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -4215,33 +4215,6 @@
         "existingWorkaround": "Manual reconciliation",
         "topic": "financial automation",
         "consultingAngle": "Optimize and automate financial reconciliation workflows for payment systems.",
-        "confidence": 0.8
-      },
-      "score": 72
-    },
-    {
-      "id": "eco-discuss-frappe-io-166232",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · Frappe / ERPNext",
-      "url": "https://discuss.frappe.io/t/pan-aadhaar-linkage-and-tds-compliance-for-individuals/166232",
-      "title": "PAN-Aadhaar linkage and TDS compliance for individuals",
-      "excerpt": "...e Supplier whose PAN-Aadhaar status is Not Linked, and switch it back when they link. The invoice then deducts at the higher rate with no manual rate edits. A simple check at onboarding: keep a Supplier custom field or the PAN record's status as the place the accounts team looks, and review it…",
-      "postedAt": "2026-12-06T16:18:05.299Z",
-      "collectedAt": "2026-12-09T07:47:02.914Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Automated compliance check for PAN-Aadhaar linking status to adjust TDS rates dynamically on supplier invoices without manual overrides.",
-        "affectedRole": "Accounts Payable Clerk",
-        "buyerRole": "Finance Controller",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "manual rate edits on every invoice",
-        "topic": "tax compliance automation",
-        "consultingAngle": "Implementing automated tax compliance workflows for ERPNext, reducing audit risk and manual accounting errors.",
-        "productIdea": "ERPNext plugin that syncs PAN-Aadhaar status and auto-adjusts TDS withholding rates on supplier invoices.",
-        "targetPrice": "$99-$299/mo",
         "confidence": 0.8
       },
       "score": 72
