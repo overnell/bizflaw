@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T16:16:49.679Z",
-  "itemCount": 205,
+  "generatedAt": "2026-12-29T01:44:46.515Z",
+  "itemCount": 212,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -158,6 +158,60 @@
       }
     },
     {
+      "id": "eco-community-n8n-io-340535",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/your-ai-agent-s-human-in-the-loop-is-an-illusion-4-hidden-architecture-flaws-wrecking-client-crms-and-our-35-node-zero-trust-governance-engine-in-n8n/340535",
+      "title": "Your AI Agent’s “Human-in-the-Loop” Is an Illusion - 4 Hidden Architecture Flaws Wrecking Client CRMs (And Our 35-Node Zero-Trust Governance Engine in n8n)",
+      "excerpt": "...< hash > over tenant_id:entity_id:proposed_tool ) so network timeouts never cause duplicate payouts or double CRM writes. Pure-JS SHA-256 Hash-Chain Audit Ledger ( Nodes 32–35 ): Chains every block ( block_index , prev_hash , thread_id , entity_id , decision , approver_id , timestamp ) into an…",
+      "postedAt": "2026-12-26T13:53:52.368Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "High-risk of duplicate CRM writes and financial transactions due to unmanaged network timeouts and lack of transactional state tracking.",
+        "affectedRole": "Systems Architect",
+        "buyerRole": "VP of Engineering",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Homegrown n8n workarounds",
+        "topic": "distributed systems",
+        "consultingAngle": "Designing idempotent architecture for enterprise integration platforms.",
+        "productIdea": "State-management engine for distributed integrations to prevent duplicate actions/writes.",
+        "targetPrice": "$500-$1000/mo",
+        "confidence": 0.9
+      },
+      "score": 98
+    },
+    {
+      "id": "eco-community-n8n-io-339887",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/how-to-test-an-n8n-ai-agent-or-workflow-before-go-live-5-failure-tests-ours-scored-94-100-and-still-failed/339887",
+      "title": "How to test an n8n AI agent or workflow before go-live: 5 failure tests (ours scored 94/100 and still failed)",
+      "excerpt": "...es, two things happen atomically: It appends an immutable TERMINAL_LOCK_OVERRIDDEN event (recording admin_id , timestamp , and reason_code ) onto the audit hash-chain, never deleting the original denial record. It issues a single-use, 10-minute scoped execution token for that exact order_id so…",
+      "postedAt": "2026-12-24T10:00:59.546Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of immutable audit trails for AI-driven business process decision-making in high-stakes CRM environments.",
+        "affectedRole": "Compliance Officer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Custom-built hash-chain logging",
+        "topic": "compliance audit",
+        "consultingAngle": "Implementing immutable audit trails for automated agent decision logs.",
+        "productIdea": "Immutable audit log middleware for enterprise AI workflows.",
+        "targetPrice": "$499-$999/mo",
+        "confidence": 0.9
+      },
+      "score": 98
+    },
+    {
       "id": "gh-7217141225",
       "source": "github",
       "sourceDetail": "github.com/SameMathCo/twinpencils-core",
@@ -192,6 +246,33 @@
           "https://github.com/HemanthKiranPolu/AWS-Based-Financial-Risk-Model-Automation"
         ]
       }
+    },
+    {
+      "id": "eco-community-n8n-io-339300",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/automated-eudr-traces-geojson-pre-flight-validator-in-n8n-pure-http-github-workflow-json/339300",
+      "title": "Automated EUDR TRACES GeoJSON Pre-Flight Validator in n8n (Pure HTTP + GitHub Workflow JSON)",
+      "excerpt": "...ototype, but I would move the hash log to Postgres once suppliers or volume grow. You want that record to survive workflow edits and give you a clean audit trail when a file is disputed. How many supplier files are you expecting each week?",
+      "postedAt": "2026-12-22T04:24:07.671Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Automating compliance validation and audit trails for EU Deforestation Regulation (EUDR) supply chain data.",
+        "affectedRole": "Compliance Officer",
+        "buyerRole": "Head of Operations",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual spreadsheet validation and email tracking",
+        "topic": "supply chain compliance",
+        "consultingAngle": "Implement automated EUDR compliance monitoring and audit reporting systems for manufacturing and logistics firms.",
+        "productIdea": "Compliance SaaS for EUDR GeoJSON validation, audit logging, and supply chain reporting.",
+        "targetPrice": "$299-$599/mo",
+        "confidence": 0.9
+      },
+      "score": 98
     },
     {
       "id": "reg-kev-CVE-2026-145459",
@@ -531,6 +612,33 @@
           "https://github.com/melillopietro/SentinelWP"
         ]
       }
+    },
+    {
+      "id": "hn-51091609",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51091609",
+      "title": "Ask HN: Which Microsoft product is the hardest to replace?",
+      "excerpt": "We are planning to move away from Microsoft. Below are some products that we currently use Outlook &#x2F; Exchange, Teams, SharePoint, OneDrive, Excel, Active Directory &#x2F; Entra ID, Azure, Dynamics 365 which product do you think would be the most difficult to replace?",
+      "postedAt": "2026-12-28T18:10:49.000Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Organizations struggle to exit Microsoft ecosystem (AD, Azure, Teams) due to deep architectural lock-in, making migration expensive and risky.",
+        "affectedRole": "CTO",
+        "buyerRole": "CIO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual migration projects, consulting services",
+        "topic": "cloud migration",
+        "consultingAngle": "Offer migration strategy, risk assessment, and technical transition mapping for departing the Microsoft stack.",
+        "productIdea": "Migration analysis tool that audits Microsoft dependency mapping to scope exit costs and technical blockers.",
+        "targetPrice": "$2000-$5000/mo",
+        "confidence": 0.8
+      },
+      "score": 96
     },
     {
       "id": "opp-001",
@@ -1132,6 +1240,33 @@
           "https://github.com/sconsurveys12345/Total-Station-Survey-Company-In-Marathahalli--SCONSURVYES"
         ]
       }
+    },
+    {
+      "id": "reg-kev-CVE-2026-152654",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
+      "title": "CISA KEV Mandate: SonicWall SMA1000 Appliances (CVE-2026-152654) due 2026-12-31",
+      "excerpt": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability. SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to…",
+      "postedAt": "2026-12-28T00:00:00.000Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations must remediate a critical SonicWall SMA1000 auth bypass and complete BOD 26-04 forensics triage before 2026-12-31.",
+        "affectedRole": "IT Security Administrator",
+        "buyerRole": "CISO / VP of IT",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual appliance patching and ad-hoc SSH/REST API log review",
+        "topic": "vulnerability compliance",
+        "consultingAngle": "Sell rapid SonicWall SMA1000 patching, forensics triage, and BOD 26-04 compliance audit packages.",
+        "productIdea": "Automated CISA KEV and BOD 26-04 compliance scanner with appliance patch verification and forensics triage.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.92
+      },
+      "score": 88
     },
     {
       "id": "hn-51050610",
@@ -3724,6 +3859,33 @@
       "score": 74
     },
     {
+      "id": "eco-community-n8n-io-341551",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/client-approval-step-before-high-risk-nodes-how-are-you-doing-it/341551",
+      "title": "Client approval step before high-risk nodes — how are you doing it?",
+      "excerpt": "...t and continue only if it is still pending, unexpired, and the payload hash still matches. Otherwise stop with a distinct error and notify. Append an audit row per decision: who, when, which payload hash, decision, reason. That row is the handover artifact you can give the client at delivery.…",
+      "postedAt": "2026-12-28T13:38:21.617Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Absence of standardized human-in-the-loop approval and audit trails for high-risk automated business processes.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "COO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual email/Slack approval processes",
+        "topic": "process governance",
+        "consultingAngle": "Designing enterprise-grade risk management and approval workflows for automation.",
+        "productIdea": "Approval management layer for automation platforms with cryptographically signed audit trails.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 73
+    },
+    {
       "id": "gh-7279470574",
       "source": "github",
       "sourceDetail": "github.com/ourostack/desk",
@@ -3746,6 +3908,33 @@
         "consultingAngle": "CI/CD spend optimization and runner cost-governance advisory",
         "productIdea": "Budget-aware CI/CD runner controller that calculates real-time cost impact against remaining monthly allowances",
         "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 73
+    },
+    {
+      "id": "eco-community-n8n-io-339909",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/built-a-freight-carrier-pdf-invoice-auditor-in-n8n-ai-extraction-deterministic-js-rate-card-math/339909",
+      "title": "Built a Freight Carrier PDF Invoice Auditor in n8n (AI Extraction + Deterministic JS Rate-Card Math)",
+      "excerpt": "In JS carrier audits, float math on fractional fuel surcharges can trigger phantom $0.01 alerts. Running rate-card math in integer cents avoids that noise, and keeping r...",
+      "postedAt": "2026-12-24T10:03:36.503Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Inaccurate freight invoice auditing due to floating-point math errors and complex fuel surcharge rate card calculations.",
+        "affectedRole": "Logistics Coordinator",
+        "buyerRole": "Logistics Manager",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual Excel/spreadsheet audits",
+        "topic": "logistics audit",
+        "consultingAngle": "Building automated invoice reconciliation engines for freight carriers.",
+        "productIdea": "SaaS freight audit platform that normalizes carrier PDF invoices against contract rate cards.",
+        "targetPrice": "$299-$599/mo",
         "confidence": 0.85
       },
       "score": 73
@@ -4021,6 +4210,33 @@
       "score": 72
     },
     {
+      "id": "eco-community-n8n-io-339394",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/connecting-n8n-automation-to-an-ai-agent-management-platform/339394",
+      "title": "Connecting n8n Automation to an AI Agent Management Platform",
+      "excerpt": "...ng anything irreversible through an approval step before it executes. How are you handling the human-review handoff today? I'm talking to teams about audit trails and approvals for production agents. Happy to compare notes on a quick call if useful.",
+      "postedAt": "2026-12-22T10:21:32.638Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of standardized enterprise-grade human-in-the-loop approval workflows for automated AI agents.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "COO",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Ad-hoc email/Slack approval processes",
+        "topic": "business operations",
+        "consultingAngle": "Architect secure, auditable human-in-the-loop approval processes for enterprise AI deployment.",
+        "productIdea": "Approval gateway platform for AI agents providing audit trails, immutable logs, and human verification.",
+        "targetPrice": "$249-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 72
+    },
+    {
       "id": "eco-community-n8n-io-338610",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -4233,6 +4449,33 @@
         "confidence": 0.8
       },
       "score": 72
+    },
+    {
+      "id": "eco-community-n8n-io-340399",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/the-reminder-went-out-after-the-appointment-was-cancelled-recheck-state-before-every-scheduled-send/340399",
+      "title": "The reminder went out after the appointment was cancelled: recheck state before every scheduled send",
+      "excerpt": "...it can't go out mid-change, and log which field changed. Queue a fresh reminder with the new hash and a reference back to the old ID. That keeps the audit trail honest (one row = one message the customer actually received), and if the old version was already claimed for sending, the claim fails…",
+      "postedAt": "2026-12-25T19:56:52.059Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Race conditions in automated customer communication systems causing redundant or incorrect messages after status changes.",
+        "affectedRole": "CRM Admin",
+        "buyerRole": "Director of Customer Success",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual CRM cleanup",
+        "topic": "crm integration",
+        "consultingAngle": "Remediating complex state-management issues in CRM marketing automation.",
+        "productIdea": "Middleware that guarantees transactional atomicity for CRM-triggered communications.",
+        "targetPrice": "$250-$500/mo",
+        "confidence": 0.75
+      },
+      "score": 71
     },
     {
       "id": "hn-51042375",
@@ -4802,6 +5045,33 @@
       "score": 66
     },
     {
+      "id": "hn-51090202",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51090202",
+      "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+      "excerpt": "I applied for an engineering role and was sent a 90-minute HackerRank assessment that requires their Desktop App on macOS. Before you can even see a question, the app blocks you from continuing unless you grant: - Screen Recording - Accessibility - Full Disk Access On macOS, Full Disk Access isn't…",
+      "postedAt": "2026-12-28T16:44:20.000Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "HackerRank's desktop app requires excessive permissions (Full Disk Access) for coding assessments, creating security and compliance friction for applicants.",
+        "affectedRole": "Engineering Candidate",
+        "buyerRole": "Head of Engineering",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "none",
+        "existingWorkaround": "decline interview, use burner machine",
+        "topic": "security compliance",
+        "consultingAngle": "Advise engineering firms on secure, low-permission assessment alternatives that don't compromise candidate privacy.",
+        "productIdea": "Privacy-first, sandboxed browser-based coding assessment platform requiring zero invasive local machine permissions.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.6
+      },
+      "score": 65
+    },
+    {
       "id": "eco-community-n8n-io-339946",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -4910,6 +5180,60 @@
       "score": 65
     },
     {
+      "id": "hn-51092969",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51092969",
+      "title": "Cross venue us equity perps terminal?",
+      "excerpt": "Are there any good cross venue solutions for trading the new us equity perps market? the native kalshi and coinbase interfaces kill me",
+      "postedAt": "2026-12-28T19:38:41.000Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Traders lack unified interfaces to trade US equity perps across fragmented venues like Kalshi and Coinbase.",
+        "affectedRole": "Trader",
+        "buyerRole": "Portfolio Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual browser-based execution",
+        "topic": "fintech trading tools",
+        "consultingAngle": "Build API integrations and custom dashboards for prop trading firms.",
+        "productIdea": "Unified multi-venue trading terminal for equity perps and event contracts.",
+        "targetPrice": "$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
+      "id": "eco-community-n8n-io-341063",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/how-i-stopped-runaway-ai-agent-loops-and-uncapped-api-spend-in-n8n-workflows/341063",
+      "title": "How I stopped runaway AI agent loops and uncapped API spend in n8n workflows",
+      "excerpt": "...bug can't drain the shared API key. Auto kill switch — stops runaway tool-call loops in real time instead of waiting for manual checks. Metadata-only audit logs — tracks cost, latency, and tool calls without storing raw client prompts. Attach your real screenshot of the Niyoos dashboard/site…",
+      "postedAt": "2026-12-28T06:33:12.608Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of robust cost control, kill switches, and audit logging for AI agent API consumption.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual monitoring of API spend dashboards",
+        "topic": "ai governance",
+        "consultingAngle": "Develop AI cost-governance frameworks and monitoring dashboards for enterprises scaling LLM agents.",
+        "productIdea": "AI Agent middleware providing real-time spend limits, circuit breakers, and metadata audit logs.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
       "id": "hn-51065939",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -4959,6 +5283,33 @@
         "consultingAngle": "Managed threat intelligence service providing curated, dynamic IP blocklists for specific VPS provider ranges.",
         "productIdea": "Real-time, API-driven firewall middleware that automatically updates blocklists based on verified VPS-origin attack patterns.",
         "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 64
+    },
+    {
+      "id": "eco-community-n8n-io-340385",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/what-if-we-could-observe-authorize-and-audit-every-ai-agent-action-in-an-n8n-workflow/340385",
+      "title": "What if we could observe, authorize, and audit every AI agent action in an n8n workflow?",
+      "excerpt": "Escro.ai: the authorized vs committed split, I'd add a third state: unknown. If a call times out, you can't tell whether it happened. Marking it unknown and reading the target system before any retry stops a safe-looking retry from doing the action twice. Excellent point. A timeout does not neces...",
+      "postedAt": "2026-12-25T18:36:27.702Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Lack of transactional integrity and auditability in AI agent workflows, causing duplicate actions during timeouts.",
+        "affectedRole": "Automation Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual database checks and complex custom retry logic",
+        "topic": "ai automation",
+        "consultingAngle": "Building robust, idempotent automation architectures for high-volume enterprise workflows.",
+        "productIdea": "Middleware that guarantees idempotency and audit logs for LLM-driven automated workflows.",
+        "targetPrice": "$149-$399/mo",
         "confidence": 0.8
       },
       "score": 64
@@ -5342,6 +5693,33 @@
       "score": 64
     },
     {
+      "id": "eco-community-n8n-io-341339",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/monday-system-check-the-enquiry-workflow-i-audit-before-adding-ai/341339",
+      "title": "Monday system check: the enquiry workflow I audit before adding AI",
+      "excerpt": "Before I add an AI reply to any enquiry workflow, I audit the system around it. 1. Claim the event once, so a provider retry cannot create two conversations. 2. Fence conversation state, so an old payload ca...",
+      "postedAt": "2026-12-28T09:59:51.488Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "High risk of duplicate AI customer interactions due to lack of event claiming/fencing in automation platforms.",
+        "affectedRole": "Customer Support Lead",
+        "buyerRole": "Support Director",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom database triggers and manual state locking",
+        "topic": "automation reliability",
+        "consultingAngle": "Optimizing customer support automation for reliability and data consistency.",
+        "productIdea": "State management plugin for n8n/Zapier to prevent race conditions in customer communication.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.75
+      },
+      "score": 63
+    },
+    {
       "id": "hn-50912211",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -5367,6 +5745,33 @@
         "confidence": 0.7
       },
       "score": 63
+    },
+    {
+      "id": "eco-community-n8n-io-341313",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/the-lead-follow-up-that-shouldn-t-have-been-sent/341313",
+      "title": "The lead follow-up that shouldn’t have been sent",
+      "excerpt": "...g? How do you prevent a race between two workers in that last check? Actual screenshots from my local run: dispatch-guard-canvas-proof dispatch-guard-audit-proof",
+      "postedAt": "2026-12-28T09:18:21.898Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Race conditions in high-concurrency automation workflows leading to duplicate messages/actions.",
+        "affectedRole": "Software Engineer",
+        "buyerRole": "Engineering Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom locking logic",
+        "topic": "automation concurrency",
+        "consultingAngle": "Fixing concurrency issues and race conditions in mission-critical automation systems.",
+        "productIdea": "Distributed locking and queueing service specifically for low-code automation platforms.",
+        "targetPrice": "$149-$399/mo",
+        "confidence": 0.7
+      },
+      "score": 62
     },
     {
       "id": "gh-7021188648",
@@ -5720,6 +6125,33 @@
       "score": 56
     },
     {
+      "id": "hn-51090867",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51090867",
+      "title": "Ask HN: Are your customers using AI in ways you didn't expect?",
+      "excerpt": "Almost two years ago, I shared my little flipbook business here [0]. Some of you might remember it. My wife and I turn videos into printed flipbooks. One of the reasons we got into this was to get away from the digital noise. And more recently, the AI slop. As it turns out, you can't hide. We're…",
+      "postedAt": "2026-12-28T17:28:31.000Z",
+      "collectedAt": "2026-12-29T01:44:46.515Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "E-commerce merchants face influx of AI-generated content (images/videos) and need an automated integration to bridge AI tools with their physical product workflow.",
+        "affectedRole": "Product Manager",
+        "buyerRole": "Business Owner",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual upload",
+        "topic": "ecommerce workflow",
+        "consultingAngle": "Building custom plugins for Shopify/WooCommerce that integrate with AI media generators.",
+        "productIdea": "Plug-in for Shopify/Etsy that allows customers to generate and submit media via AI direct to production.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.7
+      },
+      "score": 55
+    },
+    {
       "id": "eco-community-n8n-io-337035",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -5826,231 +6258,6 @@
         "confidence": 0.7
       },
       "score": 38
-    },
-    {
-      "id": "hn-51086065",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51086065",
-      "title": "Ask HN: What are you launching in the new year?",
-      "excerpt": "Ask HN: What are you launching in the new year?",
-      "postedAt": "2026-12-28T11:52:48.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Ask HN: What are you launching in the new year?",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51085895",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51085895",
-      "title": "Tell HN: Apple's 2FA SMS login codes haven't been arriving for over a week",
-      "excerpt": "I tried to log into my Apple Developer account on the 20th, which required me to punch in a two factor SMS code, which never arrived. Tried the phone call alternative, which also never called. Now 8 days later I tried again and it still doesn't work. Managed to call Apple and the friendly call…",
-      "postedAt": "2026-12-28T11:37:21.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I tried to log into my Apple Developer account on the 20th, which required me to punch in a two factor SMS code, which never arrived. Tried the phone call alternative, which also never called. Now 8 days later I tried again and it still doesn't work. Managed to call Apple and the friendly call…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51085850",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51085850",
-      "title": "Tell HN: Claude 5.6 silently inserted unrequested HR policy changes",
-      "excerpt": "Claude's silent edits aren't only for coding or LLM generation. I was using Opus 5.6 today to build out a framework for future sales hires. Near the end of the session we were discussing whether candidates can communicate clearly with US customers (one of the candidates we interviewed couldn't…",
-      "postedAt": "2026-12-28T11:33:11.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Claude's silent edits aren't only for coding or LLM generation. I was using Opus 5.6 today to build out a framework for future sales hires. Near the end of the session we were discussing whether candidates can communicate clearly with US customers (one of the candidates we interviewed couldn't…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51085803",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51085803",
-      "title": "Ask HN: What do you think could trigger the first AI Chernobyl?",
-      "excerpt": "Anthropic recently described \"humans as a thin layer supervising thousands of AI agents.\" which got me thinking.. Let's run a thought experiment. What could cause the first AI chernobyl? A few scenarios I can think of: - Goal gone wrong: AI is asked to maximise something but this time unlike the…",
-      "postedAt": "2026-12-28T11:29:26.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Anthropic recently described \"humans as a thin layer supervising thousands of AI agents.\" which got me thinking.. Let's run a thought experiment. What could cause the first AI chernobyl? A few scenarios I can think of: - Goal gone wrong: AI is asked to maximise something but this time unlike the…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51085780",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51085780",
-      "title": "What would your agent do?",
-      "excerpt": "I tried something playful with my agent, as a game, and was surprised enough by the results to suggest it to others. Your mileage may vary. I told it: \"Considering what you know about me, if I say 'do something, use as many tokens as you see fit', what do you do?\" Then I said \"give me another\"…",
-      "postedAt": "2026-12-28T11:26:47.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I tried something playful with my agent, as a game, and was surprised enough by the results to suggest it to others. Your mileage may vary. I told it: \"Considering what you know about me, if I say 'do something, use as many tokens as you see fit', what do you do?\" Then I said \"give me another\"…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51085767",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51085767",
-      "title": "Ask HN: Why is UI/UX still awful for most major apps/websites?",
-      "excerpt": "Agentic coding is here, so why is UI&#x2F;UX still garbage on a lot of major websites&#x2F;apps&#x2F;services? Are they just not using Claude Code? It might seem posh to say that. But I've used Claude Code for just a couple of weeks to develop a custom shell for my…",
-      "postedAt": "2026-12-28T11:26:00.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Agentic coding is here, so why is UI&#x2F;UX still garbage on a lot of major websites&#x2F;apps&#x2F;services? Are they just not using Claude Code? It might seem posh to say that. But I've used Claude Code for just a couple of weeks to develop a custom shell for my…",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51085171",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51085171",
-      "title": "Did anyone test Jev vs. Google Decisions v2 yet?",
-      "excerpt": "I didn't find head-to-head evals. Accuracy and speed are very interesting.",
-      "postedAt": "2026-12-28T10:32:18.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "I didn't find head-to-head evals. Accuracy and speed are very interesting.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51084412",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51084412",
-      "title": "Ask HN: Are you having the same problem with ChatGPT?",
-      "excerpt": "Is it just me, or did ChatGPT undergo a severe lobotomy over the Christmas holidays and now refuse to follow prompts and arbitrarily change the tasks?",
-      "postedAt": "2026-12-28T09:16:39.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Is it just me, or did ChatGPT undergo a severe lobotomy over the Christmas holidays and now refuse to follow prompts and arbitrarily change the tasks?",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
-    },
-    {
-      "id": "hn-51083800",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=51083800",
-      "title": "Tell HN: Compute Is the New Oil",
-      "excerpt": "Most countries are still building their economies on imported reserves.",
-      "postedAt": "2026-12-28T08:20:50.000Z",
-      "collectedAt": "2026-12-28T16:16:49.679Z",
-      "status": "unscored",
-      "scoringAttempts": 1,
-      "analysis": {
-        "problemSummary": "Most countries are still building their economies on imported reserves.",
-        "affectedRole": "Unknown",
-        "buyerRole": "Unknown",
-        "orgSizeSignal": "unknown",
-        "painSeverity": 3,
-        "budgetSignal": "none",
-        "existingWorkaround": "none",
-        "topic": "unscored signal",
-        "consultingAngle": "Pending LLM evaluation.",
-        "confidence": 0
-      },
-      "score": 0
     }
   ]
 }
