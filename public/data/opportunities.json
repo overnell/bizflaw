@@ -1,8 +1,74 @@
 {
-  "generatedAt": "2026-12-30T14:01:42.748Z",
-  "itemCount": 226,
+  "generatedAt": "2026-12-30T23:29:45.677Z",
+  "itemCount": 229,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
+    {
+      "id": "reg-kev-CVE-2026-107105",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105",
+      "title": "CISA KEV Mandate: Trellix Trellix HX Console (CVE-2026-107105) due 2027-01-02",
+      "excerpt": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability. Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Urgent CISA KEV regulatory compliance mandate requiring remediation of Trellix HX Console vulnerabilities by 2027-01-02.",
+        "affectedRole": "IT Security Manager",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual patching and forensics triage",
+        "topic": "security compliance automation",
+        "consultingAngle": "Offer automated compliance reporting and CISA vulnerability remediation auditing services.",
+        "productIdea": "SaaS for automated CISA KEV mandate tracking, impact assessment, and remediation verification across distributed infrastructure.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.95
+      },
+      "score": 99,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io, Qualys VM, Rapid7 InsightVM, ServiceNow GRC, Prisma Cloud, Orca, Assertly",
+        "pricingCliffGap": "API, multi‑entity sync, automated remediation verification locked behind $2k+/mo enterprise tiers",
+        "whitespaceVerdict": "whitespace",
+        "checkedAt": "2026-12-30T23:29:45.677Z",
+        "sourceUrls": [
+          "https://github.com/writer/cerebro",
+          "https://github.com/sundarshahi/drydock",
+          "https://github.com/DemolaShittu/DemolaShittu",
+          "https://github.com/Ibraheemolasupogit/security-engineering-portfolio"
+        ]
+      }
+    },
+    {
+      "id": "reg-kev-CVE-2026-149566",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566",
+      "title": "CISA KEV Mandate: Broadcom VMware vCenter (CVE-2026-149566) due 2027-01-02",
+      "excerpt": "Broadcom VMware vCenter OS Command Injection Vulnerability. Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. Required…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Mandatory security remediation for VMware vCenter OS command injection vulnerability required by CISA deadline 2027-01-02.",
+        "affectedRole": "Infrastructure Engineer",
+        "buyerRole": "IT Director",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual patching and monitoring",
+        "topic": "vulnerability management",
+        "consultingAngle": "Managed service for rapid infrastructure patching and regulatory compliance reporting.",
+        "productIdea": "Automated patch management and compliance drift detection tool for high-value enterprise infrastructure.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.95
+      },
+      "score": 99
+    },
     {
       "id": "reg-kev-CVE-2026-161211",
       "source": "regulatory",
@@ -284,6 +350,87 @@
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
         ]
       }
+    },
+    {
+      "id": "reg-kev-CVE-2026-13403",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-13403",
+      "title": "CISA KEV Mandate: Trellix Trellix HX Console (CVE-2026-13403) due 2027-01-02",
+      "excerpt": "Trellix HX Console Server-Side Request Forgery Vulnerability. Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Urgent CISA KEV compliance requirement for Trellix HX Console SSRF vulnerability remediation.",
+        "affectedRole": "Security Operations Center Analyst",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual update cycles",
+        "topic": "security compliance",
+        "consultingAngle": "Consulting on automated vulnerability management workflows and CISA mandate compliance.",
+        "productIdea": "Vulnerability intelligence platform that integrates CISA KEV mandates into existing patch management workflows.",
+        "targetPrice": "$199-$399/mo",
+        "confidence": 0.9
+      },
+      "score": 98
+    },
+    {
+      "id": "reg-kev-CVE-2026-107101",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107101",
+      "title": "CISA KEV Mandate: Trellix Trellix HX Console (CVE-2026-107101) due 2027-01-02",
+      "excerpt": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability. Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Compliance-mandated remediation of Trellix HX authentication bypass vulnerability due 2027-01-02.",
+        "affectedRole": "Security Administrator",
+        "buyerRole": "IT Manager",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Vendor instruction adherence",
+        "topic": "vulnerability compliance",
+        "consultingAngle": "Providing audit-ready reports for federal vulnerability compliance mandates.",
+        "productIdea": "Compliance reporting dashboard that maps software inventory to active CISA KEV remediation requirements.",
+        "targetPrice": "$199-$399/mo",
+        "confidence": 0.9
+      },
+      "score": 98
+    },
+    {
+      "id": "reg-kev-CVE-2026-160619",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160619",
+      "title": "CISA KEV Mandate: PaperCut MF (CVE-2026-160619) due 2027-01-02",
+      "excerpt": "PaperCut MF Deserialization of Untrusted Data Vulnerability. PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. Required action: Apply…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Urgent CISA remediation for deserialization vulnerability in PaperCut MF.",
+        "affectedRole": "Security Engineer",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual vendor patch deployment",
+        "topic": "vulnerability management",
+        "consultingAngle": "Providing rapid security validation after critical software patches.",
+        "productIdea": "Vulnerability scanning service specialized in identifying unpatched business software defined in KEV catalogs.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 98
     },
     {
       "id": "hn-51105312",
@@ -1283,6 +1430,33 @@
       "score": 91
     },
     {
+      "id": "reg-kev-CVE-2026-94182",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182",
+      "title": "CISA KEV Mandate: PaperCut PaperCut NG/MF (CVE-2026-94182) due 2027-01-02",
+      "excerpt": "PaperCut NG/MF Weak Authentication Vulnerability. PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Mandatory CISA remediation for PaperCut NG/MF authentication vulnerability.",
+        "affectedRole": "IT Systems Administrator",
+        "buyerRole": "IT Director",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual patch application",
+        "topic": "software compliance",
+        "consultingAngle": "Auditing and remediation services for enterprise print management infrastructure security.",
+        "productIdea": "Unified vulnerability monitoring for enterprise middleware like PaperCut to automate mandate compliance.",
+        "targetPrice": "$149-$299/mo",
+        "confidence": 0.85
+      },
+      "score": 90
+    },
+    {
       "id": "gh-7372018574",
       "source": "github",
       "sourceDetail": "github.com/github/gh-aw",
@@ -1461,6 +1635,60 @@
         "confidence": 0.9
       },
       "score": 90
+    },
+    {
+      "id": "reg-kev-CVE-2026-160616",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160616",
+      "title": "CISA KEV Mandate: PaperCut PaperCut NG/MF (CVE-2026-160616) due 2027-01-13",
+      "excerpt": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability. PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. Required…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Compliance mandate for PaperCut NG/MF API vulnerability fix.",
+        "affectedRole": "Security Architect",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Standard IT ticket process",
+        "topic": "security operations",
+        "consultingAngle": "Consulting on hardening API-dependent business applications.",
+        "productIdea": "API security and configuration monitoring tool to detect unauthorized configuration changes.",
+        "targetPrice": "$249-$399/mo",
+        "confidence": 0.8
+      },
+      "score": 89
+    },
+    {
+      "id": "reg-kev-CVE-2026-160618",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160618",
+      "title": "CISA KEV Mandate: PaperCut NG/MF (CVE-2026-160618) due 2027-01-13",
+      "excerpt": "PaperCut MF External Control of File Name or Path Vulnerability. PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. Required action: Apply…",
+      "postedAt": "2026-12-30T00:00:00.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "CISA mandate regarding file path vulnerability in PaperCut MF application server.",
+        "affectedRole": "Systems Administrator",
+        "buyerRole": "IT Manager",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual update",
+        "topic": "infrastructure security",
+        "consultingAngle": "Managed services for maintaining secure print server configurations.",
+        "productIdea": "Agent-based security scanner for common business applications to enforce patching deadlines.",
+        "targetPrice": "$149-$299/mo",
+        "confidence": 0.8
+      },
+      "score": 89
     },
     {
       "id": "reg-kev-CVE-2026-138442",
@@ -2552,30 +2780,6 @@
         "existingWorkaround": "Custom Terraform stacks maintained by hand for each bank tenant with manual runbooks for key revocation.",
         "topic": "Identity & Access Governance",
         "consultingAngle": "Architect a standardized envelope-encryption and automated KMS BYOK control plane with verifiable revocation SLA reporting.",
-        "confidence": 0.86
-      },
-      "score": 84
-    },
-    {
-      "id": "opp-008",
-      "source": "github",
-      "sourceDetail": "github.com/argoproj/argo-cd",
-      "url": "https://github.com/argoproj/argo-cd/issues/20184",
-      "title": "Validating customer-supplied EDI X12 850/810 payloads before they poison ERP order queues",
-      "excerpt": "Retail trading partners keep sending malformed EDI 850 purchase orders with swapped unit-of-measure codes. Our parser accepts them and creates $200k invoice mismatches that take accounting days to reverse.",
-      "postedAt": "2026-11-30T15:18:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Wholesale suppliers ingest malformed EDI purchase orders from retail buyers that pass syntax checks but cause costly unit-of-measure and pricing discrepancies in their ERP.",
-        "affectedRole": "EDI Integration Specialist",
-        "buyerRole": "Director of IT / Controller",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 4,
-        "budgetSignal": "explicit",
-        "existingWorkaround": "Accounting clerks manually spot-check high-dollar EDI orders in PDF printouts before releasing warehouse pick tickets.",
-        "topic": "B2B Onboarding & EDI",
-        "consultingAngle": "Build a semantic EDI pre-flight rules engine checking partner UOM ratios, catalog price tolerances, and ship-to validity before ERP ingestion.",
         "confidence": 0.86
       },
       "score": 84
@@ -4366,33 +4570,6 @@
       "score": 74
     },
     {
-      "id": "hn-50825804",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50825804",
-      "title": "Ask HN: How would you handle bimodal token spend in a small org?",
-      "excerpt": "The engineering org at my company is around 50 people. We are very budget-constrained and, from my POV, are behind on the AI adoption curve. We currently run Anthropic's Teams Plan; the subscription model is great value. One of our teams has pushed their AI-SDLC much further than all the others.…",
-      "postedAt": "2026-12-09T17:42:10.000Z",
-      "collectedAt": "2026-12-09T18:59:24.753Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Organizations struggle to manage disparate AI token usage across teams without forcing expensive enterprise-wide plan migrations.",
-        "affectedRole": "Engineering Manager",
-        "buyerRole": "CTO",
-        "orgSizeSignal": "department",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual allocation of overspend, ad-hoc spreadsheets, restricting access",
-        "topic": "ai cost management",
-        "consultingAngle": "Audit and restructure AI model access and billing to optimize spend across engineering squads.",
-        "productIdea": "An AI gateway proxy that enforces granular usage quotas and cost-tracking per team/department.",
-        "targetPrice": "$199-$499/mo",
-        "confidence": 0.95
-      },
-      "score": 74
-    },
-    {
       "id": "eco-community-n8n-io-343138",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -5174,6 +5351,33 @@
         "confidence": 0.95
       },
       "score": 67
+    },
+    {
+      "id": "hn-51123478",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51123478",
+      "title": "Ask HN: DeepSeek v4.1 Flash 1214 ate through my monthly",
+      "excerpt": "I could swear deepseek is more expensive to run since December 14th, the day they rolled out Flash 1214. Even though the price didn't change. Deepseek just burned through my Opencode monthly within a week. I didnt even notice because the weekly reset was midway and it could continue to burn…",
+      "postedAt": "2026-12-30T19:56:03.000Z",
+      "collectedAt": "2026-12-30T23:29:45.677Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Teams lack granular visibility and cost controls for opaque, high-burn LLM API token usage across multiple providers.",
+        "affectedRole": "Engineering Manager",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual monitoring and raw log analysis",
+        "topic": "llm cost management",
+        "consultingAngle": "Audit AI spend and implement cost-allocation frameworks for LLM API usage.",
+        "productIdea": "Middleware proxy that enforces real-time API token quotas, per-project budgets, and smart alerting.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.9
+      },
+      "score": 66
     },
     {
       "id": "gh-7372022859",
@@ -6229,60 +6433,6 @@
       "score": 64
     },
     {
-      "id": "hn-50910965",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50910965",
-      "title": "Ask HN: How are you getting AI agents to talk to each other?",
-      "excerpt": "Anyone facing a similar problem? how are you handling it? Also, if you've found a tool or service that works, which one?",
-      "postedAt": "2026-12-15T21:25:40.000Z",
-      "collectedAt": "2026-12-16T06:53:22.950Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Developers lack standardized protocols for managing discovery, authentication, and communication between disparate autonomous AI agent systems.",
-        "affectedRole": "AI Engineer",
-        "buyerRole": "CTO",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "custom-built webhooks and proprietary API messaging schemas",
-        "topic": "ai agent infrastructure",
-        "consultingAngle": "Architecting secure, interoperable communication protocols for complex multi-agent enterprise AI ecosystems.",
-        "productIdea": "Middleware gateway for standardizing cross-agent authentication, discovery, and message routing.",
-        "targetPrice": "$199-$499/mo",
-        "confidence": 0.8
-      },
-      "score": 64
-    },
-    {
-      "id": "hn-50906147",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50906147",
-      "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
-      "excerpt": "Are there any OS harnesses aimed at proper paper authoring and research? I tried with claude code, but lots of it was manual labour, having subagents, check and flag any false citation, having peer review agents going over everything repeatedly with very critical prompts. All of that required…",
-      "postedAt": "2026-12-15T15:30:57.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Academic research teams spend excessive manual hours verifying AI citations, reviewing, and checking logic for papers.",
-        "affectedRole": "Researcher",
-        "buyerRole": "Head of Research",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual citation checking with sub-agents",
-        "topic": "academic research automation",
-        "consultingAngle": "Implement AI research agent workflows with automated fact-checking and citation validation protocols.",
-        "productIdea": "Automated AI agent system for verifying scientific citations and auditing paper research integrity.",
-        "targetPrice": "$199-$499/mo",
-        "confidence": 0.8
-      },
-      "score": 64
-    },
-    {
       "id": "eco-community-n8n-io-341339",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -6306,33 +6456,6 @@
         "productIdea": "State management plugin for n8n/Zapier to prevent race conditions in customer communication.",
         "targetPrice": "$99-$299/mo",
         "confidence": 0.75
-      },
-      "score": 63
-    },
-    {
-      "id": "hn-50912211",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50912211",
-      "title": "Ask HN: Are you using your co-workers vibecoded tools?",
-      "excerpt": "I've noticed this as well. Coworker: \"Here's a vibe coded tool to do some boring manual task I've done by hand for 10 years.\" Me: \"Oh... I wrote a shell script to do that when I started 4 years ago, I thought everybody had automated it...\"",
-      "postedAt": "2026-12-15T23:12:00.000Z",
-      "collectedAt": "2026-12-16T06:53:22.950Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Silos within development teams lead to redundant efforts where individuals recreate automation scripts for common tasks that already exist.",
-        "affectedRole": "Engineering Manager",
-        "buyerRole": "VP Engineering",
-        "orgSizeSignal": "department",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "internal wikis / tribal knowledge",
-        "topic": "dev productivity",
-        "consultingAngle": "Implementation of internal developer portals (IDP) to catalogue and share internal automation utilities and scripts.",
-        "productIdea": "A searchable internal repository tool that indexes and documents existing team shell scripts and automation workflows.",
-        "targetPrice": "$299-$899/mo",
-        "confidence": 0.7
       },
       "score": 63
     },
@@ -6629,33 +6752,6 @@
         "consultingAngle": "Setup automated high-intent lead identification workflows using proprietary SEC data pipelines.",
         "productIdea": "SaaS delivering real-time, filtered SEC Form D alerts via Slack/CRM with specific funding thresholds.",
         "targetPrice": "$99-$249/mo",
-        "confidence": 0.7
-      },
-      "score": 55
-    },
-    {
-      "id": "hn-50908326",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50908326",
-      "title": "Ask HN: Are you using your co-workers vibecoded tools?",
-      "excerpt": "I'm probably not alone in sitting through lots of demos of vibecoded internal tools Things to automate certain repetitive workflows, etc... and every demo ends like \"here's where you can download it\" But something I've noticed is that it seems like everyone is making tools but no one is using…",
-      "postedAt": "2026-12-15T18:02:09.000Z",
-      "collectedAt": "2026-12-15T19:22:02.360Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Organizational chaos and low adoption of fragmented internal AI-generated scripts and automation tools.",
-        "affectedRole": "Engineering Manager",
-        "buyerRole": "CTO",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Internal wikis, Slack channels, or ignored GitHub repos.",
-        "topic": "internal tool governance",
-        "consultingAngle": "Implement an internal 'AI tool registry' strategy to consolidate and document shadow automation scripts.",
-        "productIdea": "A centralized directory for documenting, cataloging, and managing internal LLM-generated scripts and automation tools.",
-        "targetPrice": "$199-$499/mo",
         "confidence": 0.7
       },
       "score": 55
