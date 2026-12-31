@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T14:17:49.158Z",
-  "itemCount": 229,
+  "generatedAt": "2026-12-31T23:25:25.141Z",
+  "itemCount": 228,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -1895,6 +1895,45 @@
       }
     },
     {
+      "id": "reg-kev-CVE-2026-160777",
+      "source": "regulatory",
+      "sourceDetail": "CISA KEV · Security Mandate",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777",
+      "title": "CISA KEV Mandate: Halo Service Solutions HaloPSA (CVE-2026-160777) due 2027-01-03",
+      "excerpt": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability. Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access…",
+      "postedAt": "2026-12-31T00:00:00.000Z",
+      "collectedAt": "2026-12-31T23:25:25.141Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-4-hydrogen",
+      "analysis": {
+        "problemSummary": "Organizations using HaloPSA must remediate a critical authentication bypass vulnerability and document CISA BOD 26-04 compliance before the 2027-01-03 deadline.",
+        "affectedRole": "IT Security Administrator",
+        "buyerRole": "CISO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual vendor patching, BOD 26-04 checklist tracking, and ad-hoc forensics triage",
+        "topic": "kev compliance",
+        "consultingAngle": "Offer rapid HaloPSA vulnerability remediation, forensics triage, and CISA BOD 26-04 compliance audit packages.",
+        "productIdea": "Automated CISA KEV compliance tracker with HaloPSA patch verification and BOD 26-04 audit reporting.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.92
+      },
+      "score": 88,
+      "marketRealityCheck": {
+        "existingCompetitors": "Tenable.io, Rapid7 InsightVM, Qualys VM, Kenna Security, Ivanti Patch Manager, Automox, Snyk, Axonius – base plans $180‑$250/mo, enterprise tiers $2k‑$5k+/mo",
+        "pricingCliffGap": "API/PSA integration and multi‑entity audit reports locked behind $2,000‑$5,000/mo enterprise tiers; lower tiers lack automated CISA KEV tracking",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-31T23:25:25.141Z",
+        "sourceUrls": [
+          "https://github.com/capetron/vulnerability-assessment-template",
+          "https://github.com/ciaranwhiteside/PatchManager",
+          "https://github.com/alexmontejodeluna/vuln-risk-prioritizer",
+          "https://github.com/Tanvir-h-simon/CRA-copilot"
+        ]
+      }
+    },
+    {
       "id": "reg-kev-CVE-2026-152654",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -2792,30 +2831,6 @@
         "topic": "ai governance",
         "consultingAngle": "Help companies define AI usage policies, procurement frameworks, and ROI tracking models.",
         "confidence": 0.9
-      },
-      "score": 84
-    },
-    {
-      "id": "opp-019",
-      "source": "stackexchange",
-      "sourceDetail": "Information Security Stack Exchange",
-      "url": "https://security.stackexchange.com/questions/278104",
-      "title": "Automating customer-managed encryption key (BYOK) rotation proof for banking tenants",
-      "excerpt": "Two Tier-1 bank prospects are blocking our $400k renewal unless we provide automated AWS KMS BYOK key-policy validation and cryptographic proof of tenant-isolated revocation within 15 minutes.",
-      "postedAt": "2026-12-01T16:12:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Enterprise SaaS vendors risk losing six-figure financial services renewals because they lack automated BYOK key-rotation and rapid tenant-revocation verification.",
-        "affectedRole": "Principal Security Architect",
-        "buyerRole": "CISO / Head of Enterprise Engineering",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 5,
-        "budgetSignal": "explicit",
-        "existingWorkaround": "Custom Terraform stacks maintained by hand for each bank tenant with manual runbooks for key revocation.",
-        "topic": "Identity & Access Governance",
-        "consultingAngle": "Architect a standardized envelope-encryption and automated KMS BYOK control plane with verifiable revocation SLA reporting.",
-        "confidence": 0.86
       },
       "score": 84
     },
@@ -6438,33 +6453,6 @@
         "topic": "ai reliability",
         "consultingAngle": "Build verification pipelines for LLM-driven research agents to ensure fact-checked outputs.",
         "productIdea": "LLM output verification and source attribution gateway to filter and validate search-backed AI results.",
-        "targetPrice": "$199-$499/mo",
-        "confidence": 0.8
-      },
-      "score": 64
-    },
-    {
-      "id": "hn-50920072",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50920072",
-      "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
-      "excerpt": "I too have some JetKVMs as well as PiKVMs. They are nice devices overall at reasonable pricing, and have been kept updated, like the 0.5.11 release a couple of weeks ago added OS services for 4K video, clipboard support etc (though of course only after the OS boots for that stuff). I do have…",
-      "postedAt": "2026-12-16T14:22:35.000Z",
-      "collectedAt": "2026-12-16T18:42:24.164Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "IPKVMs used in data centers lack enterprise features like WebAuthn, RBAC, and audit logs, creating security gaps for remote management.",
-        "affectedRole": "Network Administrator",
-        "buyerRole": "IT Director",
-        "orgSizeSignal": "team",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "VPNs or expensive proprietary enterprise KVM hardware",
-        "topic": "data center security",
-        "consultingAngle": "Audit and harden remote management infrastructure to meet enterprise security compliance standards for physical server access.",
-        "productIdea": "A central secure gateway dashboard providing RBAC, WebAuthn, and audit logging for heterogeneous IPKVM fleets.",
         "targetPrice": "$199-$499/mo",
         "confidence": 0.8
       },
