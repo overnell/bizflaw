@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T23:29:45.677Z",
+  "generatedAt": "2026-12-31T14:17:49.158Z",
   "itemCount": 229,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
@@ -349,6 +349,39 @@
           "https://github.com/ncreighton/45b25752-indie-hacker-saas-compliance",
           "https://github.com/Bertdipe1986/Compliance-AI-MVP"
         ]
+      }
+    },
+    {
+      "id": "hn-51130464",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51130464",
+      "title": "'I'd like to speak to a human.' In California, that will soon be a right",
+      "excerpt": "Don’t feel too conflicted. This doesn’t apply to every business from what I could see, just large companies. And all it’s really doing is, for large companies, making sure they continue to pay the costs for shitty or nonexistent support and keeping the market functional for consumers. And a…",
+      "postedAt": "2026-12-31T09:32:48.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Compliance with new California mandate requiring human support handoff for enterprise AI customer service.",
+        "affectedRole": "customer support manager",
+        "buyerRole": "VP of Customer Support",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "manual routing or basic bot escalation",
+        "topic": "compliance support automation",
+        "consultingAngle": "Audit enterprise support workflows for regulatory compliance and deploy AI-to-human routing protocols.",
+        "productIdea": "Middleware gateway ensuring mandated human-handoff for AI support tickets with full audit trails.",
+        "targetPrice": "$299-$999/mo",
+        "confidence": 0.9
+      },
+      "score": 98,
+      "marketRealityCheck": {
+        "existingCompetitors": "Zendesk Suite ($99‑$199/agent/mo), Freshdesk Enterprise ($79/agent/mo), ServiceNow Virtual Agent (custom, >$100/agent), Salesforce Service Cloud with Einstein Bots ($75+$25), LivePerson (custom >$500), Genesys Cloud AI (custom).",
+        "pricingCliffGap": "Human‑hand‑off audit trails only in Zendesk Enterprise ($199) and ServiceNow custom tiers; lower plans lack compliance logs, forcing upgrade to $2k+ enterprise contracts.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2026-12-31T14:17:49.158Z"
       }
     },
     {
@@ -1055,6 +1088,33 @@
         "confidence": 0.93
       },
       "score": 94
+    },
+    {
+      "id": "gh-7411696803",
+      "source": "github",
+      "sourceDetail": "github.com/digitalworkhorse-ai/opencourseauthor",
+      "url": "https://github.com/digitalworkhorse-ai/opencourseauthor/issues/14",
+      "title": "Flag accessibility problems before sharing an exercise",
+      "excerpt": "Help teachers catch barriers while they can still change their exercise. ## Acceptance criteria - [ ] Check meaningful images for missing alternatives, videos for caption information and designs for contrast risks. - [ ] Point to affected items and provide keyboard and content-type review guidance…",
+      "postedAt": "2026-12-31T14:17:07.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Organizations struggle with WCAG compliance in authored content; educators/staff lack tooling to catch accessibility barriers before distribution.",
+        "affectedRole": "Instructional Designer",
+        "buyerRole": "Compliance Officer",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual auditing checklists or retroactive remediation",
+        "topic": "web accessibility",
+        "consultingAngle": "Implement accessibility governance workflows and compliance training for academic and corporate content creators.",
+        "productIdea": "Browser-based content linting tool that flags accessibility issues (contrast, alt text, structure) before content publishing.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.95
+      },
+      "score": 92
     },
     {
       "id": "gh-7186533635",
@@ -2363,31 +2423,6 @@
       "score": 88
     },
     {
-      "id": "se-serverfault-1201355",
-      "source": "stackexchange",
-      "sourceDetail": "Server Fault",
-      "url": "https://serverfault.com/questions/1201355/how-can-i-migrate-a-biztalk-server-to-azure",
-      "title": "How can I migrate a BizTalk Server to Azure?",
-      "excerpt": "I'm planning to migrate my existing BizTalk Server environment to Azure, but I'm unsure about the best approach. I'm concerned about handling existing integrations and dependencies without disrupting business operations. Has anyone gone through a BizTalk to Azure migration? What challenges did you…",
-      "postedAt": "2026-12-01T14:11:18.000Z",
-      "collectedAt": "2026-12-08T07:16:24.315Z",
-      "status": "scored",
-      "scoredBy": "groq/openai/gpt-oss-20b",
-      "analysis": {
-        "problemSummary": "Migrate BizTalk Server environment to Azure while preserving integrations and minimizing downtime",
-        "affectedRole": "integration architect",
-        "buyerRole": "CIO",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 5,
-        "budgetSignal": "implied",
-        "existingWorkaround": "none",
-        "topic": "biztalk migration",
-        "consultingAngle": "Plan and execute BizTalk to Azure migration with minimal business impact",
-        "confidence": 0.9
-      },
-      "score": 88
-    },
-    {
       "id": "reg-kev-CVE-2026-58072",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -3248,30 +3283,6 @@
       "score": 82
     },
     {
-      "id": "opp-010",
-      "source": "stackexchange",
-      "sourceDetail": "Software Engineering Stack Exchange",
-      "url": "https://softwareengineering.stackexchange.com/questions/456019",
-      "title": "Measuring flaky end-to-end tests that waste 40 engineering hours a week across 12 squads",
-      "excerpt": "Our monorepo CI queue takes 52 minutes and fails 28% of the time due to flaky Playwright/Selenium tests against shared staging data. Developers just smash re-run three times and merge blind.",
-      "postedAt": "2026-12-01T10:12:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Shared staging environments and flaky end-to-end test suites slow down CI pipelines to 50+ minutes and erode developer trust in release gates.",
-        "affectedRole": "Staff Developer Productivity Engineer",
-        "buyerRole": "VP of Engineering",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 4,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Engineers manually hit 'Re-run failed jobs' multiple times or temporarily skip E2E checks with admin overrides.",
-        "topic": "DevSecOps & CI Bottlenecks",
-        "consultingAngle": "Conduct a CI bottleneck audit to isolate test data per PR using ephemeral containers, auto-quarantine flaky specs, and cut p95 CI time under 12 minutes.",
-        "confidence": 0.85
-      },
-      "score": 82
-    },
-    {
       "id": "gh-7372022378",
       "source": "github",
       "sourceDetail": "github.com/devfire/factory",
@@ -3797,6 +3808,33 @@
       "score": 81
     },
     {
+      "id": "gh-7411701334",
+      "source": "github",
+      "sourceDetail": "github.com/forrtproject/just-os-chatbot",
+      "url": "https://github.com/forrtproject/just-os-chatbot/issues/96",
+      "title": "Validate filtering before embedding and test chunk boundaries at section headings",
+      "excerpt": "We currently embed passages that we later discard. The November audit flagged 14% of 166,449 chunks as possible reference lists or near-empty text. That is an estimate of what the rule flags, not a count of safe deletions. These passages can take up places in the 20 search results and even set the…",
+      "postedAt": "2026-12-31T14:17:23.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Enterprises struggle with RAG data quality, where citation lists and noise pollute embedding indices, reducing retrieval accuracy and increasing vector storage costs.",
+        "affectedRole": "AI Engineer",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual regex scripts and custom Python filters",
+        "topic": "ai data quality",
+        "consultingAngle": "Audit document corpora to identify and clean noise before RAG pipeline embedding.",
+        "productIdea": "Automated ETL pipeline tool that classifies and filters bibliography, headers, and noise from source docs before embedding.",
+        "targetPrice": "$299-$799/mo",
+        "confidence": 0.85
+      },
+      "score": 80
+    },
+    {
       "id": "reg-kev-CVE-2026-156441",
       "source": "regulatory",
       "sourceDetail": "CISA KEV · Security Mandate",
@@ -4217,6 +4255,33 @@
         "confidence": 0.8
       },
       "score": 79
+    },
+    {
+      "id": "gh-7411708954",
+      "source": "github",
+      "sourceDetail": "github.com/complydoc/complydoc",
+      "url": "https://github.com/complydoc/complydoc/issues/417",
+      "title": "Gateway.read() does not report unread email attachments",
+      "excerpt": "### What happens When an .eml file contains an unsupported or unreadable attachment (such as a .zip), EmlLoader appends a warning to document.load_warnings (e.g. 1 attachment (application/zip) was not read. Save attachments and audit them separately.). _unread_warnings() in…",
+      "postedAt": "2026-12-31T14:17:46.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Compliance tools fail to audit email attachments if they are non-readable (e.g. zips), creating blind spots in regulated communication archives.",
+        "affectedRole": "compliance officer",
+        "buyerRole": "ciso",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual attachment review",
+        "topic": "email compliance",
+        "consultingAngle": "Email audit and DLP policy configuration services",
+        "productIdea": "Automated compliance middleware that extracts and flags unreadable email attachments for manual review",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.7
+      },
+      "score": 77
     },
     {
       "id": "gh-7372023132",
@@ -4948,6 +5013,33 @@
       "score": 72
     },
     {
+      "id": "ghd-D_kwDOOVirE84AsaG2",
+      "source": "github_discussions",
+      "sourceDetail": "GitHub Discussions · Reider85/dieseldb",
+      "url": "https://github.com/Reider85/dieseldb/discussions/27",
+      "title": "RBAC + RLS: what is missing for production-grade access control?",
+      "excerpt": "DieselDB ships a role-based security model: roles and users, eight privileges (SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, ADMIN), column-level grants and masking, row-level security policies (USING expressions per command, PERMISSIVE/RESTRICTIVE, BYPASSRLS), TLS/mTLS, and SQL audit…",
+      "postedAt": "2026-12-22T08:12:14.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Developers building multi-tenant SaaS fear cross-tenant data leaks due to RLS misconfiguration or complex permission logic failures.",
+        "affectedRole": "Backend Engineer",
+        "buyerRole": "CTO / Engineering Manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 5,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual unit/integration testing or hiring third-party security auditors for penetration testing.",
+        "topic": "data security compliance",
+        "consultingAngle": "Audit and implement robust, verifiable RLS policies for multi-tenant SaaS platforms to ensure zero-leak compliance.",
+        "productIdea": "Automated RLS verification and data-leak regression testing tool specifically for PostgreSQL/DieselDB multi-tenant architectures.",
+        "targetPrice": "$299-$499/mo",
+        "confidence": 0.85
+      },
+      "score": 72
+    },
+    {
       "id": "eco-community-n8n-io-338610",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -5105,33 +5197,6 @@
         "consultingAngle": "Provide FileMaker Server exposure audits and BOD 26-04 forensics triage packages.",
         "productIdea": "CISA KEV and BOD 26-04 automated asset exposure and patching evidence tracker.",
         "targetPrice": "$149-$399/mo",
-        "confidence": 0.82
-      },
-      "score": 72
-    },
-    {
-      "id": "gh-6915149144",
-      "source": "github",
-      "sourceDetail": "github.com/agentgateway/agentgateway",
-      "url": "https://github.com/agentgateway/agentgateway/issues/4814",
-      "title": "Budgets keyed on a CEL expression (e.g. a JWT claim), not only on API keys",
-      "excerpt": "**Use case.** Several tenants share one gateway. Each request carries a JWT whose tenantid claim names the tenant. We want a USD budget per tenant (for example $50 per month), so that one tenant cannot use up another tenant's spend. **Today.** Budgets are counted per API key…",
-      "postedAt": "2026-12-10T07:56:11.000Z",
-      "collectedAt": "2026-12-10T07:56:01.507Z",
-      "status": "scored",
-      "scoredBy": "groq/openai/gpt-oss-120b",
-      "analysis": {
-        "problemSummary": "Multi‑tenant API gateways lack budget enforcement based on JWT claims, leading to cross‑tenant spend abuse",
-        "affectedRole": "API platform engineer",
-        "buyerRole": "Head of Platform",
-        "orgSizeSignal": "enterprise",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Create virtual API keys per tenant",
-        "topic": "api budgeting",
-        "consultingAngle": "Implement CEL‑based per‑tenant budget module for existing API gateways",
-        "productIdea": "Standalone service that adds claim‑based budgeting to any API gateway via plug‑in",
-        "targetPrice": "$99-$299/mo",
         "confidence": 0.82
       },
       "score": 72
@@ -5704,31 +5769,31 @@
       "score": 66
     },
     {
-      "id": "eco-community-n8n-io-336977",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/zero-llm-invoice-pdf-xero-quickbooks-n8n-pipeline-client-side-extraction-math-duplicate-guardrails/336977",
-      "title": "Zero-LLM Invoice PDF -> Xero / QuickBooks / n8n Pipeline (Client-Side Extraction + Math & Duplicate Guardrails)",
-      "excerpt": "...IF / UTR), invoice number, date, currency, net, tax, and total across US/UK/AU/EU formats (including 1.234,56 and 1'234.56 ), and exports clean CSV / Xero Bills CSV / QuickBooks Online CSV or JSON. You can test it live (no signup — click \"Load 5 samples\" to run US/UK/AU/EU sample PDFs locally)…",
-      "postedAt": "2026-12-16T06:30:57.313Z",
-      "collectedAt": "2026-12-17T06:54:37.904Z",
+      "id": "gh-7411684771",
+      "source": "github",
+      "sourceDetail": "github.com/HuangMuBa/poolgate",
+      "url": "https://github.com/HuangMuBa/poolgate/issues/209",
+      "title": "Billing ledger and invoice export",
+      "excerpt": "Wave 2 (#66). Per-key priced usage ledger, monthly invoice CSV/JSON export, price tables per model. Backend only, tests.",
+      "postedAt": "2026-12-31T14:16:30.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
       "status": "scored",
-      "scoredBy": "gemini/gemini-4-hydrogen",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
       "analysis": {
-        "problemSummary": "Finance teams struggle with multi-format PDF invoice extraction into Xero and QuickBooks without LLM hallucinations or duplicate entries.",
-        "affectedRole": "Bookkeeper",
-        "buyerRole": "Finance Manager",
+        "problemSummary": "Implementing per-key usage tracking and automated invoicing/billing ledger generation for SaaS products.",
+        "affectedRole": "Backend Engineer",
+        "buyerRole": "CTO",
         "orgSizeSignal": "team",
         "painSeverity": 4,
         "budgetSignal": "implied",
-        "existingWorkaround": "Manual data entry or fragile LLM-based n8n workflows",
-        "topic": "invoice automation",
-        "consultingAngle": "Build deterministic invoice-to-Xero/QuickBooks pipelines with math and duplicate validation.",
-        "productIdea": "Deterministic multi-currency PDF invoice extractor with math guardrails for Xero and QuickBooks.",
-        "targetPrice": "$79-$249/mo",
-        "confidence": 0.9
+        "existingWorkaround": "manual coding, Stripe Metered Billing integration, custom spreadsheets",
+        "topic": "saas billing",
+        "consultingAngle": "Implement automated usage-based billing systems for B2B SaaS startups.",
+        "productIdea": "SaaS middleware for usage tracking, billing ledger reconciliation, and automated invoice export.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.85
       },
-      "score": 66
+      "score": 65
     },
     {
       "id": "eco-community-n8n-io-342393",
@@ -5866,31 +5931,31 @@
       "score": 65
     },
     {
-      "id": "hn-50914214",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=50914214",
-      "title": "Business Rules with Coding Agents/Agents in General",
-      "excerpt": "How are you guys giving coding agents to business rules and overall way the software should handle stuff in terms of what is needed, without having to repeat it from thread to thread or have it infer from the codebase itself? I have thought about giving a high level file, which can be…",
-      "postedAt": "2026-12-16T02:55:05.000Z",
-      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "id": "gh-7411629843",
+      "source": "github",
+      "sourceDetail": "github.com/wan03/open-erp-suite",
+      "url": "https://github.com/wan03/open-erp-suite/issues/215",
+      "title": "Survey: office tools (signing, documents, vendor bill reading)",
+      "excerpt": "**Survey (spec-type research): office tools** for Odoo 19.0: document signing, document storage, and reading vendor bills from a PDF. It finds what Community and OCA already cover and what we would need to port or build. Areas: - **Document signing:** templates and fields, signing order, signing…",
+      "postedAt": "2026-12-31T14:13:44.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
       "status": "scored",
       "scoredBy": "gemini/gemini-3.1-flash-lite",
       "analysis": {
-        "problemSummary": "Difficulty maintaining and syncing evolving business rules and architectural constraints across multiple AI coding agent sessions.",
-        "affectedRole": "Lead Developer",
-        "buyerRole": "CTO",
+        "problemSummary": "Small businesses lack integrated tools for local e-signature compliance and vendor bill automated processing.",
+        "affectedRole": "Operations Manager",
+        "buyerRole": "Business Owner",
         "orgSizeSignal": "team",
         "painSeverity": 4,
         "budgetSignal": "implied",
-        "existingWorkaround": "markdown documentation files, manual pasting",
-        "topic": "ai dev tooling",
-        "consultingAngle": "AI workflow optimization and agentic architecture",
-        "productIdea": "Centralized business rule registry that dynamically injects context into AI coding agent workflows",
-        "targetPrice": "$149-$399/mo",
-        "confidence": 0.85
+        "existingWorkaround": "manual data entry, expensive enterprise ERPs (SAP/Oracle), disconnected generic tools",
+        "topic": "erp automation",
+        "consultingAngle": "Integrate Odoo/ERPNext with localized regulatory compliant e-signature and document processing.",
+        "productIdea": "Plugin suite for regional bill processing and legal e-signature workflows for Odoo/ERPNext.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
       },
-      "score": 65
+      "score": 64
     },
     {
       "id": "eco-community-n8n-io-343008",
@@ -6406,31 +6471,31 @@
       "score": 64
     },
     {
-      "id": "hn-50913126",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Comment",
-      "url": "https://news.ycombinator.com/item?id=50913126",
-      "title": "Nine months and $5k on Claude: it kept saying 'done' when nothing worked",
-      "excerpt": "Welcome to the exciting world of prompt engineering &#x2F; vibe coding. You must treat LLMs as tools - if you can't validate the work that they're doing, this is exactly the result that you're going to get: LLMs do minimum work requested, they misinterpret the instructions given, they cater for…",
-      "postedAt": "2026-12-16T00:44:56.000Z",
-      "collectedAt": "2026-12-16T06:53:22.950Z",
+      "id": "gh-7411629433",
+      "source": "github",
+      "sourceDetail": "github.com/wan03/open-erp-suite",
+      "url": "https://github.com/wan03/open-erp-suite/issues/214",
+      "title": "Survey: services (helpdesk, field service, planning, timesheets)",
+      "excerpt": "**Survey (spec-type research): services** for Odoo 19.0: helpdesk, field service, planning and timesheets. It finds what Community and OCA already cover and what we would need to port or build for a business that sells its time. Areas: - **Helpdesk:** tickets from email, website form and WhatsApp…",
+      "postedAt": "2026-12-31T14:13:42.000Z",
+      "collectedAt": "2026-12-31T14:17:49.158Z",
       "status": "scored",
       "scoredBy": "gemini/gemini-3.1-flash-lite",
       "analysis": {
-        "problemSummary": "Organizations lack standardized validation, testing, and guardrails for LLM-generated code, leading to inconsistent, unreliable, and potentially dangerous software outputs.",
-        "affectedRole": "Engineering Manager",
-        "buyerRole": "CTO / VP Engineering",
+        "problemSummary": "Fragmented operational software for service businesses leads to inefficient scheduling, billing, and helpdesk management.",
+        "affectedRole": "Service Manager",
+        "buyerRole": "COO",
         "orgSizeSignal": "team",
         "painSeverity": 4,
         "budgetSignal": "implied",
-        "existingWorkaround": "manual peer code review",
-        "topic": "ai code validation",
-        "consultingAngle": "Help companies implement AI governance frameworks and automated validation pipelines for LLM-generated code.",
-        "productIdea": "An automated CI/CD gating tool that runs static analysis and unit tests specifically on AI-generated pull requests.",
-        "targetPrice": "$199-$499/mo",
-        "confidence": 0.8
+        "existingWorkaround": "multiple spreadsheets, manual email ticketing, disconnected scheduling software",
+        "topic": "field service",
+        "consultingAngle": "Consolidate service workflows into a single cohesive platform for project tracking and billing.",
+        "productIdea": "Unified service operations dashboard connecting helpdesk, field scheduling, timesheets, and invoicing.",
+        "targetPrice": "$150-$500/mo",
+        "confidence": 0.75
       },
-      "score": 64
+      "score": 63
     },
     {
       "id": "eco-community-n8n-io-341339",
@@ -6676,33 +6741,6 @@
       "score": 57
     },
     {
-      "id": "eco-community-n8n-io-336987",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/lead-qualification-workflow-enrich-domains-with-mx-provider-ad-pixels-and-tech-stack-2-1k-no-headless-browser/336987",
-      "title": "Lead qualification workflow: enrich domains with MX provider, ad pixels, and tech stack ($2/1k, no headless browser)",
-      "excerpt": "...ovider (Google Workspace, M365, Proofpoint, Mimecast), 45+ tech stack detections, and active ad pixels (Meta, Google Ads, TikTok, LinkedIn, including Shopify web-pixels-manager and gtm.js) Route qualified leads with an IF node (for example, active Meta Pixel + Google Workspace MX) straight into…",
-      "postedAt": "2026-12-16T06:31:47.189Z",
-      "collectedAt": "2026-12-17T06:54:37.904Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Expensive and inefficient lead qualification via headless browsers.",
-        "affectedRole": "Growth Marketer",
-        "buyerRole": "Marketing Director",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "expensive manual research or low-quality bulk lists",
-        "topic": "lead qualification",
-        "consultingAngle": "Help marketing teams optimize lead scoring flows using low-cost telemetry (ad pixels, MX records) rather than scraping.",
-        "productIdea": "Lead qualification engine scoring prospects based on website telemetry and tech stack signatures.",
-        "targetPrice": "$100-$300/mo",
-        "confidence": 0.8
-      },
-      "score": 57
-    },
-    {
       "id": "hn-51090867",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -6725,33 +6763,6 @@
         "consultingAngle": "Building custom plugins for Shopify/WooCommerce that integrate with AI media generators.",
         "productIdea": "Plug-in for Shopify/Etsy that allows customers to generate and submit media via AI direct to production.",
         "targetPrice": "$99-$299/mo",
-        "confidence": 0.7
-      },
-      "score": 55
-    },
-    {
-      "id": "eco-community-n8n-io-337035",
-      "source": "ecosystems",
-      "sourceDetail": "Ecosystem · n8n Community",
-      "url": "https://community.n8n.io/t/daily-sec-form-d-startup-funding-alerts-to-slack-5-node-plain-http-workflow/337035",
-      "title": "Daily SEC Form D Startup Funding Alerts to Slack (5-Node Plain-HTTP Workflow)",
-      "excerpt": "...aper SEC EDGAR & Form D Startup Funding Scraper ) with excludePooledInvestmentFunds: true , includeAmendments: false , minAmountSoldUsd: 500000 , and syncKey + onlyNew: true . Has New Funding Rounds? (IF node): Stops the run cleanly on weekends or US federal holidays when zero new filings…",
-      "postedAt": "2026-12-16T06:35:08.827Z",
-      "collectedAt": "2026-12-20T06:50:09.858Z",
-      "status": "scored",
-      "scoredBy": "gemini/gemini-3.1-flash-lite",
-      "analysis": {
-        "problemSummary": "Sales teams lack a filtered, automated stream of SEC Form D filings to identify newly funded startups for outreach.",
-        "affectedRole": "Sales Development Representative",
-        "buyerRole": "Head of Sales",
-        "orgSizeSignal": "team",
-        "painSeverity": 3,
-        "budgetSignal": "implied",
-        "existingWorkaround": "Manual monitoring of EDGAR or custom-coded scripts",
-        "topic": "sales lead gen",
-        "consultingAngle": "Setup automated high-intent lead identification workflows using proprietary SEC data pipelines.",
-        "productIdea": "SaaS delivering real-time, filtered SEC Form D alerts via Slack/CRM with specific funding thresholds.",
-        "targetPrice": "$99-$249/mo",
         "confidence": 0.7
       },
       "score": 55
