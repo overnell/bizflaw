@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T14:50:29.036Z",
-  "itemCount": 232,
+  "generatedAt": "2027-01-01T23:28:16.992Z",
+  "itemCount": 248,
   "sourcesNote": "Public procurement RFPs (UK Contracts Finder, SAM.gov), regulatory mandates (Federal Register, CISA KEV), paid software ecosystems, Stack Exchange, Hacker News, GitHub, Lobste.rs, Dev.to, and Discourse.",
   "items": [
     {
@@ -1250,6 +1250,72 @@
         "confidence": 0.91
       },
       "score": 92
+    },
+    {
+      "id": "hn-51150910",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51150910",
+      "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing",
+      "excerpt": "I run a small checkout platform. Businesses use it to sell tickets, memberships and products. Every store on our platform has their own subdomain. On January 1 at 16:58 UTC, Cloudflare, our registrar, put our domain on clientHold, removing it from DNS. This caused every store, every embedded…",
+      "postedAt": "2027-01-01T19:22:16.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "SaaS platforms are vulnerable to total domain shutdown by registrars due to single-user phishing content.",
+        "affectedRole": "CTO / Head of Infrastructure",
+        "buyerRole": "VP of Engineering",
+        "orgSizeSignal": "department",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual abuse monitoring, slow email responses to hosters",
+        "topic": "saas abuse prevention",
+        "consultingAngle": "Implementing automated abuse detection and incident response workflows for SaaS platform operators.",
+        "productIdea": "SaaS-native abuse monitor that automatically isolates offending tenant subdomains before registrar intervention.",
+        "targetPrice": "$299-$899/mo",
+        "confidence": 0.95
+      },
+      "score": 91,
+      "marketRealityCheck": {
+        "existingCompetitors": "Cloudflare (Enterprise $20k/yr), Akamai Kona Site Defender (>$2k/mo), Imperva (>$1.5k/mo), Fastly (custom, >$2k/mo), PerimeterX (>$1k/mo), AbuseIPDB (free‑$19/mo)",
+        "pricingCliffGap": "Enterprise‑only tiers lock subdomain isolation behind $2k‑$20k contracts; no mid‑tier plan with automated tenant isolation.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2027-01-01T23:28:16.992Z"
+      }
+    },
+    {
+      "id": "eco-community-n8n-io-344240",
+      "source": "ecosystems",
+      "sourceDetail": "Ecosystem · n8n Community",
+      "url": "https://community.n8n.io/t/two-n8n-http-request-workflows-for-german-datev-extf-exports-and-eu-digital-product-passport-gs1-qr-labels/344240",
+      "title": "Two n8n HTTP Request workflows for German DATEV EXTF exports and EU Digital Product Passport GS1 QR labels",
+      "excerpt": "...s, two compliance tasks are coming up constantly right now: DATEV EXTF v700 Buchungsstapel exports (Germany): Generating accounting CSVs from Stripe, Shopify, or incoming e-invoices without your Steuerberater rejecting the file for UTF-8 encoding, wrong decimal separators, missing 31-field EXTF…",
+      "postedAt": "2027-01-01T15:15:44.337Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Manual accounting export errors from SaaS platforms to DATEV format causing rejection by tax advisors due to formatting and encoding non-compliance.",
+        "affectedRole": "Accountant or Operations Manager",
+        "buyerRole": "Finance Director or CFO",
+        "orgSizeSignal": "department",
+        "painSeverity": 5,
+        "budgetSignal": "explicit",
+        "existingWorkaround": "Manual Excel cleanup, custom scripts, or high-fee accounting staff time",
+        "topic": "accounting compliance export",
+        "consultingAngle": "Standardize accounting data pipelines for German SMEs using automated DATEV EXTF validation and formatting services.",
+        "productIdea": "Automated middleware that converts SaaS transaction data directly into valid, compliant DATEV EXTF v700 files.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.95
+      },
+      "score": 91,
+      "marketRealityCheck": {
+        "existingCompetitors": "Lexoffice, sevDesk, Sage Business Cloud Accounting, Xero (via DATEV add‑on), QuickBooks Online (via DATEV add‑on), DATEV Unternehmen online, BuchhaltungsButler",
+        "pricingCliffGap": "DATEV export often locked in premium tiers (€15‑€40/mo) or third‑party add‑ons; no native multi‑entity, API‑driven, audit‑ready EXTF v700 at mid‑market price.",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2027-01-01T23:28:16.992Z"
+      }
     },
     {
       "id": "gh-7361509150",
@@ -2681,30 +2747,6 @@
       }
     },
     {
-      "id": "opp-006",
-      "source": "hackernews",
-      "sourceDetail": "Hacker News · Ask HN",
-      "url": "https://news.ycombinator.com/item?id=42077882",
-      "title": "Ask HN: How do healthcare B2B startups manage 80+ bespoke hospital HL7/FHIR feed mappings?",
-      "excerpt": "Every hospital system claims they use standard HL7 v2.5, yet every onboarding takes 10 weeks of custom regex and mapping tables because clinic A puts referring NPI in PV1-8 while clinic B puts it in OBR-16.",
-      "postedAt": "2026-12-02T17:05:00Z",
-      "collectedAt": "2026-12-07T10:00:00Z",
-      "status": "scored",
-      "analysis": {
-        "problemSummary": "Digital health vendors lose months of implementation time per hospital due to non-standard local variations in HL7 v2 and FHIR clinical feeds.",
-        "affectedRole": "Clinical Integration Engineer",
-        "buyerRole": "VP of Implementation / COO",
-        "orgSizeSignal": "department",
-        "painSeverity": 5,
-        "budgetSignal": "explicit",
-        "existingWorkaround": "Hand-maintained per-customer Mirth Connect JavaScript transformers that break whenever a hospital upgrades its EHR.",
-        "topic": "Healthcare & Regulated Exports",
-        "consultingAngle": "Create a versioned HL7/FHIR mapping test harness with synthetic hospital payload replay and automated regression validation.",
-        "confidence": 0.92
-      },
-      "score": 86
-    },
-    {
       "id": "eco-community-n8n-io-343252",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -3892,6 +3934,45 @@
       "score": 81
     },
     {
+      "id": "hn-51153432",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51153432",
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "excerpt": "This is how xQc switched providers: > Okay yo, I just told Astra Codex voice lady that—um, no not you, him—um, that we're coming in and we're doing a swap of migration. We're migration—we're migrating the orchestrator. Now I want her to become the orchestrator. Right, so you pretty much have to…",
+      "postedAt": "2027-01-01T22:58:21.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "High risk of vendor lock-in and production volatility when relying on a single LLM provider.",
+        "affectedRole": "Lead Architect",
+        "buyerRole": "CTO",
+        "orgSizeSignal": "enterprise",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Custom manual routing logic, multi-provider API wrappers",
+        "topic": "llm model orchestration",
+        "consultingAngle": "Architecting multi-LLM strategies to ensure high availability and provider independence.",
+        "productIdea": "LLM gateway that enables real-time model swapping and unified monitoring across disparate AI providers.",
+        "targetPrice": "$200-$500/mo",
+        "confidence": 0.85
+      },
+      "score": 80,
+      "marketRealityCheck": {
+        "existingCompetitors": "Portkey AI Gateway ($199‑$499/mo), LangChain LLM Router (free/enterprise custom), Axiom Model Orchestrator (≈$500/mo), Scale AI LLM Orchestration (enterprise $2k+), open‑source tingly‑box, AetherHub (self‑host)",
+        "pricingCliffGap": "Portkey’s unlimited multi‑tenant monitoring locked behind $2k/mo enterprise tier; Axiom lacks real‑time swapping below $500; Scale AI only enterprise; open‑source needs ops",
+        "whitespaceVerdict": "underserved",
+        "checkedAt": "2027-01-01T23:28:16.992Z",
+        "sourceUrls": [
+          "https://news.ycombinator.com/item?id=41246643",
+          "https://news.ycombinator.com/item?id=46750255",
+          "https://news.ycombinator.com/item?id=46801094",
+          "https://github.com/tingly-dev/tingly-box"
+        ]
+      }
+    },
+    {
       "id": "gh-7411701334",
       "source": "github",
       "sourceDetail": "github.com/forrtproject/just-os-chatbot",
@@ -4908,6 +4989,33 @@
       "score": 73
     },
     {
+      "id": "hn-51151848",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51151848",
+      "title": "Why is scientific publishing still stuck in 1995?",
+      "excerpt": "Because there's no economic reason for Springer and the handful of other big publishing companies to change? Because doing all of that is very expensive, for no profit? Concerning #2, \"one could imagine a sandboxed version of the code, ready to run with its dependencies in a browser\", while I can…",
+      "postedAt": "2027-01-01T20:39:23.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Scientific research papers lack standardized, reproducible computational environments, making peer review and verification nearly impossible due to proprietary software and massive hardware needs.",
+        "affectedRole": "Research Scientist",
+        "buyerRole": "Lab Manager / IT Director",
+        "orgSizeSignal": "department",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual documentation, shipping raw files, ad-hoc server configurations",
+        "topic": "reproducible research",
+        "consultingAngle": "Help academic labs and biotech firms architect cloud-native, reproducible R&D computational pipelines.",
+        "productIdea": "SaaS platform providing standardized, hardware-accelerated remote environments for reproducible scientific analysis and model sharing.",
+        "targetPrice": "$199-$499/mo",
+        "confidence": 0.8
+      },
+      "score": 72
+    },
+    {
       "id": "hn-51114563",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Ask HN",
@@ -5475,6 +5583,33 @@
       "score": 67
     },
     {
+      "id": "hn-51150064",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Ask HN",
+      "url": "https://news.ycombinator.com/item?id=51150064",
+      "title": "Gemini Now Ignores Rules, Similar to Claude. What's Your AI Quality Solution?",
+      "excerpt": "TLDR: For people who genuinely care about _how_ the work is done, what are you doing to get the speed of LLMs without compromising the quality of your own coding standards? -- I left Claude models at the end of November, before all of the recent negative sentiment, because they consistently…",
+      "postedAt": "2027-01-01T18:25:29.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "AI agents and LLMs drift over time, failing to adhere to strict system instructions or formatting rules.",
+        "affectedRole": "AI Engineer",
+        "buyerRole": "Head of Product",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "Manual re-prompting, rewriting system files, migrating models",
+        "topic": "llm quality assurance",
+        "consultingAngle": "Developing automated regression suites for LLM agents to detect system prompt adherence and quality drift.",
+        "productIdea": "LLM regression testing platform that auto-validates agent responses against defined system rules.",
+        "targetPrice": "$150-$450/mo",
+        "confidence": 0.9
+      },
+      "score": 66
+    },
+    {
       "id": "eco-community-n8n-io-344135",
       "source": "ecosystems",
       "sourceDetail": "Ecosystem · n8n Community",
@@ -5878,6 +6013,33 @@
         "confidence": 0.9
       },
       "score": 66
+    },
+    {
+      "id": "gh-7439096700",
+      "source": "github",
+      "sourceDetail": "github.com/barbosatek/skillbase",
+      "url": "https://github.com/barbosatek/skillbase/issues/30",
+      "title": "feat: Scope Migration (Move, Promote, and Demote)",
+      "excerpt": "# Spec: Scope Migration (Move, Promote, and Demote) - **Status:** Approved - **Related ADRs:** ADR-0001, ADR-0003, ADR-0004, ADR-0005, ADR-0006, ADR-0011, ADR-0012 ## Problem Statement Developers install skills across **Global**, **Workspace**, **Nested**, and **Custom** scopes using external…",
+      "postedAt": "2027-01-01T23:28:18.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "Developers struggle to migrate, promote, or demote internal tool configurations across scopes, causing data loss and broken references.",
+        "affectedRole": "devops_engineer",
+        "buyerRole": "engineering_manager",
+        "orgSizeSignal": "team",
+        "painSeverity": 4,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual deletion and re-installation with risk of breaking state",
+        "topic": "devops configuration management",
+        "consultingAngle": "help teams build standard internal developer platforms (IDP) and migration automation scripts",
+        "productIdea": "A unified CLI/GUI configuration lifecycle manager that safely migrates tool definitions across environments and scopes.",
+        "targetPrice": "$150-$400/mo",
+        "confidence": 0.85
+      },
+      "score": 65
     },
     {
       "id": "gh-7431459340",
@@ -6717,6 +6879,33 @@
       "score": 58
     },
     {
+      "id": "gh-7439074266",
+      "source": "github",
+      "sourceDetail": "github.com/nathanjohnpayne/mergepath",
+      "url": "https://github.com/nathanjohnpayne/mergepath/issues/3077",
+      "title": "repo-lint latency audit: alert on lint time, not on time spent waiting for a runner",
+      "excerpt": "## Problem The daily repo-lint latency audit alerts on whole-run wall time, which includes time spent waiting for a GitHub-hosted runner. When runners are busy it reports ordinary_pr_p50_regression / ordinary_pr_p95_regression even though lint itself is inside budget. The tracking issue then tells…",
+      "postedAt": "2027-01-01T23:26:40.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "scored",
+      "scoredBy": "gemini/gemini-3.1-flash-lite",
+      "analysis": {
+        "problemSummary": "GitHub Actions observability tool accurately tracks 'linting' duration by excluding runner queue wait times, preventing false-positive latency regressions.",
+        "affectedRole": "DevOps Engineer",
+        "buyerRole": "Head of Engineering",
+        "orgSizeSignal": "team",
+        "painSeverity": 3,
+        "budgetSignal": "implied",
+        "existingWorkaround": "manual log analysis",
+        "topic": "devops observability",
+        "consultingAngle": "Implement specialized CI/CD dashboarding for engineering efficiency and performance metrics.",
+        "productIdea": "A CI/CD metrics aggregator that automatically filters runner queue overhead from execution time alerts.",
+        "targetPrice": "$99-$299/mo",
+        "confidence": 0.8
+      },
+      "score": 57
+    },
+    {
       "id": "hn-51143533",
       "source": "hackernews",
       "sourceDetail": "Hacker News · Comment",
@@ -6931,6 +7120,256 @@
         "confidence": 0.7
       },
       "score": 38
+    },
+    {
+      "id": "hn-51153323",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51153323",
+      "title": "Tell HN: Travis CI shutting down by July 2027",
+      "excerpt": "It's about core competencies. People used to outsource their core competency to other companies and to software dependencies. I worked on a game, that game had a sort of token betting mechanism where you would put your in-game currency up against someone else's on some prediction and whoever won…",
+      "postedAt": "2027-01-01T22:49:18.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "It's about core competencies. People used to outsource their core competency to other companies and to software dependencies. I worked on a game, that game had a sort of token betting mechanism where you would put your in-game currency up against someone else's on some prediction and whoever won…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51153088",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51153088",
+      "title": "Ask HN: Which Linux distros are your favs?",
+      "excerpt": "I use Debian too, and I'm curious to try Omarchy. Is it good for working on it every day, or does it break with updates? I'd like to understand if it's ready for daily use. Learning the commands excites me a bit and scares me a bit. I think at the beginning I will feel like I have no hands.",
+      "postedAt": "2027-01-01T22:30:58.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I use Debian too, and I'm curious to try Omarchy. Is it good for working on it every day, or does it break with updates? I'd like to understand if it's ready for daily use. Learning the commands excites me a bit and scares me a bit. I think at the beginning I will feel like I have no hands.",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51152932",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51152932",
+      "title": "The frustrations of Show HN in the AI age",
+      "excerpt": "IMO the death of shared context is the ultimate tragedy and one of the more dangerous aspects of where AI is heading. A long while back when image generation was just at the point of feasibility a friend of a friend was building a system that would generate random pokemon-like games. Each game…",
+      "postedAt": "2027-01-01T22:16:32.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "IMO the death of shared context is the ultimate tragedy and one of the more dangerous aspects of where AI is heading. A long while back when image generation was just at the point of feasibility a friend of a friend was building a system that would generate random pokemon-like games. Each game…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51151971",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51151971",
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "excerpt": "That is a really hard problem. Eventually you run into de Sade. de Sade was an atheist. And he said, \"If there is no God, then whatever is, is right.\" That's really hard to refute. (I mean, you could say that \"then right and wrong are meaningless\", which is slightly different, but the problem is…",
+      "postedAt": "2027-01-01T20:48:53.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "That is a really hard problem. Eventually you run into de Sade. de Sade was an atheist. And he said, \"If there is no God, then whatever is, is right.\" That's really hard to refute. (I mean, you could say that \"then right and wrong are meaningless\", which is slightly different, but the problem is…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51151702",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51151702",
+      "title": "What if the bottleneck is software demand, not supply?",
+      "excerpt": "There's a big demand for better software though. Right now there's software for most things you can think of but almost all of it isn't exactly what you want, because there are infinite tiny details that matter only to you and a handful of other people. But the cost off making software is high…",
+      "postedAt": "2027-01-01T20:24:15.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "There's a big demand for better software though. Right now there's software for most things you can think of but almost all of it isn't exactly what you want, because there are infinite tiny details that matter only to you and a handful of other people. But the cost off making software is high…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51151600",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51151600",
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "excerpt": "I'm at a mix between both of you. I certainly am pessimistic and think that these big tech companies will try to maintain power as much as they can (after all, the foundational labs are trying to create a machine god). BUT I think with high creativity and high care for details AI provides us a way…",
+      "postedAt": "2027-01-01T20:16:01.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I'm at a mix between both of you. I certainly am pessimistic and think that these big tech companies will try to maintain power as much as they can (after all, the foundational labs are trying to create a machine god). BUT I think with high creativity and high care for details AI provides us a way…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51151523",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51151523",
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "excerpt": "the short answer is that humans (of which babies are part) die because of the fall of man and original sin. why God specifically allows babies, or children, or young people to die, how can anyone know? Im pretty sure people get sad when old people die too, not only babies. the longer answer is…",
+      "postedAt": "2027-01-01T20:08:38.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "the short answer is that humans (of which babies are part) die because of the fall of man and original sin. why God specifically allows babies, or children, or young people to die, how can anyone know? Im pretty sure people get sad when old people die too, not only babies. the longer answer is…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51151034",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51151034",
+      "title": "Changing one word flips AI detector Pangram's verdict from 100% AI to human",
+      "excerpt": "No this is how it was supposed to work, originally using espionage in lieu of payment was not permitted, it was enforced as such for years. It was just weasleworded too much under lobbying that a judge could bypass it. It's the same with the cookiewall. They could have simply mandated the Do Not…",
+      "postedAt": "2027-01-01T19:31:22.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "No this is how it was supposed to work, originally using espionage in lieu of payment was not permitted, it was enforced as such for years. It was just weasleworded too much under lobbying that a judge could bypass it. It's the same with the cookiewall. They could have simply mandated the Do Not…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51150672",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51150672",
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "excerpt": "Heh, tradespeople make these jobs look easier than they are. It takes years to get good at turning fasteners with a wrench. Never mind learning to see with your fingertips. Even raking and compacting gravel by hand into a flat surface suitable for pouring concrete onto is quite difficult if you've…",
+      "postedAt": "2027-01-01T19:04:32.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "Heh, tradespeople make these jobs look easier than they are. It takes years to get good at turning fasteners with a wrench. Never mind learning to see with your fingertips. Even raking and compacting gravel by hand into a flat surface suitable for pouring concrete onto is quite difficult if you've…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
+    },
+    {
+      "id": "hn-51150556",
+      "source": "hackernews",
+      "sourceDetail": "Hacker News · Comment",
+      "url": "https://news.ycombinator.com/item?id=51150556",
+      "title": "What if the bottleneck is software demand, not supply?",
+      "excerpt": "I would go even further and say that there's next to no natural demand for software at the object level of problems of relevance to people's lives or the real economy Software is an abstraction over computers, and computers are a tool. People who write software for a living have gotten used to a…",
+      "postedAt": "2027-01-01T18:57:47.000Z",
+      "collectedAt": "2027-01-01T23:28:16.992Z",
+      "status": "unscored",
+      "scoringAttempts": 1,
+      "analysis": {
+        "problemSummary": "I would go even further and say that there's next to no natural demand for software at the object level of problems of relevance to people's lives or the real economy Software is an abstraction over computers, and computers are a tool. People who write software for a living have gotten used to a…",
+        "affectedRole": "Unknown",
+        "buyerRole": "Unknown",
+        "orgSizeSignal": "unknown",
+        "painSeverity": 3,
+        "budgetSignal": "none",
+        "existingWorkaround": "none",
+        "topic": "unscored signal",
+        "consultingAngle": "Pending LLM evaluation.",
+        "confidence": 0
+      },
+      "score": 0
     }
   ]
 }
